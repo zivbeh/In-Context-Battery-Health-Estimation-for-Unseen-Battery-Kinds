@@ -1,0 +1,263 @@
+{
+  "checkpoint": "C:\\Users\\15517\\OneDrive\\Desktop\\CS 282\\tmp\\same_cell_runtime\\hf\\hub\\models--amazon--chronos-2\\snapshots\\29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "episodes": "C:\\Users\\15517\\OneDrive\\Desktop\\CS 282\\In-Context-Battery-Health-Estimation-for-Unseen-Battery-Kinds\\data\\processed\\one_query_stability\\episodes.npz",
+  "episode_pack_sha256": "0ce22a8708201b7a294da4611c120c10ea61fc0513eaf23f9ebc147cc5b01714",
+  "seeds": [
+    282,
+    283,
+    284
+  ],
+  "screen_epochs": 3,
+  "epochs": 12,
+  "batch_size": 90,
+  "candidates": {
+    "head": [
+      {
+        "id": "head_lr3e-4",
+        "mode": "head",
+        "lr": 0.0003,
+        "rank": 8
+      },
+      {
+        "id": "head_lr1e-4",
+        "mode": "head",
+        "lr": 0.0001,
+        "rank": 8
+      },
+      {
+        "id": "head_lr1e-3",
+        "mode": "head",
+        "lr": 0.001,
+        "rank": 8
+      }
+    ],
+    "lora": [
+      {
+        "id": "lora_r8_lr2e-4",
+        "mode": "lora",
+        "lr": 0.0002,
+        "rank": 8
+      },
+      {
+        "id": "lora_r8_lr6e-5",
+        "mode": "lora",
+        "lr": 6e-05,
+        "rank": 8
+      },
+      {
+        "id": "lora_r16_lr2e-4",
+        "mode": "lora",
+        "lr": 0.0002,
+        "rank": 16
+      }
+    ],
+    "full": [
+      {
+        "id": "full_lr1e-5",
+        "mode": "full",
+        "lr": 1e-05,
+        "rank": 8
+      },
+      {
+        "id": "full_lr3e-6",
+        "mode": "full",
+        "lr": 3e-06,
+        "rank": 8
+      }
+    ]
+  },
+  "schedule": "one balanced rotating K per physical endpoint per epoch",
+  "criterion": "smallest validation MAE in the screen; equal dataset and K weights; ties use listed order",
+  "torch_version": "2.11.0+cu128",
+  "chronos_version": "2.3.2",
+  "complete": true,
+  "modes": {
+    "head": {
+      "config": {
+        "id": "head_lr3e-4",
+        "mode": "head",
+        "lr": 0.0003,
+        "rank": 8
+      },
+      "screening": [
+        {
+          "config": {
+            "id": "head_lr3e-4",
+            "mode": "head",
+            "lr": 0.0003,
+            "rank": 8
+          },
+          "best_epoch": 1,
+          "best_validation_mae_pp": 7.8770432472229,
+          "dir": "runs/head_lr3e-4/seed_282"
+        },
+        {
+          "config": {
+            "id": "head_lr1e-4",
+            "mode": "head",
+            "lr": 0.0001,
+            "rank": 8
+          },
+          "best_epoch": 2,
+          "best_validation_mae_pp": 9.024212837219238,
+          "dir": "runs/head_lr1e-4/seed_282"
+        },
+        {
+          "config": {
+            "id": "head_lr1e-3",
+            "mode": "head",
+            "lr": 0.001,
+            "rank": 8
+          },
+          "best_epoch": 1,
+          "best_validation_mae_pp": 8.136591911315918,
+          "dir": "runs/head_lr1e-3/seed_282"
+        }
+      ],
+      "runs": [
+        {
+          "seed": 282,
+          "dir": "runs/head_lr3e-4/seed_282",
+          "best_epoch": 11,
+          "best_validation_mae_pp": 7.678258419036865,
+          "epochs_run": 12
+        },
+        {
+          "seed": 283,
+          "dir": "runs/head_lr3e-4/seed_283",
+          "best_epoch": 10,
+          "best_validation_mae_pp": 7.622867107391357,
+          "epochs_run": 12
+        },
+        {
+          "seed": 284,
+          "dir": "runs/head_lr3e-4/seed_284",
+          "best_epoch": 5,
+          "best_validation_mae_pp": 7.682257175445557,
+          "epochs_run": 12
+        }
+      ]
+    },
+    "lora": {
+      "config": {
+        "id": "lora_r16_lr2e-4",
+        "mode": "lora",
+        "lr": 0.0002,
+        "rank": 16
+      },
+      "screening": [
+        {
+          "config": {
+            "id": "lora_r8_lr2e-4",
+            "mode": "lora",
+            "lr": 0.0002,
+            "rank": 8
+          },
+          "best_epoch": 2,
+          "best_validation_mae_pp": 6.000967025756836,
+          "dir": "runs/lora_r8_lr2e-4/seed_282"
+        },
+        {
+          "config": {
+            "id": "lora_r8_lr6e-5",
+            "mode": "lora",
+            "lr": 6e-05,
+            "rank": 8
+          },
+          "best_epoch": 3,
+          "best_validation_mae_pp": 7.4255218505859375,
+          "dir": "runs/lora_r8_lr6e-5/seed_282"
+        },
+        {
+          "config": {
+            "id": "lora_r16_lr2e-4",
+            "mode": "lora",
+            "lr": 0.0002,
+            "rank": 16
+          },
+          "best_epoch": 3,
+          "best_validation_mae_pp": 5.487873554229736,
+          "dir": "runs/lora_r16_lr2e-4/seed_282"
+        }
+      ],
+      "runs": [
+        {
+          "seed": 282,
+          "dir": "runs/lora_r16_lr2e-4/seed_282",
+          "best_epoch": 8,
+          "best_validation_mae_pp": 4.987651348114014,
+          "epochs_run": 12
+        },
+        {
+          "seed": 283,
+          "dir": "runs/lora_r16_lr2e-4/seed_283",
+          "best_epoch": 2,
+          "best_validation_mae_pp": 5.508503437042236,
+          "epochs_run": 12
+        },
+        {
+          "seed": 284,
+          "dir": "runs/lora_r16_lr2e-4/seed_284",
+          "best_epoch": 12,
+          "best_validation_mae_pp": 5.139922618865967,
+          "epochs_run": 12
+        }
+      ]
+    },
+    "full": {
+      "config": {
+        "id": "full_lr3e-6",
+        "mode": "full",
+        "lr": 3e-06,
+        "rank": 8
+      },
+      "screening": [
+        {
+          "config": {
+            "id": "full_lr1e-5",
+            "mode": "full",
+            "lr": 1e-05,
+            "rank": 8
+          },
+          "best_epoch": 3,
+          "best_validation_mae_pp": 6.402522563934326,
+          "dir": "runs/full_lr1e-5/seed_282"
+        },
+        {
+          "config": {
+            "id": "full_lr3e-6",
+            "mode": "full",
+            "lr": 3e-06,
+            "rank": 8
+          },
+          "best_epoch": 2,
+          "best_validation_mae_pp": 5.564122676849365,
+          "dir": "runs/full_lr3e-6/seed_282"
+        }
+      ],
+      "runs": [
+        {
+          "seed": 282,
+          "dir": "runs/full_lr3e-6/seed_282",
+          "best_epoch": 7,
+          "best_validation_mae_pp": 5.278820514678955,
+          "epochs_run": 12
+        },
+        {
+          "seed": 283,
+          "dir": "runs/full_lr3e-6/seed_283",
+          "best_epoch": 11,
+          "best_validation_mae_pp": 5.084584712982178,
+          "epochs_run": 12
+        },
+        {
+          "seed": 284,
+          "dir": "runs/full_lr3e-6/seed_284",
+          "best_epoch": 10,
+          "best_validation_mae_pp": 5.552343845367432,
+          "epochs_run": 12
+        }
+      ]
+    }
+  }
+}

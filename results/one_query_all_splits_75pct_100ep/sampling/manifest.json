@@ -1,0 +1,71 @@
+{
+  "percent": 75,
+  "shots": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "packs": {
+    "episodes": {
+      "rows": 154840,
+      "sha256": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000"
+    },
+    "familiar": {
+      "rows": 23060,
+      "sha256": "43e92263d666b6d3f9c2e81737a39e833fe26c540a56bda1ac57c647d07c4776"
+    },
+    "external": {
+      "rows": 263660,
+      "sha256": "a16f2ea3803cbc9fe26534ba4204c3011586498d740967460c846859be9fb20e"
+    },
+    "external_limited": {
+      "rows": 150,
+      "sha256": "80b93c2fdc3a48fda88cb788eaf30bdde35135ae1e03d0aec50ef30afcb0e22a"
+    }
+  },
+  "selection": "Round each cell's eligible query count half up and choose distinct clips nearest an evenly spaced time grid over its eligible span. Queries must have 20 distinct historical clips in the first half of elapsed time from the first clip to the query. Two RWTH cells lacking a 20-clip history are scored separately at feasible K. Earlier clips may provide retrospective measured labels, never model predictions.",
+  "features": "Six successive 5-minute means of current and six of voltage from each 30-minute clip.",
+  "development_cell_inventory_sha256": "6a9c936ee3e16813abaf158db323bc43b6ee56e8d0205bd8e15cdc077270ac40",
+  "external_cell_inventory_sha256": "6288c386a09177f5d6fa985fa1e5da1e3a649be2fb5ac873339e8b5105d1fc94",
+  "cells_sha256": "b75a23c147b2a527e74e7e75648af2fc6edd8539bb253d539e579abe9a1841fb",
+  "sources": {
+    "cmu": {
+      "path": "data/processed/clips/cmu.npz",
+      "sha256": "2dda019de5dfa1472676fd68f12aa90cb832628afaa901cc1ed20e924435ffd1"
+    },
+    "kit": {
+      "path": "data/processed/one_query_five_seed/sources/kit.npz",
+      "sha256": "27c6f3314b9adf4d74eb72494373d4935dd56c3a88d9546f8c30f97e177f9419"
+    },
+    "lyon": {
+      "path": "data/processed/one_query_five_seed/sources/lyon.npz",
+      "sha256": "f33c5802cb52947c9f48a2c91d4ec89331e9d4e16685d655a4ea50aa0fb929f6"
+    },
+    "tum": {
+      "path": "data/processed/one_query_stability/sources/tum.npz",
+      "sha256": "95d30856d1ebab180197342034c49d7e96697acf86f3147b6b659cdff4d7933f"
+    },
+    "xjtu": {
+      "path": "data/processed/one_query_five_seed/sources/xjtu.npz",
+      "sha256": "1118e1eae17edd6f261542c4a70777c90c457f0225d1b26c79e2767d81af1869"
+    },
+    "nasa": {
+      "path": "data/processed/clips/nasa.npz",
+      "sha256": "2a38a583321342c5f629f5ebe29ca6adf52bf6e7db52637e8c87dadec5ab0ab5"
+    },
+    "stanford_nca": {
+      "path": "data/processed/clips/stanford_nca.npz",
+      "sha256": "681d8a3acac80cd99c49333d438b8373ff8bfba28e95b3bc4d9b9b63f2b023e7"
+    },
+    "stanford_lg": {
+      "path": "data/processed/clips/stanford_lg.npz",
+      "sha256": "184b48e4a0e757fd3c748520edbf00c086ab43d71fbc7cfd2c370eabce6cb5cf"
+    },
+    "rwth": {
+      "path": "data/processed/five_seed_sources/rwth/rwth.npz",
+      "sha256": "e19ed0f9108bcf331cbc8c9516d935f0aa6d31773b826583f358f4cfc4b2c088"
+    }
+  }
+}

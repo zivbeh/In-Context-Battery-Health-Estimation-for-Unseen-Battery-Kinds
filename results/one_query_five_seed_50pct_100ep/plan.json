@@ -1,0 +1,64 @@
+{
+  "episode_pack_sha256": "6e1769eec7e8fb5a6995fd021f72e23c48962e27045146e25cfefbf4f1ba1317",
+  "checkpoint": "C:\\Users\\15517\\OneDrive\\Desktop\\CS 282\\tmp\\same_cell_runtime\\hf\\hub\\models--amazon--chronos-2\\snapshots\\29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "prior_selection_sha256": "059dd2fa53c11ce1ae5871c71c6d9d0f51f67c835ace35751814e17dc66ff85a",
+  "methods": [
+    "head_lr3e-4",
+    "lora_r16_lr2e-4",
+    "full_lr3e-6"
+  ],
+  "configs": {
+    "head": {
+      "id": "head_lr3e-4",
+      "mode": "head",
+      "lr": 0.0003,
+      "rank": 8
+    },
+    "lora": {
+      "id": "lora_r16_lr2e-4",
+      "mode": "lora",
+      "lr": 0.0002,
+      "rank": 16
+    },
+    "full": {
+      "id": "full_lr3e-6",
+      "mode": "full",
+      "lr": 3e-06,
+      "rank": 8
+    }
+  },
+  "shots": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "epochs": 100,
+  "batch_size": 90,
+  "per_kind_per_epoch": 240,
+  "training_endpoints": {
+    "cmu": 2452,
+    "kit": 2484,
+    "lyon": 2471,
+    "tum": 2491,
+    "xjtu": 1264
+  },
+  "incomplete_endpoints_excluded": {},
+  "episode_visit_counts": {
+    "1": 2980,
+    "2": 46510,
+    "3": 1280,
+    "4": 5040
+  },
+  "selection": "Lowest validation MAE averaged equally across datasets and the five shot counts",
+  "schedule": "Shuffled cyclic queue per kind, rotate K each visit, all complete endpoints see every K",
+  "attention": "Compact independent 13-row battery groups using native layer weights"
+}

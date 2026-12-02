@@ -1,0 +1,120 @@
+{
+  "training_packs": {
+    "current": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+    "reference": "6e1769eec7e8fb5a6995fd021f72e23c48962e27045146e25cfefbf4f1ba1317"
+  },
+  "test_packs": {
+    "familiar": "43e92263d666b6d3f9c2e81737a39e833fe26c540a56bda1ac57c647d07c4776",
+    "external": "a16f2ea3803cbc9fe26534ba4204c3011586498d740967460c846859be9fb20e",
+    "external_limited": "80b93c2fdc3a48fda88cb788eaf30bdde35135ae1e03d0aec50ef30afcb0e22a"
+  },
+  "weights": {
+    "current": {
+      "head_282": "a1c3fe74120473b04bacd433ee1d379c164bbe577128897a29b1168801148e77",
+      "head_283": "debd02053e52f8f0793019270d176622a2b2b3cf41f5e1c067bfc649554d736b",
+      "head_284": "a3bfc04cda1d9ff50b99e9bd2fa1fd4fa12fe402e984be224833f876b86291a2",
+      "head_285": "161b41a172a56eadf9fef53cada1045b7cbebaa4d9146c98821574f3f6f218af",
+      "head_286": "4b84fff48b19373d4b2a1b1b9df5c79b603bf289f5a78b49cd41dc2365feeb2e",
+      "lora_282": "790c6a00e33a5025d9a721e67c49880553c28262f6a71170593ea2b349a7c930",
+      "lora_283": "0c8ac22bb51c3a021dd85490f1c87fe2d0e9271cd5adda2bbf14eaad31b6da1d",
+      "lora_284": "0fbf32de970edb7c2e13859db588e72f8fad909e539425ae93567e24f8d33758",
+      "lora_285": "41059dbb651a9f96fdb5212b149c6cef9de2939718ad82f36da7a7cd9d2fe408",
+      "lora_286": "6a7ca9b0fa86a4321262e93d70995444e8e8250896dd517e4c8c1cb80a2743a3",
+      "full_282": "f39f0cf7628d3fbee869c41c3011cc0b1380b77de2a2ee942414ac43ef932f70",
+      "full_283": "04d7e84ab36b3fb674953067ac1fd033667987b5cb91724756608e8b40759b1a",
+      "full_284": "52bcdb701ccbce8620980780c80c59093d3ac0aab0ca79fe3b15672fac7389d7",
+      "full_285": "ac96f51118cc4d01de1395d125f5e457c3875d15069aee00874c60e5c16705c9",
+      "full_286": "a129cdba01cde9d5725f1e5211b8aef127ff12ddc12574d57ce05449e388f6d4"
+    },
+    "reference": {
+      "head_282": "373466cfff1d2d5a6d22170d276bba8c17c1108f4c3c77de0929af986d77e71d",
+      "head_283": "5c90971bcecf5ecc4b20c96fa592acbb5c362f292b7969a5c43cf85ae561b26e",
+      "head_284": "e400952496785c4ef9441b742ffdce6aa1dfe8456739f29558f381830a01a174",
+      "head_285": "906d980bcf85f868442f6c8e002f6c06cb970fa57356ac78977a5a3e4a0a1048",
+      "head_286": "30b0a32cae31f15d05c90931e72ac71ab4e823a3f8f9ee9de4e0dfc0d7dbabac",
+      "lora_282": "5baa3227c464cc0dc0b7b95c827afcae9e5b6b796829337bc19ddb77103649ae",
+      "lora_283": "5a3233ab26ea84bf61baa13268b63fb26ac5379f4447c386748d41e0c14d5e60",
+      "lora_284": "e83e91d4dc4bb6370fb6dcb283d3e3903851983b767b2e6d9c7996fd0231abff",
+      "lora_285": "4e2aed16db5606f341f67701f62d693fa7ecc33d5f3d0d870dc4de4293d0e6a2",
+      "lora_286": "9c2433009d4f33fbaa3e66976c0cd90f0a36b4d91773bcb7fc676c5541b88077",
+      "full_282": "201e0a736d53a6e235d6fc820436acbb1e807f7952e4cdcd5897e7937d924a35",
+      "full_283": "c8d80d004f819a021afc9b05f70dda42aa52f0b3c61c7fd874b79c4a4b043bb3",
+      "full_284": "3ca4ad4d216a8afa3a6af7b9df2f5779a5355949969aff025221af20c0d60c60",
+      "full_285": "518ec391146bd99a53fc2a29a1350e5bd7b4f03b36720bc5862e8782b98f461b",
+      "full_286": "7821f8a84c19ad30fccc522e878a05d7ca34e15a9f80ece78237ce4014a07256"
+    }
+  },
+  "validation_lora": {
+    "current": {
+      "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+      "selected_k": 20,
+      "validation_mae_pp": {
+        "1": 7.020320701599121,
+        "2": 2.1911030292510985,
+        "5": 1.9261539459228516,
+        "10": 1.8203428030014037,
+        "20": 1.812207245826721
+      },
+      "selection_sha256": "57eadcc61f9fa4af3ee5ff2fcf0faf02ec53244a3b372371f2e1ef1b04d0933d"
+    },
+    "reference": {
+      "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+      "selected_k": 20,
+      "validation_mae_pp": {
+        "1": 11.880062866210938,
+        "2": 5.208339691162109,
+        "5": 3.871056890487671,
+        "10": 2.698081064224243,
+        "20": 2.6524141311645506
+      },
+      "selection_sha256": "30b4cfe3770bc2fd5fdfd3b7f327a8f8bdb58e5c298048c5054f56182c86dd5a"
+    }
+  },
+  "batch_size": 256,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.11.0+cu128",
+  "precision": "same as native pretrained model; no evaluation autocast",
+  "attention": "compact native weights",
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "shots": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "cohorts": {
+    "familiar": {
+      "cells": 9,
+      "queries": 4612,
+      "episodes": 23060
+    },
+    "external": {
+      "cells": 156,
+      "queries": 52732,
+      "episodes": 263660
+    },
+    "external_limited": {
+      "cells": 2,
+      "queries": 100,
+      "episodes": 150
+    }
+  },
+  "complete": true,
+  "primary": "all selected eligible queries",
+  "reference_final_max_abs_repeat_diff_pp": {
+    "frozen": 2.1395111082789242e-05,
+    "head": 2.6248779294579805e-05,
+    "lora": 4.132411193791263e-05,
+    "full": 6.687858581377881e-05
+  },
+  "timing_mask_sha256": "b038c0323020bf6e526b690650a1a4053ec73602558e502d8d46297a17198eff",
+  "weighting": "Average seeds before absolute error for ensemble, then queries within cells, cells within datasets, datasets equally.",
+  "bootstrap": "5000 matched draws of cells within dataset, seed 28275"
+}

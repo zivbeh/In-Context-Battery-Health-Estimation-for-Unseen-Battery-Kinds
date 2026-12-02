@@ -18,6 +18,7 @@ faster for the same or better accuracy. See [docs/hypotheses.md](docs/hypotheses
 
 | Path | What it is |
 |---|---|
+| [75% same-cell Chronos-2 experiment](results/one_query_all_splits_75pct_100ep/README.md) | Five-seed results on 156 external cells, training and validation curves, and instructions to rebuild the HTML report |
 | [docs/progress_log.md](docs/progress_log.md) | Week-by-week lab notebook: what we did, what we found, what is next |
 | [docs/hypotheses.md](docs/hypotheses.md) | The hypotheses, each with its metric and pass condition |
 | [docs/splits.md](docs/splits.md) | Which kinds train, validate and test, and why |

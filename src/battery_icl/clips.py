@@ -46,3 +46,21 @@ def spread_evenly(n_available: int, n_wanted: int) -> np.ndarray:
     if n_available <= n_wanted:
         return np.arange(n_available)
     return np.linspace(0, n_available - 1, n_wanted).round().astype(int)
+
+
+def time_grid(rows, times, count):
+    """Match equally spaced times to distinct, chronological clip indices."""
+    if len(rows) < count or count < 1:
+        raise ValueError(f"Need {count} distinct clips, have {len(rows)}.")
+    if count == 1:
+        return rows[-1:]
+    available = times[rows]
+    chosen = []
+    start = 0
+    for i, target in enumerate(np.linspace(available[0], available[-1], count)):
+        # Reserve one clip for each remaining target, even across recording gaps.
+        stop = len(rows) - (count - i - 1)
+        index = start + int(np.abs(available[start:stop] - target).argmin())
+        chosen.append(rows[index])
+        start = index + 1
+    return np.asarray(chosen)

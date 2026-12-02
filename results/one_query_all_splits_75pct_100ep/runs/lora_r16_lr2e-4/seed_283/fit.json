@@ -1,0 +1,38 @@
+{
+  "config": {
+    "id": "lora_r16_lr2e-4",
+    "mode": "lora",
+    "lr": 0.0002,
+    "rank": 16
+  },
+  "mode": "lora",
+  "seed": 283,
+  "dir": "runs/lora_r16_lr2e-4/seed_283",
+  "learning_rate": 0.0002,
+  "rank": 16,
+  "best_epoch": 88,
+  "best_validation_mae_pp": 2.927199602127075,
+  "epochs_run": 100,
+  "epochs_budget": 100,
+  "screen_epochs": 0,
+  "batch_size": 90,
+  "beta_pp": 1.0,
+  "trainable": 1179648,
+  "training_endpoints_per_epoch": 1200,
+  "training_pack_episodes": 140660,
+  "training_endpoints_by_kind": {
+    "cmu": 5200,
+    "kit": 11409,
+    "lyon": 5267,
+    "tum": 4344,
+    "xjtu": 1912
+  },
+  "validation_episodes": 14180,
+  "validation_cells": 6,
+  "optimizer": "AdamW, weight decay 0.01, max gradient norm 1",
+  "checkpoint": "C:\\Users\\15517\\OneDrive\\Desktop\\CS 282\\tmp\\same_cell_runtime\\hf\\hub\\models--amazon--chronos-2\\snapshots\\29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "episode_pack_sha256": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "elapsed_s": 972.7499999999998,
+  "torch_version": "2.11.0+cu128"
+}
