@@ -1,0 +1,57 @@
+{
+  "episode_pack_sha256": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "checkpoint": "C:\\Users\\15517\\OneDrive\\Desktop\\CS 282\\tmp\\same_cell_runtime\\hf\\hub\\models--amazon--chronos-2\\snapshots\\29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "prior_selection_sha256": "059dd2fa53c11ce1ae5871c71c6d9d0f51f67c835ace35751814e17dc66ff85a",
+  "methods": [
+    "lora_r8_lr2e-4"
+  ],
+  "configs": {
+    "lora": {
+      "id": "lora_r8_lr2e-4",
+      "mode": "lora",
+      "lr": 0.0002,
+      "rank": 8
+    }
+  },
+  "shots": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "epochs": 100,
+  "batch_size": 90,
+  "per_kind_per_epoch": 240,
+  "training_endpoints": {
+    "cmu": 5200,
+    "kit": 11409,
+    "lyon": 5267,
+    "tum": 4344,
+    "xjtu": 1912
+  },
+  "incomplete_endpoints_excluded": {},
+  "episode_visit_counts": {
+    "0": 37380,
+    "1": 91440,
+    "2": 6960,
+    "3": 4880
+  },
+  "selection": "Lowest validation MAE, averaging queries within cell, then cells within dataset, then represented datasets and five shot counts equally",
+  "schedule": "Shuffled cyclic queue per kind; rotate K each visit within the fixed epoch budget",
+  "attention": "Compact independent 13-row battery groups using native layer weights",
+  "min_shot_conditions": 2,
+  "targets_by_shot_coverage": {
+    "2": 10227,
+    "3": 1182,
+    "4": 4335,
+    "5": 12388
+  }
+}

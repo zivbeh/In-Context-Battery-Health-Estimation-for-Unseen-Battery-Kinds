@@ -1,0 +1,75 @@
+{
+  "ranks": [
+    24,
+    2
+  ],
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "shots": 20,
+  "draws": [
+    74021,
+    91367,
+    137119
+  ],
+  "cohorts": {
+    "familiar": {
+      "cells": 9,
+      "queries": 4612,
+      "episodes": 23060
+    },
+    "external": {
+      "cells": 156,
+      "queries": 52732,
+      "episodes": 263660
+    }
+  },
+  "definitions": {
+    "A": "Original chronological pairs and query features",
+    "B": "Chronological SoH history alone in native univariate mode",
+    "C": "Permute 19 older whole pairs independently per query",
+    "D": "Same label permutation as C, derange older feature vectors relative to C"
+  },
+  "latest_pair_fixed": true,
+  "query_features_fixed_for": [
+    "A",
+    "C",
+    "D"
+  ],
+  "shuffle_generator": "NumPy PCG64 seeded by [draw seed, cohort index (familiar=0, external=1)] in pack K20 row order",
+  "checkpoint": "C:\\Users\\15517\\OneDrive\\Desktop\\CS 282\\tmp\\same_cell_runtime\\hf\\hub\\models--amazon--chronos-2\\snapshots\\29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "base_weights_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+  "model_config_sha256": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+  "weights": {
+    "r24_seed282": "261201b9fd3bf1d5bf0af01a8202f5d090c82a97fd40da99a9d25493af5dca41",
+    "r24_seed283": "a8595f7896c6f366c3b619c38e8c6e43886dd865e3f89995c9fbd1b10e199692",
+    "r24_seed284": "d7b8133f38e7b61d8f90dbd000ed557ff43654f2024d1d4b938c9ac4f377386a",
+    "r24_seed285": "e5fa6a75727db611e5135bf66a47459690079b5f3166e88c04a51dc773ed3871",
+    "r24_seed286": "055f97efce8d86d8cd9a59dd93230dd9f4a9c0b0350210beed318e9a129fbb7a",
+    "r2_seed282": "3625b28e783ea67ad1b81fc504d5b1f6656da27f902134032ecb611a626b7d5d",
+    "r2_seed283": "976389fb165962434f91946d106898d5b7e8518a7fac3c731de12f992b880013",
+    "r2_seed284": "81dd458b762fd09a03fb77db67625cd38bc77029ab57da926a0103e536a809e2",
+    "r2_seed285": "28a655c2bf6f8a8b23b3e5670deb8f2e97cc40d9bf14b65871ff2532707dae2a",
+    "r2_seed286": "f77d40ff2c3b0d4cada45373d1eb3daccc86c9f8ddcf5e464623986a4a66c793"
+  },
+  "archive_manifest_sha256": "6e54052f3a13c9c33d3e83404dbcdc970e91dd23de9ab00f140ee3a6e5706301",
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "test_packs": {
+    "familiar": "43e92263d666b6d3f9c2e81737a39e833fe26c540a56bda1ac57c647d07c4776",
+    "external": "a16f2ea3803cbc9fe26534ba4204c3011586498d740967460c846859be9fb20e"
+  },
+  "timing_mask_sha256": "b038c0323020bf6e526b690650a1a4053ec73602558e502d8d46297a17198eff",
+  "archived_predictions_sha256": {
+    "familiar": "0efec60111a3c0f104667f8c4b6b1aa435ad6623581a3c0d7a191c857df101ee",
+    "external": "c73df3d75ba6e40abd710f63cc8b96937c56b632bdb4c7d445a60fd310fddea1"
+  },
+  "batch_size": 256,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.11.0+cu128",
+  "numpy_version": "2.5.4",
+  "script_sha256": "5a68fa02c6d5aa8a381dcf4d7cc83eef1128f845f08b395829a63ae295e70232"
+}

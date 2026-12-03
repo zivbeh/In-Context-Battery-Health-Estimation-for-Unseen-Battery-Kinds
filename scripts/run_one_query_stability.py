@@ -123,7 +123,7 @@ def validation_metrics(data, indices, predictions, *, equal_cell_weight=False):
 
 
 def fit(args, data, schedule, val, candidate, seed, stop, head_encoder=None, cache=None,
-        compact_attention=False, equal_validation_cell_weight=False):
+        compact_attention=False, equal_validation_cell_weight=False, plateau_config=None):
     directory = args.output / "runs" / candidate.id / f"seed_{seed}"
     directory.mkdir(exist_ok=True, parents=True)
     metadata_file = directory / "fit.json"
@@ -146,11 +146,15 @@ def fit(args, data, schedule, val, candidate, seed, stop, head_encoder=None, cac
     learned = head if mode == "head" else model
     params = [p for p in learned.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=candidate.lr, weight_decay=0.01, fused=True)
+    scheduler = (torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, **plateau_config)
+                 if plateau_config is not None else None)
     history = []
     if resume_file.exists():
         saved = torch.load(resume_file, map_location="cpu", weights_only=True)
         restore_parameters(mode, model, head, saved["weights"])
         optimizer.load_state_dict(saved["optimizer"])
+        if scheduler is not None:
+            scheduler.load_state_dict(saved["scheduler"])
         history = saved["history"]
         del saved
     started = time.monotonic()
@@ -174,14 +178,22 @@ def fit(args, data, schedule, val, candidate, seed, stop, head_encoder=None, cac
         row = dict(epoch=number, training_huber_pp=float(running.item() / schedule.epoch_size),
                    **validation_metrics(data, val, outputs, equal_cell_weight=equal_validation_cell_weight),
                    elapsed_s=warm_seconds + time.monotonic() - started)
+        if scheduler is not None:
+            row["learning_rate"] = optimizer.param_groups[0]["lr"]
+            scheduler.step(row["validation_macro_mae_pp"])
+            row["next_learning_rate"] = optimizer.param_groups[0]["lr"]
         history.append(row)
         if best is None or row["validation_macro_mae_pp"] < best["validation_macro_mae_pp"]:
             best = row
             save_state(resume_file.parent / f'best_epoch_{number}.pt', checkpoint_state(mode, model, head))
         # An interrupted run replays at most two epochs from its own last snapshot.
         if number % 3 == 0 or number == stop:
-            save_state(resume_file, {"weights": checkpoint_state(mode, model, head),
-                                     "optimizer": optimizer.state_dict(), "history": history})
+            state = {"weights": checkpoint_state(mode, model, head),
+                     "optimizer": optimizer.state_dict(), "history": history}
+            if scheduler is not None:
+                state["scheduler"] = scheduler.state_dict()
+            save_state(resume_file, state)
+            del state
         pending_csv = directory / "curve.csv.tmp"
         pd.DataFrame(history).to_csv(pending_csv, index=False)
         publish_snapshot(pending_csv, directory / "curve.csv")
@@ -202,6 +214,8 @@ def fit(args, data, schedule, val, candidate, seed, stop, head_encoder=None, cac
                    optimizer="AdamW, weight decay 0.01, max gradient norm 1",
                    checkpoint=str(args.checkpoint.resolve()), episode_pack_sha256=args.digest,
                    gpu=torch.cuda.get_device_name(), elapsed_s=history[-1]["elapsed_s"], torch_version=torch.__version__)
+    if scheduler is not None:
+        summary["lr_scheduler"] = {"name": "ReduceLROnPlateau", **plateau_config}
     atomic_json(metadata_file, summary)
     return summary
 

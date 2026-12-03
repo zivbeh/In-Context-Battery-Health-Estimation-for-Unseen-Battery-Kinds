@@ -1,0 +1,2035 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>LoRA learning-rate comparison</title>
+    <style>
+:root{--ink:#183538;--muted:#506363;--line:#cad4ce;--teal:#106d63;--paper:#f6f7f3}
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;color:var(--ink);background:var(--paper);
+font:16px/1.52 'Inter','Source Sans 3','Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line)}main,nav{max-width:1140px;margin:auto;padding:0 clamp(17px,4vw,54px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:48px;font-size:14px}nav b{margin-right:auto}
+a{color:var(--teal);text-underline-offset:.23em}nav a{text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{font-family:'STIX Two Text',Georgia,serif;line-height:1.08;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,64px);max-width:900px;margin:0}h2{font-size:clamp(28px,3.2vw,38px);margin:0 0 12px}
+h3{margin:22px 0 5px;font-size:19px}h4{font-size:16px;margin:0}.hero{padding:37px 0 24px}.hero p,p{max-width:94ch}
+.hero p{font-size:18px;color:var(--muted)}section{padding:26px 0;border-top:1px solid var(--line)}
+.hero .result{border-left:3px solid var(--teal);padding:6px 0 6px 14px;color:var(--ink)}
+.epoch-contrast{max-width:775px}.epoch-contrast figcaption{margin:6px 9px 10px}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}figure{min-width:0;margin:0;
+background:white;border:1px solid var(--line);border-radius:5px;padding:10px 8px 3px}
+figure h3,figure h4,figure p{margin:2px 9px 3px}figure p,.note{color:var(--muted);font-size:14px}
+.table-wrap{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+caption{text-align:left;font-size:14px;font-weight:650;color:var(--muted);padding:0 0 6px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #e3e8e4}th:first-child,td:first-child{text-align:left}
+thead{background:#e7eeea}details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:650;cursor:pointer}
+.legend,.downloads{display:flex;gap:10px 18px;flex-wrap:wrap}.legend span{font-size:13px}.legend i{display:inline-block;
+width:15px;height:3px;vertical-align:middle;margin-right:5px}.downloads a{font-size:14px}
+@media(max-width:740px){.plots{grid-template-columns:1fr}nav{gap:9px;font-size:12px}td,th{white-space:nowrap;padding:4px 6px}
+.hero,section{padding:20px 0}.hero p{font-size:16px}}
+</style></head><body><main><div class="hero"><h1>Does reducing LoRA’s learning rate improve validation error?</h1>
+    <p>Chronos-2 · 75% of eligible query clips per cell · Five paired seeds · 100 epochs</p>
+    <p class="result">Mean best validation MAE was <strong>2.954</strong> SoH points with the fixed rate and
+    <strong>3.068</strong> with the plateau schedule. The paired change was <strong>+0.114</strong>
+    points. The scheduled run had lower error in 0 of five seeds.</p></div>
+    <section><h2>Validation checkpoints</h2><p>Each seed retained its lowest validation MAE over 100 epochs.
+    The comparison averages those five paired differences. Negative changes favor the schedule.
+    Validation covered 2,836 queries from six cells at five support counts. Each score gives equal weight
+    to cells within each represented dataset, then to datasets and support counts.</p><div class="table-wrap"><table><caption>Lowest validation MAE per seed, in SoH points</caption><thead><tr><th scope="col">Seed</th><th scope="col">Fixed best epoch</th><th scope="col">Scheduled best epoch</th><th scope="col">Fixed MAE</th><th scope="col">Scheduled MAE</th><th scope="col">Change</th><th scope="col">Rate reduced after epoch</th></tr></thead><tbody><tr><td>282</td><td>89</td><td>72</td><td>2.956</td><td>3.054</td><td>+0.098</td><td>27, 62, 73, 84</td></tr><tr><td>283</td><td>88</td><td>89</td><td>2.927</td><td>3.124</td><td>+0.197</td><td>27, 41, 61, 72</td></tr><tr><td>284</td><td>81</td><td>79</td><td>2.964</td><td>3.093</td><td>+0.130</td><td>34, 49, 60, 71</td></tr><tr><td>285</td><td>95</td><td>60</td><td>2.927</td><td>3.059</td><td>+0.133</td><td>43, 59, 71, 82</td></tr><tr><td>286</td><td>69</td><td>73</td><td>2.997</td><td>3.012</td><td>+0.015</td><td>63, 74, 85, 96</td></tr><tr><td>Mean</td><td>—</td><td>—</td><td>2.954</td><td>3.068</td><td>+0.114</td><td>—</td></tr></tbody></table></div>
+    <div class="downloads"><a download="paired_validation.csv" href="data:text/csv;base64,c2VlZCxmaXhlZF9iZXN0X2Vwb2NoLHBsYXRlYXVfYmVzdF9lcG9jaCxmaXhlZF9iZXN0X3ZhbGlkYXRpb25fbWFlX3BwLHBsYXRlYXVfYmVzdF92YWxpZGF0aW9uX21hZV9wcCxwYWlyZWRfY2hhbmdlX3BwLHJlZHVjdGlvbnNfYWZ0ZXJfZXBvY2gsbGFzdF9lcG9jaF9sZWFybmluZ19yYXRlCjI4Miw4OSw3MiwyLjk1NTc2NzE1NDY5MzYwMzUsMy4wNTM2ODMyODA5NDQ4MjQsMC4wOTc5MTYxMjYyNTEyMjA3LCIyNywgNjIsIDczLCA4NCIsMmUtMDUKMjgzLDg4LDg5LDIuOTI3MTk5NjAyMTI3MDc1LDMuMTI0MzAwOTU2NzI2MDc0LDAuMTk3MTAxMzU0NTk4OTk5MDIsIjI3LCA0MSwgNjEsIDcyIiwyZS0wNQoyODQsODEsNzksMi45NjM3MDc5MjM4ODkxNiwzLjA5MzIzMTIwMTE3MTg3NSwwLjEyOTUyMzI3NzI4MjcxNDg0LCIzNCwgNDksIDYwLCA3MSIsMmUtMDUKMjg1LDk1LDYwLDIuOTI2ODIwMDM5NzQ5MTQ1NSwzLjA1OTM5OTg0MzIxNTk0MjQsMC4xMzI1Nzk4MDM0NjY3OTY4OCwiNDMsIDU5LCA3MSwgODIiLDJlLTA1CjI4Niw2OSw3MywyLjk5NjYzMjgxNDQwNzM0ODYsMy4wMTE4MTg4ODU4MDMyMjI3LDAuMDE1MTg2MDcxMzk1ODc0MDIzLCI2MywgNzQsIDg1LCA5NiIsMmUtMDUK">Download paired scores</a></div></section>
+    <section><h2>Learning curves</h2><p>Lines show five-seed means. Shading spans the lowest and highest seed at each epoch.</p>
+    <p>Over epochs 91–100, average validation MAE was 3.083 for the fixed rate and
+    3.140 for the schedule. The within-seed standard deviation over these ten
+    epochs averaged 0.095 and 0.031 points, respectively.</p>
+    <div class="plots"><figure><h3>Validation</h3><svg xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block" viewBox="0 0 446.4 226.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="plateau-validation_macro_mae_pp-figure_1">
+  <g id="plateau-validation_macro_mae_pp-patch_1">
+   <path d="M 0 226.8 
+L 446.4 226.8 
+L 446.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="plateau-validation_macro_mae_pp-axes_1">
+   <g id="plateau-validation_macro_mae_pp-patch_2">
+    <path d="M 66.96 183.708 
+L 437.472 183.708 
+L 437.472 47.628 
+L 66.96 47.628 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="plateau-validation_macro_mae_pp-ma8d3ccd446" d="M 66.96 -160.380525 
+L 66.96 -123.50065 
+L 70.702545 -102.4237 
+L 74.445091 -92.383719 
+L 78.187636 -97.044497 
+L 81.930182 -93.469896 
+L 85.672727 -86.109961 
+L 89.415273 -86.235064 
+L 93.157818 -83.840304 
+L 96.900364 -89.458895 
+L 100.642909 -80.436544 
+L 104.385455 -79.407301 
+L 108.128 -84.199268 
+L 111.870545 -78.528694 
+L 115.613091 -83.190268 
+L 119.355636 -76.780868 
+L 123.098182 -74.956579 
+L 126.840727 -79.180281 
+L 130.583273 -87.075569 
+L 134.325818 -76.21141 
+L 138.068364 -78.996693 
+L 141.810909 -69.475281 
+L 145.553455 -85.333251 
+L 149.296 -70.338317 
+L 153.038545 -80.03749 
+L 156.781091 -76.626273 
+L 160.523636 -92.365026 
+L 164.266182 -77.382938 
+L 168.008727 -68.443731 
+L 171.751273 -71.551487 
+L 175.493818 -67.648825 
+L 179.236364 -73.81486 
+L 182.978909 -65.615613 
+L 186.721455 -70.147152 
+L 190.464 -65.614579 
+L 194.206545 -70.88419 
+L 197.949091 -64.250932 
+L 201.691636 -68.469145 
+L 205.434182 -67.083722 
+L 209.176727 -65.453562 
+L 212.919273 -63.827796 
+L 216.661818 -60.993474 
+L 220.404364 -68.635214 
+L 224.146909 -67.820183 
+L 227.889455 -62.95595 
+L 231.632 -61.791283 
+L 235.374545 -67.554485 
+L 239.117091 -63.995634 
+L 242.859636 -62.320173 
+L 246.602182 -59.900157 
+L 250.344727 -70.732598 
+L 254.087273 -54.393266 
+L 257.829818 -57.274499 
+L 261.572364 -62.591896 
+L 265.314909 -65.311098 
+L 269.057455 -64.189961 
+L 272.8 -60.930315 
+L 276.542545 -67.471481 
+L 280.285091 -59.229499 
+L 284.027636 -60.283342 
+L 287.770182 -63.438685 
+L 291.512727 -62.615958 
+L 295.255273 -56.812765 
+L 298.997818 -61.05514 
+L 302.740364 -60.805809 
+L 306.482909 -61.088032 
+L 310.225455 -55.538107 
+L 313.968 -60.048348 
+L 317.710545 -56.575683 
+L 321.453091 -55.100415 
+L 325.195636 -65.605332 
+L 328.938182 -58.140896 
+L 332.680727 -59.473402 
+L 336.423273 -57.733669 
+L 340.165818 -57.2639 
+L 343.908364 -63.065582 
+L 347.650909 -56.678912 
+L 351.393455 -54.782973 
+L 355.136 -62.498113 
+L 358.878545 -53.466675 
+L 362.621091 -50.295244 
+L 366.363636 -52.354208 
+L 370.106182 -55.745618 
+L 373.848727 -54.834995 
+L 377.591273 -52.812264 
+L 381.333818 -55.930479 
+L 385.076364 -57.934558 
+L 388.818909 -51.959191 
+L 392.561455 -49.309113 
+L 396.304 -51.691882 
+L 400.046545 -52.703725 
+L 403.789091 -55.204479 
+L 407.531636 -49.430001 
+L 411.274182 -55.627336 
+L 415.016727 -57.775748 
+L 418.759273 -49.277455 
+L 422.501818 -54.172212 
+L 426.244364 -52.870291 
+L 429.986909 -59.146853 
+L 433.729455 -49.669151 
+L 437.472 -57.840338 
+L 437.472 -81.424007 
+L 437.472 -81.424007 
+L 433.729455 -72.224571 
+L 429.986909 -70.757257 
+L 426.244364 -67.290935 
+L 422.501818 -72.022051 
+L 418.759273 -67.208667 
+L 415.016727 -80.146208 
+L 411.274182 -68.801263 
+L 407.531636 -59.394951 
+L 403.789091 -82.713798 
+L 400.046545 -84.743032 
+L 396.304 -75.197777 
+L 392.561455 -68.848711 
+L 388.818909 -79.204522 
+L 385.076364 -79.160495 
+L 381.333818 -93.140404 
+L 377.591273 -68.435796 
+L 373.848727 -66.876291 
+L 370.106182 -65.906586 
+L 366.363636 -83.335715 
+L 362.621091 -67.291273 
+L 358.878545 -100.153526 
+L 355.136 -89.538479 
+L 351.393455 -84.05052 
+L 347.650909 -70.066156 
+L 343.908364 -73.884759 
+L 340.165818 -72.225247 
+L 336.423273 -75.87277 
+L 332.680727 -77.963055 
+L 328.938182 -67.212525 
+L 325.195636 -86.513907 
+L 321.453091 -89.252557 
+L 317.710545 -75.300469 
+L 313.968 -76.651031 
+L 310.225455 -82.230288 
+L 306.482909 -80.159412 
+L 302.740364 -73.739929 
+L 298.997818 -70.459582 
+L 295.255273 -75.460591 
+L 291.512727 -112.282837 
+L 287.770182 -84.360842 
+L 284.027636 -77.880468 
+L 280.285091 -88.7913 
+L 276.542545 -82.434319 
+L 272.8 -104.320155 
+L 269.057455 -89.638566 
+L 265.314909 -76.478997 
+L 261.572364 -83.834458 
+L 257.829818 -76.968035 
+L 254.087273 -83.275381 
+L 250.344727 -84.340598 
+L 246.602182 -85.524416 
+L 242.859636 -106.394869 
+L 239.117091 -89.545221 
+L 235.374545 -97.167155 
+L 231.632 -87.519327 
+L 227.889455 -108.126548 
+L 224.146909 -77.450929 
+L 220.404364 -87.198346 
+L 216.661818 -88.496668 
+L 212.919273 -79.753477 
+L 209.176727 -100.139685 
+L 205.434182 -103.324678 
+L 201.691636 -106.484376 
+L 197.949091 -80.36752 
+L 194.206545 -86.958599 
+L 190.464 -105.23915 
+L 186.721455 -92.075326 
+L 182.978909 -88.751965 
+L 179.236364 -87.217178 
+L 175.493818 -81.434765 
+L 171.751273 -89.8107 
+L 168.008727 -93.301183 
+L 164.266182 -87.055643 
+L 160.523636 -112.580253 
+L 156.781091 -111.846795 
+L 153.038545 -100.983729 
+L 149.296 -112.737671 
+L 145.553455 -107.159926 
+L 141.810909 -89.536908 
+L 138.068364 -103.632634 
+L 134.325818 -121.735403 
+L 130.583273 -101.39378 
+L 126.840727 -100.811993 
+L 123.098182 -97.401611 
+L 119.355636 -90.765211 
+L 115.613091 -98.897283 
+L 111.870545 -103.485934 
+L 108.128 -108.181016 
+L 104.385455 -109.906053 
+L 100.642909 -94.80634 
+L 96.900364 -101.36248 
+L 93.157818 -125.760364 
+L 89.415273 -127.125921 
+L 85.672727 -140.80209 
+L 81.930182 -107.437715 
+L 78.187636 -151.315022 
+L 74.445091 -172.986545 
+L 70.702545 -144.419486 
+L 66.96 -160.380525 
+z
+" style="stroke: #525c68; stroke-opacity: 0.12"/>
+    </defs>
+    <g clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)">
+     <use xlink:href="#plateau-validation_macro_mae_pp-ma8d3ccd446" x="0" y="226.8" style="fill: #525c68; fill-opacity: 0.12; stroke: #525c68; stroke-opacity: 0.12"/>
+    </g>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-FillBetweenPolyCollection_2">
+    <defs>
+     <path id="plateau-validation_macro_mae_pp-m085c9153e2" d="M 66.96 -160.380525 
+L 66.96 -123.50065 
+L 70.702545 -102.4237 
+L 74.445091 -92.383719 
+L 78.187636 -97.044497 
+L 81.930182 -93.469896 
+L 85.672727 -86.109961 
+L 89.415273 -86.235064 
+L 93.157818 -83.840304 
+L 96.900364 -89.458895 
+L 100.642909 -80.436544 
+L 104.385455 -79.407301 
+L 108.128 -84.199268 
+L 111.870545 -78.528694 
+L 115.613091 -83.190268 
+L 119.355636 -76.780868 
+L 123.098182 -74.956579 
+L 126.840727 -79.180281 
+L 130.583273 -87.075569 
+L 134.325818 -76.21141 
+L 138.068364 -78.996693 
+L 141.810909 -69.475281 
+L 145.553455 -85.333251 
+L 149.296 -70.338317 
+L 153.038545 -80.03749 
+L 156.781091 -76.626273 
+L 160.523636 -92.365026 
+L 164.266182 -77.382938 
+L 168.008727 -68.443731 
+L 171.751273 -71.551487 
+L 175.493818 -67.648825 
+L 179.236364 -70.932453 
+L 182.978909 -65.615613 
+L 186.721455 -70.531669 
+L 190.464 -65.614579 
+L 194.206545 -69.971777 
+L 197.949091 -64.250932 
+L 201.691636 -68.06689 
+L 205.434182 -65.786594 
+L 209.176727 -69.654355 
+L 212.919273 -69.608299 
+L 216.661818 -60.993474 
+L 220.404364 -68.635214 
+L 224.146909 -69.048506 
+L 227.889455 -65.265599 
+L 231.632 -61.791283 
+L 235.374545 -67.423198 
+L 239.117091 -71.571591 
+L 242.859636 -63.794049 
+L 246.602182 -66.44703 
+L 250.344727 -67.949065 
+L 254.087273 -61.193925 
+L 257.829818 -57.274499 
+L 261.572364 -62.598478 
+L 265.314909 -69.247049 
+L 269.057455 -63.979188 
+L 272.8 -60.769477 
+L 276.542545 -63.715101 
+L 280.285091 -63.471437 
+L 284.027636 -61.053768 
+L 287.770182 -60.335702 
+L 291.512727 -64.967685 
+L 295.255273 -56.812765 
+L 298.997818 -63.621856 
+L 302.740364 -58.150918 
+L 306.482909 -63.052517 
+L 310.225455 -68.122372 
+L 313.968 -57.235443 
+L 317.710545 -63.547203 
+L 321.453091 -58.479576 
+L 325.195636 -68.581541 
+L 328.938182 -57.495513 
+L 332.680727 -59.858894 
+L 336.423273 -56.367058 
+L 340.165818 -59.262112 
+L 343.908364 -56.994862 
+L 347.650909 -67.822749 
+L 351.393455 -61.763621 
+L 355.136 -65.220994 
+L 358.878545 -63.157516 
+L 362.621091 -64.921808 
+L 366.363636 -65.315552 
+L 370.106182 -63.139061 
+L 373.848727 -63.488082 
+L 377.591273 -60.33262 
+L 381.333818 -61.422217 
+L 385.076364 -59.047025 
+L 388.818909 -61.876972 
+L 392.561455 -59.040542 
+L 396.304 -57.661125 
+L 400.046545 -60.145492 
+L 403.789091 -61.077631 
+L 407.531636 -64.974983 
+L 411.274182 -59.71297 
+L 415.016727 -60.415127 
+L 418.759273 -64.457071 
+L 422.501818 -60.005891 
+L 426.244364 -58.207554 
+L 429.986909 -63.020719 
+L 433.729455 -61.453299 
+L 437.472 -60.755954 
+L 437.472 -72.662064 
+L 437.472 -72.662064 
+L 433.729455 -69.638188 
+L 429.986909 -73.489563 
+L 426.244364 -72.795003 
+L 422.501818 -72.276155 
+L 418.759273 -73.625743 
+L 415.016727 -75.690673 
+L 411.274182 -70.057347 
+L 407.531636 -70.047642 
+L 403.789091 -69.20151 
+L 400.046545 -69.85777 
+L 396.304 -70.481238 
+L 392.561455 -69.15253 
+L 388.818909 -73.770991 
+L 385.076364 -76.38945 
+L 381.333818 -70.069159 
+L 377.591273 -71.00798 
+L 373.848727 -73.62799 
+L 370.106182 -69.614862 
+L 366.363636 -72.210829 
+L 362.621091 -71.880502 
+L 358.878545 -76.362823 
+L 355.136 -74.40657 
+L 351.393455 -71.739032 
+L 347.650909 -73.727321 
+L 343.908364 -72.115674 
+L 340.165818 -68.847617 
+L 336.423273 -71.75695 
+L 332.680727 -73.508773 
+L 328.938182 -71.480752 
+L 325.195636 -73.476319 
+L 321.453091 -75.919224 
+L 317.710545 -72.405872 
+L 313.968 -72.466007 
+L 310.225455 -77.394413 
+L 306.482909 -71.95416 
+L 302.740364 -77.345195 
+L 298.997818 -79.962739 
+L 295.255273 -77.552586 
+L 291.512727 -91.648809 
+L 287.770182 -73.145952 
+L 284.027636 -77.880468 
+L 280.285091 -88.7913 
+L 276.542545 -80.951255 
+L 272.8 -85.934129 
+L 269.057455 -85.138586 
+L 265.314909 -78.498965 
+L 261.572364 -79.057525 
+L 257.829818 -73.970707 
+L 254.087273 -76.834421 
+L 250.344727 -85.99663 
+L 246.602182 -74.8062 
+L 242.859636 -84.623179 
+L 239.117091 -79.668723 
+L 235.374545 -73.649825 
+L 231.632 -77.578478 
+L 227.889455 -81.142699 
+L 224.146909 -94.471876 
+L 220.404364 -87.198346 
+L 216.661818 -88.496668 
+L 212.919273 -79.640723 
+L 209.176727 -100.139685 
+L 205.434182 -103.324678 
+L 201.691636 -106.484376 
+L 197.949091 -79.129572 
+L 194.206545 -83.022271 
+L 190.464 -99.509853 
+L 186.721455 -92.075326 
+L 182.978909 -82.220941 
+L 179.236364 -87.217178 
+L 175.493818 -83.674792 
+L 171.751273 -90.453298 
+L 168.008727 -91.077999 
+L 164.266182 -87.055643 
+L 160.523636 -112.580253 
+L 156.781091 -111.846795 
+L 153.038545 -100.983729 
+L 149.296 -112.737671 
+L 145.553455 -107.159926 
+L 141.810909 -89.536908 
+L 138.068364 -103.632634 
+L 134.325818 -121.735403 
+L 130.583273 -101.39378 
+L 126.840727 -100.811993 
+L 123.098182 -97.401611 
+L 119.355636 -90.765211 
+L 115.613091 -98.897283 
+L 111.870545 -103.485934 
+L 108.128 -108.181016 
+L 104.385455 -109.906053 
+L 100.642909 -94.80634 
+L 96.900364 -101.36248 
+L 93.157818 -125.760364 
+L 89.415273 -127.125921 
+L 85.672727 -140.80209 
+L 81.930182 -107.437715 
+L 78.187636 -151.315022 
+L 74.445091 -172.986545 
+L 70.702545 -144.419486 
+L 66.96 -160.380525 
+z
+" style="stroke: #16756c; stroke-opacity: 0.12"/>
+    </defs>
+    <g clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)">
+     <use xlink:href="#plateau-validation_macro_mae_pp-m085c9153e2" x="0" y="226.8" style="fill: #16756c; fill-opacity: 0.12; stroke: #16756c; stroke-opacity: 0.12"/>
+    </g>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-matplotlib.axis_1">
+    <g id="plateau-validation_macro_mae_pp-xtick_1">
+     <g id="plateau-validation_macro_mae_pp-line2d_1">
+      <defs>
+       <path id="plateau-validation_macro_mae_pp-m5dd306b02c" d="M 0 0 
+L 0 3.5 
+" style="stroke: #43534e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m5dd306b02c" x="138.068364" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="138.068364" y="198.305656" transform="rotate(-0 138.068364 198.305656)">20</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-xtick_2">
+     <g id="plateau-validation_macro_mae_pp-line2d_2">
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m5dd306b02c" x="212.919273" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="212.919273" y="198.305656" transform="rotate(-0 212.919273 198.305656)">40</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-xtick_3">
+     <g id="plateau-validation_macro_mae_pp-line2d_3">
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m5dd306b02c" x="287.770182" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="287.770182" y="198.305656" transform="rotate(-0 287.770182 198.305656)">60</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-xtick_4">
+     <g id="plateau-validation_macro_mae_pp-line2d_4">
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m5dd306b02c" x="362.621091" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="362.621091" y="198.305656" transform="rotate(-0 362.621091 198.305656)">80</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-xtick_5">
+     <g id="plateau-validation_macro_mae_pp-line2d_5">
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m5dd306b02c" x="437.472" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="437.472" y="198.305656" transform="rotate(-0 437.472 198.305656)">100</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="252.216" y="212.306437" transform="rotate(-0 252.216 212.306437)">Epoch</text>
+    </g>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-matplotlib.axis_2">
+    <g id="plateau-validation_macro_mae_pp-ytick_1">
+     <g id="plateau-validation_macro_mae_pp-line2d_6">
+      <path d="M 66.96 171.418734 
+L 437.472 171.418734 
+" clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-line2d_7">
+      <defs>
+       <path id="plateau-validation_macro_mae_pp-m59f268d508" d="M 0 0 
+L -3.5 0 
+" style="stroke: #43534e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m59f268d508" x="66.96" y="171.418734" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="175.217562" transform="rotate(-0 59.96 175.217562)">3.0</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-ytick_2">
+     <g id="plateau-validation_macro_mae_pp-line2d_8">
+      <path d="M 66.96 129.714617 
+L 437.472 129.714617 
+" clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-line2d_9">
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m59f268d508" x="66.96" y="129.714617" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="133.513445" transform="rotate(-0 59.96 133.513445)">3.5</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-ytick_3">
+     <g id="plateau-validation_macro_mae_pp-line2d_10">
+      <path d="M 66.96 88.0105 
+L 437.472 88.0105 
+" clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-line2d_11">
+      <g>
+       <use xlink:href="#plateau-validation_macro_mae_pp-m59f268d508" x="66.96" y="88.0105" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-validation_macro_mae_pp-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="91.809328" transform="rotate(-0 59.96 91.809328)">4.0</text>
+     </g>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="37.654531" y="115.668" transform="rotate(-90 37.654531 115.668)">MAE (SoH points)</text>
+    </g>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-line2d_12">
+    <path d="M 66.96 86.404982 
+L 70.702545 109.801706 
+L 74.445091 105.445041 
+L 78.187636 111.564244 
+L 81.930182 127.210873 
+L 85.672727 123.918821 
+L 89.415273 130.332855 
+L 93.157818 125.108187 
+L 96.900364 129.901025 
+L 100.642909 139.673817 
+L 104.385455 133.937679 
+L 108.128 128.500771 
+L 111.870545 140.563794 
+L 115.613091 136.095071 
+L 119.355636 144.992283 
+L 123.098182 146.685463 
+L 126.840727 141.356465 
+L 130.583273 132.065847 
+L 134.325818 135.375116 
+L 138.068364 140.842839 
+L 141.810909 145.137388 
+L 145.553455 130.551367 
+L 149.296 134.034349 
+L 153.038545 135.286961 
+L 156.781091 132.978462 
+L 160.523636 123.450321 
+L 164.266182 144.81023 
+L 168.008727 146.934492 
+L 171.751273 147.688652 
+L 175.493818 152.740172 
+L 179.236364 145.955632 
+L 182.978909 151.704242 
+L 186.721455 146.15046 
+L 190.464 144.811602 
+L 194.206545 151.497889 
+L 197.949091 154.231532 
+L 201.691636 142.228127 
+L 205.434182 145.609778 
+L 209.176727 142.044109 
+L 212.919273 155.079744 
+L 216.661818 156.027526 
+L 220.404364 150.171452 
+L 224.146909 153.527537 
+L 227.889455 150.580735 
+L 231.632 152.184964 
+L 235.374545 147.105684 
+L 239.117091 151.288635 
+L 242.859636 151.741549 
+L 246.602182 156.463107 
+L 250.344727 150.604714 
+L 254.087273 155.207707 
+L 257.829818 161.008542 
+L 261.572364 158.288605 
+L 265.314909 157.619235 
+L 269.057455 151.056752 
+L 272.8 146.783768 
+L 276.542545 151.268586 
+L 280.285091 153.141556 
+L 284.027636 157.075845 
+L 287.770182 153.420224 
+L 291.512727 150.226433 
+L 295.255273 158.082036 
+L 298.997818 162.123105 
+L 302.740364 157.820061 
+L 306.482909 159.180272 
+L 310.225455 159.425746 
+L 313.968 158.131043 
+L 317.710545 161.215699 
+L 321.453091 158.659007 
+L 325.195636 154.853934 
+L 328.938182 164.41433 
+L 332.680727 156.909557 
+L 336.423273 163.239139 
+L 340.165818 162.112513 
+L 343.908364 160.161769 
+L 347.650909 163.556994 
+L 351.393455 161.995122 
+L 355.136 157.08187 
+L 358.878545 158.868431 
+L 362.621091 168.223416 
+L 366.363636 164.208999 
+L 370.106182 165.960262 
+L 373.848727 165.570507 
+L 377.591273 166.544924 
+L 381.333818 160.368628 
+L 385.076364 161.203052 
+L 388.818909 166.159079 
+L 392.561455 168.28978 
+L 396.304 167.677798 
+L 400.046545 159.508178 
+L 403.789091 161.132683 
+L 407.531636 171.446722 
+L 411.274182 165.964621 
+L 415.016727 159.260918 
+L 418.759273 167.425877 
+L 422.501818 164.639158 
+L 426.244364 167.800002 
+L 429.986909 162.933757 
+L 433.729455 167.457715 
+L 437.472 157.036717 
+" clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #525c68; stroke-width: 2"/>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-line2d_13">
+    <path d="M 66.96 86.404982 
+L 70.702545 109.801706 
+L 74.445091 105.445041 
+L 78.187636 111.564244 
+L 81.930182 127.210873 
+L 85.672727 123.918821 
+L 89.415273 130.332855 
+L 93.157818 125.108187 
+L 96.900364 129.901025 
+L 100.642909 139.673817 
+L 104.385455 133.937679 
+L 108.128 128.500771 
+L 111.870545 140.563794 
+L 115.613091 136.095071 
+L 119.355636 144.992283 
+L 123.098182 146.685463 
+L 126.840727 141.356465 
+L 130.583273 132.065847 
+L 134.325818 135.375116 
+L 138.068364 140.842839 
+L 141.810909 145.137388 
+L 145.553455 130.551367 
+L 149.296 134.034349 
+L 153.038545 135.286961 
+L 156.781091 132.978462 
+L 160.523636 123.450321 
+L 164.266182 144.81023 
+L 168.008727 148.558011 
+L 171.751273 143.870088 
+L 175.493818 152.574417 
+L 179.236364 148.644122 
+L 182.978909 151.726761 
+L 186.721455 146.049757 
+L 190.464 147.701116 
+L 194.206545 150.912343 
+L 197.949091 155.472009 
+L 201.691636 138.41724 
+L 205.434182 148.692278 
+L 209.176727 143.216027 
+L 212.919273 153.363608 
+L 216.661818 154.855473 
+L 220.404364 150.0542 
+L 224.146909 148.362026 
+L 227.889455 153.038471 
+L 231.632 157.711614 
+L 235.374545 155.872506 
+L 239.117091 151.547421 
+L 242.859636 153.53612 
+L 246.602182 154.849372 
+L 250.344727 153.461034 
+L 254.087273 155.76402 
+L 257.829818 158.26819 
+L 261.572364 155.309162 
+L 265.314909 151.479689 
+L 269.057455 152.67685 
+L 272.8 154.97432 
+L 276.542545 154.371963 
+L 280.285091 151.555292 
+L 284.027636 156.888701 
+L 287.770182 160.205543 
+L 291.512727 151.340972 
+L 295.255273 159.17725 
+L 298.997818 154.967336 
+L 302.740364 157.785634 
+L 306.482909 158.313792 
+L 310.225455 154.639725 
+L 313.968 161.516472 
+L 317.710545 157.579245 
+L 321.453091 158.926343 
+L 325.195636 155.919326 
+L 328.938182 161.44804 
+L 332.680727 160.974803 
+L 336.423273 160.511836 
+L 340.165818 160.951521 
+L 343.908364 159.795555 
+L 347.650909 157.298895 
+L 351.393455 161.128909 
+L 355.136 159.067677 
+L 358.878545 159.107676 
+L 362.621091 158.654687 
+L 366.363636 158.008796 
+L 370.106182 159.84504 
+L 373.848727 158.305544 
+L 377.591273 159.99973 
+L 381.333818 159.96751 
+L 385.076364 157.209646 
+L 388.818909 159.027515 
+L 392.561455 161.164652 
+L 396.304 161.78561 
+L 400.046545 160.828915 
+L 403.789091 160.344542 
+L 407.531636 159.358113 
+L 411.274182 160.757938 
+L 415.016727 158.166973 
+L 418.759273 158.024701 
+L 422.501818 160.202114 
+L 426.244364 159.621047 
+L 429.986909 159.04797 
+L 433.729455 161.626884 
+L 437.472 159.917556 
+" clip-path="url(#plateau-validation_macro_mae_pp-p8ecbf921b4)" style="fill: none; stroke: #16756c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-patch_3">
+    <path d="M 66.96 183.708 
+L 437.472 183.708 
+" style="fill: none; stroke: #cbd3cf; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-validation_macro_mae_pp-legend_1">
+    <g id="plateau-validation_macro_mae_pp-line2d_14">
+     <path d="M 146.779281 32.725656 
+L 156.779281 32.725656 
+L 166.779281 32.725656 
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #525c68; stroke-width: 2"/>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="174.779281" y="36.225656" transform="rotate(-0 174.779281 36.225656)">Fixed rate</text>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-line2d_15">
+     <path d="M 244.183969 32.725656 
+L 254.183969 32.725656 
+L 264.183969 32.725656 
+" style="fill: none; stroke: #16756c; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-validation_macro_mae_pp-text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="272.183969" y="36.225656" transform="rotate(-0 272.183969 36.225656)">Plateau schedule</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="plateau-validation_macro_mae_pp-p8ecbf921b4">
+   <rect x="66.96" y="47.628" width="370.512" height="136.08"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+    <figure><h3>Training</h3><svg xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block" viewBox="0 0 446.4 226.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="plateau-training_huber_pp-figure_1">
+  <g id="plateau-training_huber_pp-patch_1">
+   <path d="M 0 226.8 
+L 446.4 226.8 
+L 446.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="plateau-training_huber_pp-axes_1">
+   <g id="plateau-training_huber_pp-patch_2">
+    <path d="M 66.96 183.708 
+L 437.472 183.708 
+L 437.472 47.628 
+L 66.96 47.628 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="plateau-training_huber_pp-FillBetweenPolyCollection_1">
+    <defs>
+     <path id="plateau-training_huber_pp-ma6909c8447" d="M 66.96 -172.986545 
+L 66.96 -157.847367 
+L 70.702545 -99.797691 
+L 74.445091 -88.53884 
+L 78.187636 -87.461126 
+L 81.930182 -83.869918 
+L 85.672727 -76.398882 
+L 89.415273 -79.37023 
+L 93.157818 -76.621196 
+L 96.900364 -79.07879 
+L 100.642909 -76.115112 
+L 104.385455 -75.506543 
+L 108.128 -75.802378 
+L 111.870545 -76.113226 
+L 115.613091 -66.991345 
+L 119.355636 -71.01238 
+L 123.098182 -64.705792 
+L 126.840727 -66.818339 
+L 130.583273 -67.676232 
+L 134.325818 -72.755815 
+L 138.068364 -68.141427 
+L 141.810909 -62.054877 
+L 145.553455 -66.884272 
+L 149.296 -62.579454 
+L 153.038545 -63.693298 
+L 156.781091 -70.336972 
+L 160.523636 -65.783331 
+L 164.266182 -70.48793 
+L 168.008727 -64.925036 
+L 171.751273 -64.097678 
+L 175.493818 -67.150432 
+L 179.236364 -57.655528 
+L 182.978909 -69.877394 
+L 186.721455 -63.189128 
+L 190.464 -65.266488 
+L 194.206545 -63.954952 
+L 197.949091 -71.776576 
+L 201.691636 -66.944814 
+L 205.434182 -61.512775 
+L 209.176727 -57.511855 
+L 212.919273 -62.638604 
+L 216.661818 -63.529142 
+L 220.404364 -59.258424 
+L 224.146909 -58.514237 
+L 227.889455 -55.26388 
+L 231.632 -57.464887 
+L 235.374545 -61.669262 
+L 239.117091 -62.390332 
+L 242.859636 -61.613643 
+L 246.602182 -65.060996 
+L 250.344727 -59.089496 
+L 254.087273 -63.917609 
+L 257.829818 -64.827895 
+L 261.572364 -60.596833 
+L 265.314909 -58.897308 
+L 269.057455 -58.181985 
+L 272.8 -60.709526 
+L 276.542545 -58.726717 
+L 280.285091 -56.167709 
+L 284.027636 -63.170677 
+L 287.770182 -59.262392 
+L 291.512727 -53.435833 
+L 295.255273 -56.023975 
+L 298.997818 -58.924256 
+L 302.740364 -62.634275 
+L 306.482909 -57.88955 
+L 310.225455 -56.728261 
+L 313.968 -62.581096 
+L 317.710545 -55.98233 
+L 321.453091 -63.098745 
+L 325.195636 -55.69223 
+L 328.938182 -53.898078 
+L 332.680727 -52.811949 
+L 336.423273 -57.285509 
+L 340.165818 -59.040256 
+L 343.908364 -51.247918 
+L 347.650909 -51.128751 
+L 351.393455 -58.689942 
+L 355.136 -56.27099 
+L 358.878545 -57.598042 
+L 362.621091 -52.032713 
+L 366.363636 -62.248693 
+L 370.106182 -54.788824 
+L 373.848727 -56.660539 
+L 377.591273 -54.433772 
+L 381.333818 -60.596572 
+L 385.076364 -57.151015 
+L 388.818909 -57.205158 
+L 392.561455 -55.166648 
+L 396.304 -55.475678 
+L 400.046545 -56.88968 
+L 403.789091 -49.277455 
+L 407.531636 -52.759531 
+L 411.274182 -53.065064 
+L 415.016727 -50.899324 
+L 418.759273 -58.972836 
+L 422.501818 -56.135614 
+L 426.244364 -52.710573 
+L 429.986909 -50.572793 
+L 433.729455 -52.354986 
+L 437.472 -54.727901 
+L 437.472 -67.606752 
+L 437.472 -67.606752 
+L 433.729455 -63.545262 
+L 429.986909 -61.008288 
+L 426.244364 -69.625727 
+L 422.501818 -64.787126 
+L 418.759273 -68.97347 
+L 415.016727 -58.735926 
+L 411.274182 -67.625552 
+L 407.531636 -64.49987 
+L 403.789091 -68.224923 
+L 400.046545 -67.120331 
+L 396.304 -65.170005 
+L 392.561455 -64.67398 
+L 388.818909 -68.038357 
+L 385.076364 -68.821284 
+L 381.333818 -72.90796 
+L 377.591273 -70.38741 
+L 373.848727 -62.982081 
+L 370.106182 -64.156391 
+L 366.363636 -67.853955 
+L 362.621091 -71.022371 
+L 358.878545 -66.951859 
+L 355.136 -66.477549 
+L 351.393455 -65.442995 
+L 347.650909 -68.876002 
+L 343.908364 -71.339382 
+L 340.165818 -70.557714 
+L 336.423273 -76.092749 
+L 332.680727 -66.59626 
+L 328.938182 -65.221254 
+L 325.195636 -63.594209 
+L 321.453091 -72.680439 
+L 317.710545 -64.109151 
+L 313.968 -72.086061 
+L 310.225455 -72.324291 
+L 306.482909 -73.486631 
+L 302.740364 -69.655064 
+L 298.997818 -72.748739 
+L 295.255273 -69.236063 
+L 291.512727 -72.353213 
+L 287.770182 -70.075976 
+L 284.027636 -73.898069 
+L 280.285091 -76.55267 
+L 276.542545 -72.028665 
+L 272.8 -70.544642 
+L 269.057455 -71.661424 
+L 265.314909 -65.566592 
+L 261.572364 -72.82095 
+L 257.829818 -69.814356 
+L 254.087273 -77.47778 
+L 250.344727 -72.471904 
+L 246.602182 -68.476974 
+L 242.859636 -73.58119 
+L 239.117091 -78.309777 
+L 235.374545 -73.694213 
+L 231.632 -68.198987 
+L 227.889455 -68.528104 
+L 224.146909 -73.551829 
+L 220.404364 -73.603586 
+L 216.661818 -78.305328 
+L 212.919273 -75.380521 
+L 209.176727 -72.804797 
+L 205.434182 -69.723274 
+L 201.691636 -74.898373 
+L 197.949091 -77.431788 
+L 194.206545 -81.002182 
+L 190.464 -78.685067 
+L 186.721455 -71.233542 
+L 182.978909 -71.256139 
+L 179.236364 -74.749115 
+L 175.493818 -73.120246 
+L 171.751273 -76.059549 
+L 168.008727 -83.436344 
+L 164.266182 -79.36341 
+L 160.523636 -78.775789 
+L 156.781091 -75.107447 
+L 153.038545 -78.162918 
+L 149.296 -72.65969 
+L 145.553455 -83.497196 
+L 141.810909 -81.327904 
+L 138.068364 -77.644652 
+L 134.325818 -83.304865 
+L 130.583273 -79.678925 
+L 126.840727 -81.929658 
+L 123.098182 -80.345269 
+L 119.355636 -83.882299 
+L 115.613091 -80.433621 
+L 111.870545 -84.711092 
+L 108.128 -89.694432 
+L 104.385455 -83.179707 
+L 100.642909 -86.514911 
+L 96.900364 -92.282566 
+L 93.157818 -91.45114 
+L 89.415273 -89.752146 
+L 85.672727 -94.620453 
+L 81.930182 -105.021688 
+L 78.187636 -95.682355 
+L 74.445091 -104.280497 
+L 70.702545 -116.479166 
+L 66.96 -172.986545 
+z
+" style="stroke: #525c68; stroke-opacity: 0.12"/>
+    </defs>
+    <g clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)">
+     <use xlink:href="#plateau-training_huber_pp-ma6909c8447" x="0" y="226.8" style="fill: #525c68; fill-opacity: 0.12; stroke: #525c68; stroke-opacity: 0.12"/>
+    </g>
+   </g>
+   <g id="plateau-training_huber_pp-FillBetweenPolyCollection_2">
+    <defs>
+     <path id="plateau-training_huber_pp-mf98ff7e99b" d="M 66.96 -172.986545 
+L 66.96 -157.847367 
+L 70.702545 -99.797691 
+L 74.445091 -88.53884 
+L 78.187636 -87.461126 
+L 81.930182 -83.869918 
+L 85.672727 -76.398882 
+L 89.415273 -79.37023 
+L 93.157818 -76.621196 
+L 96.900364 -79.07879 
+L 100.642909 -76.115112 
+L 104.385455 -75.506543 
+L 108.128 -75.802378 
+L 111.870545 -76.113226 
+L 115.613091 -66.991345 
+L 119.355636 -71.01238 
+L 123.098182 -64.705792 
+L 126.840727 -66.818339 
+L 130.583273 -67.676232 
+L 134.325818 -72.755815 
+L 138.068364 -68.141427 
+L 141.810909 -62.054877 
+L 145.553455 -66.884272 
+L 149.296 -62.579454 
+L 153.038545 -63.693298 
+L 156.781091 -70.336972 
+L 160.523636 -65.783331 
+L 164.266182 -70.48793 
+L 168.008727 -64.925036 
+L 171.751273 -64.097678 
+L 175.493818 -67.150432 
+L 179.236364 -57.655528 
+L 182.978909 -68.252361 
+L 186.721455 -63.189128 
+L 190.464 -63.3799 
+L 194.206545 -63.954952 
+L 197.949091 -71.776576 
+L 201.691636 -65.415806 
+L 205.434182 -62.884968 
+L 209.176727 -55.863204 
+L 212.919273 -61.688992 
+L 216.661818 -63.529142 
+L 220.404364 -60.160549 
+L 224.146909 -58.521511 
+L 227.889455 -54.431527 
+L 231.632 -57.464887 
+L 235.374545 -61.563342 
+L 239.117091 -59.605829 
+L 242.859636 -60.668433 
+L 246.602182 -63.994227 
+L 250.344727 -58.700013 
+L 254.087273 -63.917609 
+L 257.829818 -64.75259 
+L 261.572364 -58.300515 
+L 265.314909 -59.291834 
+L 269.057455 -59.860135 
+L 272.8 -59.908103 
+L 276.542545 -60.498012 
+L 280.285091 -57.186817 
+L 284.027636 -62.45545 
+L 287.770182 -60.283981 
+L 291.512727 -51.999137 
+L 295.255273 -56.023975 
+L 298.997818 -58.924256 
+L 302.740364 -58.893255 
+L 306.482909 -58.433742 
+L 310.225455 -56.661847 
+L 313.968 -60.0682 
+L 317.710545 -56.24796 
+L 321.453091 -62.293933 
+L 325.195636 -55.90617 
+L 328.938182 -52.321021 
+L 332.680727 -53.583212 
+L 336.423273 -57.714731 
+L 340.165818 -58.713671 
+L 343.908364 -51.366178 
+L 347.650909 -52.674303 
+L 351.393455 -59.74367 
+L 355.136 -54.088988 
+L 358.878545 -57.664689 
+L 362.621091 -54.292331 
+L 366.363636 -63.88332 
+L 370.106182 -55.648109 
+L 373.848727 -56.073956 
+L 377.591273 -52.826147 
+L 381.333818 -59.501173 
+L 385.076364 -56.000671 
+L 388.818909 -56.023989 
+L 392.561455 -57.482704 
+L 396.304 -56.824394 
+L 400.046545 -55.799458 
+L 403.789091 -50.449293 
+L 407.531636 -56.21314 
+L 411.274182 -55.217137 
+L 415.016727 -53.654951 
+L 418.759273 -58.110162 
+L 422.501818 -57.799972 
+L 426.244364 -53.639735 
+L 429.986909 -52.153867 
+L 433.729455 -53.258124 
+L 437.472 -54.258274 
+L 437.472 -69.57988 
+L 437.472 -69.57988 
+L 433.729455 -66.413961 
+L 429.986909 -64.443832 
+L 426.244364 -73.84248 
+L 422.501818 -68.789113 
+L 418.759273 -71.753311 
+L 415.016727 -60.928319 
+L 411.274182 -69.43382 
+L 407.531636 -66.994849 
+L 403.789091 -69.24174 
+L 400.046545 -70.261762 
+L 396.304 -68.772762 
+L 392.561455 -67.377894 
+L 388.818909 -67.291997 
+L 385.076364 -71.299816 
+L 381.333818 -73.811857 
+L 377.591273 -70.855481 
+L 373.848727 -65.269218 
+L 370.106182 -66.179985 
+L 366.363636 -68.036736 
+L 362.621091 -72.012447 
+L 358.878545 -66.284075 
+L 355.136 -67.362784 
+L 351.393455 -66.272863 
+L 347.650909 -71.550923 
+L 343.908364 -70.84186 
+L 340.165818 -70.407571 
+L 336.423273 -74.346271 
+L 332.680727 -67.627787 
+L 328.938182 -66.308866 
+L 325.195636 -65.399849 
+L 321.453091 -69.812039 
+L 317.710545 -63.99611 
+L 313.968 -71.09291 
+L 310.225455 -71.450735 
+L 306.482909 -73.357407 
+L 302.740364 -69.686713 
+L 298.997818 -73.223153 
+L 295.255273 -68.652323 
+L 291.512727 -71.189679 
+L 287.770182 -70.075976 
+L 284.027636 -74.079523 
+L 280.285091 -73.102941 
+L 276.542545 -67.888965 
+L 272.8 -69.690658 
+L 269.057455 -69.122927 
+L 265.314909 -65.716642 
+L 261.572364 -72.894343 
+L 257.829818 -68.495007 
+L 254.087273 -76.300155 
+L 250.344727 -71.147229 
+L 246.602182 -68.019965 
+L 242.859636 -72.486843 
+L 239.117091 -77.433638 
+L 235.374545 -69.540301 
+L 231.632 -67.216958 
+L 227.889455 -68.726006 
+L 224.146909 -73.551829 
+L 220.404364 -73.556163 
+L 216.661818 -75.823094 
+L 212.919273 -74.087694 
+L 209.176727 -72.804797 
+L 205.434182 -68.082844 
+L 201.691636 -74.898373 
+L 197.949091 -73.674475 
+L 194.206545 -80.197331 
+L 190.464 -78.685067 
+L 186.721455 -70.154439 
+L 182.978909 -70.521435 
+L 179.236364 -76.056132 
+L 175.493818 -73.120246 
+L 171.751273 -74.552414 
+L 168.008727 -83.436344 
+L 164.266182 -79.36341 
+L 160.523636 -78.775789 
+L 156.781091 -75.107447 
+L 153.038545 -78.162918 
+L 149.296 -72.65969 
+L 145.553455 -83.497196 
+L 141.810909 -81.327904 
+L 138.068364 -77.644652 
+L 134.325818 -83.304865 
+L 130.583273 -79.678925 
+L 126.840727 -81.929658 
+L 123.098182 -80.345269 
+L 119.355636 -83.882299 
+L 115.613091 -80.433621 
+L 111.870545 -84.711092 
+L 108.128 -89.694432 
+L 104.385455 -83.179707 
+L 100.642909 -86.514911 
+L 96.900364 -92.282566 
+L 93.157818 -91.45114 
+L 89.415273 -89.752146 
+L 85.672727 -94.620453 
+L 81.930182 -105.021688 
+L 78.187636 -95.682355 
+L 74.445091 -104.280497 
+L 70.702545 -116.479166 
+L 66.96 -172.986545 
+z
+" style="stroke: #16756c; stroke-opacity: 0.12"/>
+    </defs>
+    <g clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)">
+     <use xlink:href="#plateau-training_huber_pp-mf98ff7e99b" x="0" y="226.8" style="fill: #16756c; fill-opacity: 0.12; stroke: #16756c; stroke-opacity: 0.12"/>
+    </g>
+   </g>
+   <g id="plateau-training_huber_pp-matplotlib.axis_1">
+    <g id="plateau-training_huber_pp-xtick_1">
+     <g id="plateau-training_huber_pp-line2d_1">
+      <defs>
+       <path id="plateau-training_huber_pp-mbec754336a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #43534e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-mbec754336a" x="138.068364" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="138.068364" y="198.305656" transform="rotate(-0 138.068364 198.305656)">20</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-xtick_2">
+     <g id="plateau-training_huber_pp-line2d_2">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-mbec754336a" x="212.919273" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="212.919273" y="198.305656" transform="rotate(-0 212.919273 198.305656)">40</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-xtick_3">
+     <g id="plateau-training_huber_pp-line2d_3">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-mbec754336a" x="287.770182" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="287.770182" y="198.305656" transform="rotate(-0 287.770182 198.305656)">60</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-xtick_4">
+     <g id="plateau-training_huber_pp-line2d_4">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-mbec754336a" x="362.621091" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="362.621091" y="198.305656" transform="rotate(-0 362.621091 198.305656)">80</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-xtick_5">
+     <g id="plateau-training_huber_pp-line2d_5">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-mbec754336a" x="437.472" y="183.708" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="437.472" y="198.305656" transform="rotate(-0 437.472 198.305656)">100</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="252.216" y="212.306437" transform="rotate(-0 252.216 212.306437)">Epoch</text>
+    </g>
+   </g>
+   <g id="plateau-training_huber_pp-matplotlib.axis_2">
+    <g id="plateau-training_huber_pp-ytick_1">
+     <g id="plateau-training_huber_pp-line2d_6">
+      <path d="M 66.96 178.978501 
+L 437.472 178.978501 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-training_huber_pp-line2d_7">
+      <defs>
+       <path id="plateau-training_huber_pp-ma29b7ab1c3" d="M 0 0 
+L -3.5 0 
+" style="stroke: #43534e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-ma29b7ab1c3" x="66.96" y="178.978501" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="182.77733" transform="rotate(-0 59.96 182.77733)">2.0</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-ytick_2">
+     <g id="plateau-training_huber_pp-line2d_8">
+      <path d="M 66.96 148.46291 
+L 437.472 148.46291 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-training_huber_pp-line2d_9">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-ma29b7ab1c3" x="66.96" y="148.46291" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="152.261738" transform="rotate(-0 59.96 152.261738)">2.5</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-ytick_3">
+     <g id="plateau-training_huber_pp-line2d_10">
+      <path d="M 66.96 117.947318 
+L 437.472 117.947318 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-training_huber_pp-line2d_11">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-ma29b7ab1c3" x="66.96" y="117.947318" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="121.746146" transform="rotate(-0 59.96 121.746146)">3.0</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-ytick_4">
+     <g id="plateau-training_huber_pp-line2d_12">
+      <path d="M 66.96 87.431727 
+L 437.472 87.431727 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-training_huber_pp-line2d_13">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-ma29b7ab1c3" x="66.96" y="87.431727" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="91.230555" transform="rotate(-0 59.96 91.230555)">3.5</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-ytick_5">
+     <g id="plateau-training_huber_pp-line2d_14">
+      <path d="M 66.96 56.916135 
+L 437.472 56.916135 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-training_huber_pp-line2d_15">
+      <g>
+       <use xlink:href="#plateau-training_huber_pp-ma29b7ab1c3" x="66.96" y="56.916135" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-training_huber_pp-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="59.96" y="60.714963" transform="rotate(-0 59.96 60.714963)">4.0</text>
+     </g>
+    </g>
+    <g id="plateau-training_huber_pp-text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="37.654531" y="115.668" transform="rotate(-90 37.654531 115.668)">Huber loss (SoH points)</text>
+    </g>
+   </g>
+   <g id="plateau-training_huber_pp-line2d_16">
+    <path d="M 66.96 60.571094 
+L 70.702545 119.121714 
+L 74.445091 130.746951 
+L 78.187636 135.191466 
+L 81.930182 134.296556 
+L 85.672727 143.04986 
+L 89.415273 142.604865 
+L 93.157818 142.228975 
+L 96.900364 142.139827 
+L 100.642909 146.124161 
+L 104.385455 146.602018 
+L 108.128 145.994038 
+L 111.870545 147.283075 
+L 115.613091 152.963365 
+L 119.355636 149.417285 
+L 123.098182 151.896314 
+L 126.840727 150.567162 
+L 130.583273 153.816094 
+L 134.325818 151.295826 
+L 138.068364 153.095657 
+L 141.810909 154.019265 
+L 145.553455 153.788628 
+L 149.296 158.376744 
+L 153.038545 158.515522 
+L 156.781091 154.82658 
+L 160.523636 154.537179 
+L 164.266182 152.623437 
+L 168.008727 153.48381 
+L 171.751273 157.100253 
+L 175.493818 155.863195 
+L 179.236364 159.310071 
+L 182.978909 156.196098 
+L 186.721455 159.732827 
+L 190.464 154.824209 
+L 194.206545 155.492444 
+L 197.949091 152.79646 
+L 201.691636 155.787826 
+L 205.434182 161.075499 
+L 209.176727 159.712433 
+L 212.919273 158.1032 
+L 216.661818 155.815432 
+L 220.404364 157.409698 
+L 224.146909 159.232298 
+L 227.889455 163.744754 
+L 231.632 161.87768 
+L 235.374545 159.251752 
+L 239.117091 160.08061 
+L 242.859636 160.326308 
+L 246.602182 159.31055 
+L 250.344727 163.853227 
+L 254.087273 156.903663 
+L 257.829818 159.52531 
+L 261.572364 160.636613 
+L 265.314909 164.413595 
+L 269.057455 162.323579 
+L 272.8 162.206967 
+L 276.542545 161.390941 
+L 280.285091 160.134987 
+L 284.027636 157.975873 
+L 287.770182 161.336417 
+L 291.512727 162.316849 
+L 295.255273 164.121246 
+L 298.997818 162.97037 
+L 302.740364 162.061543 
+L 306.482909 162.430245 
+L 310.225455 162.245226 
+L 313.968 160.521758 
+L 317.710545 165.864749 
+L 321.453091 159.889888 
+L 325.195636 167.357867 
+L 328.938182 164.469565 
+L 332.680727 164.510448 
+L 336.423273 160.796391 
+L 340.165818 161.682485 
+L 343.908364 163.437959 
+L 347.650909 165.531799 
+L 351.393455 163.676729 
+L 355.136 166.225667 
+L 358.878545 163.766078 
+L 362.621091 161.965869 
+L 366.363636 161.845159 
+L 370.106182 165.431086 
+L 373.848727 167.586028 
+L 377.591273 163.38492 
+L 381.333818 161.320812 
+L 385.076364 161.695955 
+L 388.818909 164.877915 
+L 392.561455 166.522111 
+L 396.304 167.201874 
+L 400.046545 165.62138 
+L 403.789091 164.726122 
+L 407.531636 168.244256 
+L 411.274182 165.261577 
+L 415.016727 171.690233 
+L 418.759273 165.219362 
+L 422.501818 167.064043 
+L 426.244364 166.985506 
+L 429.986909 170.148213 
+L 433.729455 169.553826 
+L 437.472 166.372998 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #525c68; stroke-width: 2"/>
+   </g>
+   <g id="plateau-training_huber_pp-line2d_17">
+    <path d="M 66.96 60.571094 
+L 70.702545 119.121714 
+L 74.445091 130.746951 
+L 78.187636 135.191466 
+L 81.930182 134.296556 
+L 85.672727 143.04986 
+L 89.415273 142.604865 
+L 93.157818 142.228975 
+L 96.900364 142.139827 
+L 100.642909 146.124161 
+L 104.385455 146.602018 
+L 108.128 145.994038 
+L 111.870545 147.283075 
+L 115.613091 152.963365 
+L 119.355636 149.417285 
+L 123.098182 151.896314 
+L 126.840727 150.567162 
+L 130.583273 153.816094 
+L 134.325818 151.295826 
+L 138.068364 153.095657 
+L 141.810909 154.019265 
+L 145.553455 153.788628 
+L 149.296 158.376744 
+L 153.038545 158.515522 
+L 156.781091 154.82658 
+L 160.523636 154.537179 
+L 164.266182 152.623437 
+L 168.008727 153.613087 
+L 171.751273 157.615579 
+L 175.493818 155.821419 
+L 179.236364 159.386779 
+L 182.978909 156.958475 
+L 186.721455 160.252737 
+L 190.464 155.004512 
+L 194.206545 155.006279 
+L 197.949091 154.258533 
+L 201.691636 156.216535 
+L 205.434182 160.955511 
+L 209.176727 160.254064 
+L 212.919273 158.799428 
+L 216.661818 156.694858 
+L 220.404364 157.168013 
+L 224.146909 160.057967 
+L 227.889455 164.107345 
+L 231.632 163.105664 
+L 235.374545 160.38534 
+L 239.117091 161.015949 
+L 242.859636 161.119143 
+L 246.602182 160.017251 
+L 250.344727 163.954383 
+L 254.087273 158.055767 
+L 257.829818 160.16464 
+L 261.572364 161.34922 
+L 265.314909 164.058132 
+L 269.057455 162.818425 
+L 272.8 162.987757 
+L 276.542545 162.405945 
+L 280.285091 160.946914 
+L 284.027636 158.071076 
+L 287.770182 161.481712 
+L 291.512727 163.104568 
+L 295.255273 165.399644 
+L 298.997818 162.569727 
+L 302.740364 163.411474 
+L 306.482909 162.422175 
+L 310.225455 162.921161 
+L 313.968 160.932395 
+L 317.710545 166.112899 
+L 321.453091 160.906914 
+L 325.195636 167.498871 
+L 328.938182 164.998204 
+L 332.680727 163.978503 
+L 336.423273 160.591961 
+L 340.165818 161.001566 
+L 343.908364 163.5458 
+L 347.650909 164.760592 
+L 351.393455 163.711982 
+L 355.136 165.8135 
+L 358.878545 164.07575 
+L 362.621091 161.73211 
+L 366.363636 161.066334 
+L 370.106182 165.163949 
+L 373.848727 168.179332 
+L 377.591273 162.724419 
+L 381.333818 159.778983 
+L 385.076364 160.946174 
+L 388.818909 164.624422 
+L 392.561455 165.060314 
+L 396.304 165.530494 
+L 400.046545 164.043001 
+L 403.789091 163.482889 
+L 407.531636 166.789989 
+L 411.274182 164.122698 
+L 415.016727 170.128604 
+L 418.759273 164.744072 
+L 422.501818 164.827987 
+L 426.244364 166.303509 
+L 429.986909 167.63448 
+L 433.729455 168.721007 
+L 437.472 165.037043 
+" clip-path="url(#plateau-training_huber_pp-p811d7bc4d9)" style="fill: none; stroke: #16756c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-training_huber_pp-patch_3">
+    <path d="M 66.96 183.708 
+L 437.472 183.708 
+" style="fill: none; stroke: #cbd3cf; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-training_huber_pp-legend_1">
+    <g id="plateau-training_huber_pp-line2d_18">
+     <path d="M 146.779281 32.725656 
+L 156.779281 32.725656 
+L 166.779281 32.725656 
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #525c68; stroke-width: 2"/>
+    </g>
+    <g id="plateau-training_huber_pp-text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="174.779281" y="36.225656" transform="rotate(-0 174.779281 36.225656)">Fixed rate</text>
+    </g>
+    <g id="plateau-training_huber_pp-line2d_19">
+     <path d="M 244.183969 32.725656 
+L 254.183969 32.725656 
+L 264.183969 32.725656 
+" style="fill: none; stroke: #16756c; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-training_huber_pp-text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="272.183969" y="36.225656" transform="rotate(-0 272.183969 36.225656)">Plateau schedule</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="plateau-training_huber_pp-p811d7bc4d9">
+   <rect x="66.96" y="47.628" width="370.512" height="136.08"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure></div></section>
+    <section><h2>Learning rate by seed</h2><p>Both runs started at 0.0002. After each validation pass,
+    the scheduler checked for an improvement exceeding 0.02 SoH points. With patience 10, the next epoch’s
+    rate was halved after 11 consecutive checks without that improvement, down to a floor of 0.00002.
+    The chart shows the rate used for the optimizer updates in each epoch.</p>
+    <figure class="epoch-contrast"><svg xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block" viewBox="0 0 482.4 230.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="plateau-rates-figure_1">
+  <g id="plateau-rates-patch_1">
+   <path d="M 0 230.4 
+L 482.4 230.4 
+L 482.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="plateau-rates-axes_1">
+   <g id="plateau-rates-patch_2">
+    <path d="M 72.36 186.624 
+L 472.752 186.624 
+L 472.752 50.688 
+L 72.36 50.688 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="plateau-rates-matplotlib.axis_1">
+    <g id="plateau-rates-xtick_1">
+     <g id="plateau-rates-line2d_1">
+      <defs>
+       <path id="plateau-rates-m246742088b" d="M 0 0 
+L 0 3.5 
+" style="stroke: #43534e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#plateau-rates-m246742088b" x="149.202909" y="186.624" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="149.202909" y="201.221656" transform="rotate(-0 149.202909 201.221656)">20</text>
+     </g>
+    </g>
+    <g id="plateau-rates-xtick_2">
+     <g id="plateau-rates-line2d_2">
+      <g>
+       <use xlink:href="#plateau-rates-m246742088b" x="230.090182" y="186.624" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="230.090182" y="201.221656" transform="rotate(-0 230.090182 201.221656)">40</text>
+     </g>
+    </g>
+    <g id="plateau-rates-xtick_3">
+     <g id="plateau-rates-line2d_3">
+      <g>
+       <use xlink:href="#plateau-rates-m246742088b" x="310.977455" y="186.624" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="310.977455" y="201.221656" transform="rotate(-0 310.977455 201.221656)">60</text>
+     </g>
+    </g>
+    <g id="plateau-rates-xtick_4">
+     <g id="plateau-rates-line2d_4">
+      <g>
+       <use xlink:href="#plateau-rates-m246742088b" x="391.864727" y="186.624" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="391.864727" y="201.221656" transform="rotate(-0 391.864727 201.221656)">80</text>
+     </g>
+    </g>
+    <g id="plateau-rates-xtick_5">
+     <g id="plateau-rates-line2d_5">
+      <g>
+       <use xlink:href="#plateau-rates-m246742088b" x="472.752" y="186.624" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="472.752" y="201.221656" transform="rotate(-0 472.752 201.221656)">100</text>
+     </g>
+    </g>
+    <g id="plateau-rates-text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="272.556" y="215.222438" transform="rotate(-0 272.556 215.222438)">Epoch</text>
+    </g>
+   </g>
+   <g id="plateau-rates-matplotlib.axis_2">
+    <g id="plateau-rates-ytick_1">
+     <g id="plateau-rates-line2d_6">
+      <path d="M 72.36 186.624 
+L 472.752 186.624 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-rates-line2d_7">
+      <defs>
+       <path id="plateau-rates-m0e272c73c7" d="M 0 0 
+L -3.5 0 
+" style="stroke: #43534e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#plateau-rates-m0e272c73c7" x="72.36" y="186.624" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="65.36" y="190.422828" transform="rotate(-0 65.36 190.422828)">0.0</text>
+     </g>
+    </g>
+    <g id="plateau-rates-ytick_2">
+     <g id="plateau-rates-line2d_8">
+      <path d="M 72.36 154.714141 
+L 472.752 154.714141 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-rates-line2d_9">
+      <g>
+       <use xlink:href="#plateau-rates-m0e272c73c7" x="72.36" y="154.714141" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="65.36" y="158.512969" transform="rotate(-0 65.36 158.512969)">0.5</text>
+     </g>
+    </g>
+    <g id="plateau-rates-ytick_3">
+     <g id="plateau-rates-line2d_10">
+      <path d="M 72.36 122.804282 
+L 472.752 122.804282 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-rates-line2d_11">
+      <g>
+       <use xlink:href="#plateau-rates-m0e272c73c7" x="72.36" y="122.804282" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="65.36" y="126.60311" transform="rotate(-0 65.36 126.60311)">1.0</text>
+     </g>
+    </g>
+    <g id="plateau-rates-ytick_4">
+     <g id="plateau-rates-line2d_12">
+      <path d="M 72.36 90.894423 
+L 472.752 90.894423 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-rates-line2d_13">
+      <g>
+       <use xlink:href="#plateau-rates-m0e272c73c7" x="72.36" y="90.894423" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="65.36" y="94.693251" transform="rotate(-0 65.36 94.693251)">1.5</text>
+     </g>
+    </g>
+    <g id="plateau-rates-ytick_5">
+     <g id="plateau-rates-line2d_14">
+      <path d="M 72.36 58.984563 
+L 472.752 58.984563 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #e4e9e7; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="plateau-rates-line2d_15">
+      <g>
+       <use xlink:href="#plateau-rates-m0e272c73c7" x="72.36" y="58.984563" style="fill: #43534e; stroke: #43534e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="plateau-rates-text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #43534e" x="65.36" y="62.783392" transform="rotate(-0 65.36 62.783392)">2.0</text>
+     </g>
+    </g>
+    <g id="plateau-rates-text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #43534e" x="43.054531" y="118.656" transform="rotate(-90 43.054531 118.656)">Learning rate (×10⁻⁴)</text>
+    </g>
+   </g>
+   <g id="plateau-rates-line2d_16">
+    <path d="M 72.36 58.984563 
+L 181.557818 58.984563 
+L 181.557818 122.804282 
+L 323.110545 122.804282 
+L 323.110545 154.714141 
+L 367.598545 154.714141 
+L 367.598545 170.66907 
+L 412.086545 170.66907 
+L 412.086545 173.860056 
+L 472.752 173.860056 
+L 472.752 173.860056 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #155b75; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-rates-line2d_17">
+    <path d="M 72.36 58.984563 
+L 181.557818 58.984563 
+L 181.557818 122.804282 
+L 238.178909 122.804282 
+L 238.178909 154.714141 
+L 319.066182 154.714141 
+L 319.066182 170.66907 
+L 363.554182 170.66907 
+L 363.554182 173.860056 
+L 472.752 173.860056 
+L 472.752 173.860056 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #ac5723; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-rates-line2d_18">
+    <path d="M 72.36 58.984563 
+L 209.868364 58.984563 
+L 209.868364 122.804282 
+L 270.533818 122.804282 
+L 270.533818 154.714141 
+L 315.021818 154.714141 
+L 315.021818 170.66907 
+L 359.509818 170.66907 
+L 359.509818 173.860056 
+L 472.752 173.860056 
+L 472.752 173.860056 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #17826b; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-rates-line2d_19">
+    <path d="M 72.36 58.984563 
+L 246.267636 58.984563 
+L 246.267636 122.804282 
+L 310.977455 122.804282 
+L 310.977455 154.714141 
+L 359.509818 154.714141 
+L 359.509818 170.66907 
+L 403.997818 170.66907 
+L 403.997818 173.860056 
+L 472.752 173.860056 
+L 472.752 173.860056 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #74549b; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-rates-line2d_20">
+    <path d="M 72.36 58.984563 
+L 327.154909 58.984563 
+L 327.154909 122.804282 
+L 371.642909 122.804282 
+L 371.642909 154.714141 
+L 416.130909 154.714141 
+L 416.130909 170.66907 
+L 460.618909 170.66907 
+L 460.618909 173.860056 
+L 472.752 173.860056 
+L 472.752 173.860056 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke: #85566c; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-rates-line2d_21">
+    <path d="M 72.36 58.984563 
+L 472.752 58.984563 
+" clip-path="url(#plateau-rates-p0df52596b4)" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #525c68; stroke-width: 1.3"/>
+   </g>
+   <g id="plateau-rates-patch_3">
+    <path d="M 72.36 186.624 
+L 472.752 186.624 
+" style="fill: none; stroke: #cbd3cf; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="plateau-rates-legend_1">
+    <g id="plateau-rates-line2d_22">
+     <path d="M 107.081586 38.021008 
+L 115.581586 38.021008 
+L 115.581586 38.021008 
+L 124.081586 38.021008 
+L 124.081586 38.021008 
+" style="fill: none; stroke: #155b75; stroke-width: 1.7; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-rates-text_13">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="130.881586" y="40.996008" transform="rotate(-0 130.881586 40.996008)">282</text>
+    </g>
+    <g id="plateau-rates-line2d_23">
+     <path d="M 164.105961 38.021008 
+L 172.605961 38.021008 
+L 172.605961 38.021008 
+L 181.105961 38.021008 
+L 181.105961 38.021008 
+" style="fill: none; stroke: #ac5723; stroke-width: 1.7; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-rates-text_14">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="187.905961" y="40.996008" transform="rotate(-0 187.905961 40.996008)">283</text>
+    </g>
+    <g id="plateau-rates-line2d_24">
+     <path d="M 221.130336 38.021008 
+L 229.630336 38.021008 
+L 229.630336 38.021008 
+L 238.130336 38.021008 
+L 238.130336 38.021008 
+" style="fill: none; stroke: #17826b; stroke-width: 1.7; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-rates-text_15">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="244.930336" y="40.996008" transform="rotate(-0 244.930336 40.996008)">284</text>
+    </g>
+    <g id="plateau-rates-line2d_25">
+     <path d="M 278.154711 38.021008 
+L 286.654711 38.021008 
+L 286.654711 38.021008 
+L 295.154711 38.021008 
+L 295.154711 38.021008 
+" style="fill: none; stroke: #74549b; stroke-width: 1.7; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-rates-text_16">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="301.954711" y="40.996008" transform="rotate(-0 301.954711 40.996008)">285</text>
+    </g>
+    <g id="plateau-rates-line2d_26">
+     <path d="M 335.179086 38.021008 
+L 343.679086 38.021008 
+L 343.679086 38.021008 
+L 352.179086 38.021008 
+L 352.179086 38.021008 
+" style="fill: none; stroke: #85566c; stroke-width: 1.7; stroke-linecap: square"/>
+    </g>
+    <g id="plateau-rates-text_17">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="358.979086" y="40.996008" transform="rotate(-0 358.979086 40.996008)">286</text>
+    </g>
+    <g id="plateau-rates-line2d_27">
+     <path d="M 392.203461 38.021008 
+L 400.703461 38.021008 
+L 409.203461 38.021008 
+" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #525c68; stroke-width: 1.3"/>
+    </g>
+    <g id="plateau-rates-text_18">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #273632" x="416.003461" y="40.996008" transform="rotate(-0 416.003461 40.996008)">Fixed</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="plateau-rates-p0df52596b4">
+   <rect x="72.36" y="50.688" width="400.392" height="135.936"/>
+  </clipPath>
+ </defs>
+</svg>
+</figure>
+    <p>Both runs used rank-16 LoRA, AdamW, batch size 90 and 1,400 updates per seed. All scores on this page use the validation cells.</p>
+    </section></main></body></html>

@@ -1,0 +1,74 @@
+{
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "test_packs": {
+    "familiar": "43e92263d666b6d3f9c2e81737a39e833fe26c540a56bda1ac57c647d07c4776",
+    "external": "a16f2ea3803cbc9fe26534ba4204c3011586498d740967460c846859be9fb20e",
+    "external_limited": "80b93c2fdc3a48fda88cb788eaf30bdde35135ae1e03d0aec50ef30afcb0e22a"
+  },
+  "weights": {
+    "r2_seed282": "3625b28e783ea67ad1b81fc504d5b1f6656da27f902134032ecb611a626b7d5d",
+    "r2_seed283": "976389fb165962434f91946d106898d5b7e8518a7fac3c731de12f992b880013",
+    "r2_seed284": "81dd458b762fd09a03fb77db67625cd38bc77029ab57da926a0103e536a809e2",
+    "r2_seed285": "28a655c2bf6f8a8b23b3e5670deb8f2e97cc40d9bf14b65871ff2532707dae2a",
+    "r2_seed286": "f77d40ff2c3b0d4cada45373d1eb3daccc86c9f8ddcf5e464623986a4a66c793",
+    "r4_seed282": "69ad91ca43a1c727b964dc05d1e9366c26994fa00f144c59c1d412a567c78d57",
+    "r4_seed283": "3d4dc5ed64a3849d44884a97b68f417556072b7f6886ec1973ca71041e2bfadb",
+    "r4_seed284": "74f0652cb58b3c2b2d16e5e62f77567af6691ebf9375082cf9098412ab7c13c1",
+    "r4_seed285": "52a05ecf7728277f57d4d7e273510201eb310cf108b0e03e129f5bc300081b0c",
+    "r4_seed286": "5a7f9cb9399f2ee72d1debf228a5ddb0ff1f74448dbca1d741ff2eb97a620ae0",
+    "r8_seed282": "b6143f8f8c995c489cae5808f2231e880afa82138f10e45d22976b359089b8da",
+    "r8_seed283": "2665d2e875e9bf14a9676ae93cc2872c6c590895860d542082f06afd9a9eb009",
+    "r8_seed284": "cfbe53f150551b473ebd3190f33ba66c8c7f0eef2938891111e37e545afb5677",
+    "r8_seed285": "f4e1226674b001dca41350f4fde5a700745348b66af00f5c24da4ea4c2c08b7b",
+    "r8_seed286": "3b0d496f588358f241cf8987abd1d863e41474206af71b1edf8c01c91acdbb99",
+    "r16_seed282": "790c6a00e33a5025d9a721e67c49880553c28262f6a71170593ea2b349a7c930",
+    "r16_seed283": "0c8ac22bb51c3a021dd85490f1c87fe2d0e9271cd5adda2bbf14eaad31b6da1d",
+    "r16_seed284": "0fbf32de970edb7c2e13859db588e72f8fad909e539425ae93567e24f8d33758",
+    "r16_seed285": "41059dbb651a9f96fdb5212b149c6cef9de2939718ad82f36da7a7cd9d2fe408",
+    "r16_seed286": "6a7ca9b0fa86a4321262e93d70995444e8e8250896dd517e4c8c1cb80a2743a3",
+    "r24_seed282": "261201b9fd3bf1d5bf0af01a8202f5d090c82a97fd40da99a9d25493af5dca41",
+    "r24_seed283": "a8595f7896c6f366c3b619c38e8c6e43886dd865e3f89995c9fbd1b10e199692",
+    "r24_seed284": "d7b8133f38e7b61d8f90dbd000ed557ff43654f2024d1d4b938c9ac4f377386a",
+    "r24_seed285": "e5fa6a75727db611e5135bf66a47459690079b5f3166e88c04a51dc773ed3871",
+    "r24_seed286": "055f97efce8d86d8cd9a59dd93230dd9f4a9c0b0350210beed318e9a129fbb7a"
+  },
+  "archived_rank16_predictions": {
+    "familiar": "9c0c76ffade72f390c85f3a8286ef3a37002d2bb50273ad5ba03eed129e84064",
+    "external": "34a36eab51b8337293559655a391d03dbdc3eac72b64a27c66fb775480a77987",
+    "external_limited": "e8d55bc00133e89f4f5b1f6be1d3558d41e59d4db5416f047a20aa77d467418b"
+  },
+  "validation_selection_sha256": "e2e51ca3425a914262d21b655b12126cf8bae2395c3b2e7ecb930f50bafd0528",
+  "timing_mask_sha256": "b038c0323020bf6e526b690650a1a4053ec73602558e502d8d46297a17198eff",
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "ranks": [
+    2,
+    4,
+    8,
+    16,
+    24
+  ],
+  "batch_size": 256,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.11.0+cu128",
+  "precision": "Native inference without autocast; compact independent episode attention",
+  "reused_comparison": {
+    "ranks": [
+      4,
+      8,
+      16,
+      24
+    ],
+    "manifest_sha256": "6d40ee544d8d6744b7a215ed655609bca8c59040d87e8c819d607bcbdd05b06c",
+    "predictions_sha256": {
+      "familiar": "01aa69cdc2fc74ad06db7763ef18d02f42c63b0c69cd0d2fcca8284870b7ce88",
+      "external": "7b22fdfcfdaa6c8af49d1b64468ae3b6daa07f2d2ba8a4d9b09ce0e75779617d",
+      "external_limited": "555f5b9f9b5e7a2827307dca0e9ff36c09f62f5707aff90a02242dcf1e622bda"
+    }
+  }
+}

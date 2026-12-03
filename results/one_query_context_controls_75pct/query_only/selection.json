@@ -1,0 +1,52 @@
+{
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "epochs": 100,
+  "batch_size": 90,
+  "quota_per_dataset": 240,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "grad_norm": 1.0,
+  "hidden": [
+    64,
+    64
+  ],
+  "activation": "GELU",
+  "huber_beta_pp": 1.0,
+  "inputs": "12 query electrical features; training-only standardization and target centering",
+  "selection": "Lowest cell- and dataset-balanced validation MAE per seed",
+  "retained": [
+    {
+      "seed": 282,
+      "epoch": 99,
+      "validation_mae_pp": 7.236103439224003
+    },
+    {
+      "seed": 283,
+      "epoch": 98,
+      "validation_mae_pp": 6.618767661147965
+    },
+    {
+      "seed": 284,
+      "epoch": 99,
+      "validation_mae_pp": 7.371391960832531
+    },
+    {
+      "seed": 285,
+      "epoch": 99,
+      "validation_mae_pp": 7.1590811218986925
+    },
+    {
+      "seed": 286,
+      "epoch": 99,
+      "validation_mae_pp": 7.1246738857350715
+    }
+  ]
+}

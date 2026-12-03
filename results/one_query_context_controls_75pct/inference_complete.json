@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "protocol_sha256": "61c3d99af32b91974497a77966d99fc8eb10d72513fef0b6e3d8b99aecc3a09e",
+  "predictions_sha256": {
+    "familiar": "0a6ed4877f57fc7831b6e2dc18e5457eef23bb8b0d283795f17ca0a3ab53cf94",
+    "external": "e31aae6d8e7d75e30c27944d223d349cec3daf3f27c08b17ae43c14ac976616e"
+  },
+  "max_original_discrepancy_by_model_cohort": {
+    "r24_282_familiar": 5.960464477539063e-08,
+    "r24_282_external": 1.1920928955078125e-07,
+    "r24_283_familiar": 5.960464477539063e-08,
+    "r24_283_external": 5.960464477539063e-08,
+    "r24_284_familiar": 1.1920928955078125e-07,
+    "r24_284_external": 5.960464477539063e-08,
+    "r24_285_familiar": 5.960464477539063e-08,
+    "r24_285_external": 1.1920928955078125e-07,
+    "r24_286_familiar": 5.960464477539063e-08,
+    "r24_286_external": 5.960464477539063e-08,
+    "r2_282_familiar": 1.1920928955078125e-07,
+    "r2_282_external": 1.1920928955078125e-07,
+    "r2_283_familiar": 5.960464477539063e-08,
+    "r2_283_external": 1.1920928955078125e-07,
+    "r2_284_familiar": 5.960464477539063e-08,
+    "r2_284_external": 5.960464477539063e-08,
+    "r2_285_familiar": 5.960464477539063e-08,
+    "r2_285_external": 5.960464477539063e-08,
+    "r2_286_familiar": 5.960464477539063e-08,
+    "r2_286_external": 5.960464477539063e-08
+  }
+}

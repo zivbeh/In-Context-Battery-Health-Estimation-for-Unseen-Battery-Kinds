@@ -1,8 +1,6 @@
 """Render the matched within-cell 75% Chronos-2 experiment as a standalone report."""
 
 import argparse
-import base64
-import json
 from html import escape
 from math import ceil
 from pathlib import Path
@@ -15,8 +13,10 @@ from matplotlib.figure import Figure
 from battery_icl.paths import PROCESSED_DIR, RESULTS_DIR
 from one_query_report_charts import GRID, METHODS, STYLE, _svg
 from report_five_seed_shots import (
-    KS, MODES, REFERENCES, SEED_COLORS, SEEDS, STYLE_SHEET, history_plot, name, read_histories,
+    KS, MODES, REFERENCES, SEED_COLORS, SEEDS, STYLE_SHEET, download_file, history_plot, name, read_histories, read_json,
 )
+from report_lora_ranks import rank_results
+from report_context_controls import CONTEXT_DIR, context_section
 from report_one_query_stability import render_table
 
 
@@ -24,17 +24,6 @@ SPLITS = {"train": "Training", "validation": "Validation", "seen_test": "Familia
           "new_kind_test": "External test"}
 COHORTS = {"familiar": "Familiar test", "external": "External test"}
 METHOD_NAMES = {**MODES, **REFERENCES}
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def download_file(path, label):
-    mime = "application/json" if path.suffix == ".json" else "text/csv"
-    content = base64.b64encode(path.read_bytes()).decode("ascii")
-    return (f'<a href="data:{mime};base64,{content}" download="{escape(path.name)}">'
-            f'{escape(label)} ↓</a>')
 
 
 def inventory_section(cells):
@@ -172,7 +161,7 @@ def comparison_section(intervals, selected_k, earlier_k, selected_count, referen
     A familiar dataset represented by a single test cell contributes no within-dataset variation to this interval.</p></section>"""
 
 
-def training_section(selection, history, checkpoints, lock):
+def training_section(selection, history, checkpoints, lock, *, has_rank_comparison=False):
     current_k = int(lock["selected_k"])
     rows = [(k, f"{lock['validation_mae_pp'][str(k)]:.2f}") for k in KS]
     plots = []
@@ -193,7 +182,9 @@ def training_section(selection, history, checkpoints, lock):
         rotation = (f"<p>Training rotated support counts as each target was revisited. The per-target "
                     f"coverage was {counts} distinct support counts, out of five. Every primary evaluation "
                     "query was scored at all five support counts.</p>")
-    return f"""<section id="training"><h2>Training and validation</h2>
+    rank_link = ('<p>See the <a href="#rank-training">training and validation curves by LoRA rank</a> '
+                 'for ranks 2, 4, 8, 16, and 24.</p>' if has_rank_comparison else "")
+    return f"""<section id="training"><h2>Training and validation</h2>{rank_link}
     <p>All three adaptations ran for {epochs} epochs with five seeds. Each epoch drew
     {selection["per_kind_per_epoch"]:,} targets per training dataset ({per_epoch:,} presentations in total).
     With batch size {selection["batch_size"]}, this yielded {updates:,} optimizer updates per fit.
@@ -252,6 +243,7 @@ def main():
     parser.add_argument("--fit", type=Path, default=RESULTS_DIR / "one_query_all_splits_75pct_100ep")
     parser.add_argument("--packs", type=Path, help="Directory containing cells.csv and manifest.json")
     parser.add_argument("--reference", type=Path, default=RESULTS_DIR / "one_query_five_seed_50pct_100ep")
+    parser.add_argument("--mirror", type=Path, help="Also publish this report at an existing report location")
     args = parser.parse_args()
     fit = args.fit
     packs = args.packs
@@ -289,26 +281,53 @@ def main():
              (fit / "label_timing_audit.json", "Support-label timing audit"),
              (packs / "manifest.json", "Sampling protocol")]
     downloads = "".join(download_file(path, label) for path, label in files)
+    rank_dir = fit.with_name(f"{fit.name}_rank2_comparison")
+    rank_manifest_path = rank_dir / "test_manifest.json"
+    rank_sections = ""
+    if rank_manifest_path.is_file():
+        manifest = read_json(rank_manifest_path)
+        if manifest["complete"]:
+            if manifest["training_pack"] != selection["episode_pack_sha256"] or manifest["seeds"] != selection["seeds"]:
+                raise ValueError("The LoRA rank comparison belongs to a different training split or seed set")
+            rank_sections = rank_results(
+                rank_dir, tuple(manifest["ranks"]), read_json(rank_dir / "validation_rank_selection.json"),
+                pd.read_csv(rank_dir / "training_history.csv"), pd.read_csv(rank_dir / "validation_checkpoints.csv"),
+                download_prefix="lora_ranks_",
+            )
+    rank_nav = '<a href="#lora-ranks">LoRA ranks</a>' if rank_sections else ""
+    controls = ""
+    control_dir = fit.parent / CONTEXT_DIR
+    control_manifest_path = control_dir / "score_manifest.json"
+    if control_manifest_path.is_file():
+        control_manifest = read_json(control_manifest_path)
+        if control_manifest["complete"] and control_manifest["training_pack"] == selection["episode_pack_sha256"]:
+            controls = context_section(control_dir, control_manifest)
+    control_nav = '<a href="#context-controls">Context controls</a>' if controls else ""
     reference_name = escape(args.reference.name)
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chronos-2 battery health · 75% of eligible queries per cell</title>
     <style>{STYLE_SHEET}</style></head><body><header><nav aria-label="Report sections">
     <b>Battery health · Chronos-2</b><a href="#split">Data split</a><a href="#test">Test errors</a>
-    <a href="#comparison">Model comparison</a><a href="#training">Learning curves</a>
+    <a href="#comparison">Model comparison</a>{rank_nav}{control_nav}<a href="#training">Learning curves</a>
     <a href="#timing">Label timing</a><a href="#files">Data</a></nav></header>
     <main><div class="hero"><h1>Estimating battery health across each cell’s recording</h1>
     <p>75% of eligible query clips per cell · Five seeds · {selection["epochs"]} epochs</p>
     <p class="result">{summary}</p></div>{inventory_section(cells)}
-    {results_section(scores, cells, selected_k)}{comparison}{training_section(selection, history, checkpoints, lock)}
+    {results_section(scores, cells, selected_k)}{comparison}{controls}{rank_sections}
+    {training_section(selection, history, checkpoints, lock, has_rank_comparison=bool(rank_sections))}
     {timing_section(audit, scores, clear_scores, selected_k)}<section id="files"><h2>Data and earlier results</h2><div class="downloads">{downloads}</div>
     <p>The <a href="../{reference_name}/report.html">previous 100-epoch report</a> includes the one-final-query results
     and the earlier 10%, 25% and 50% training-target comparisons.</p></section>
     </main></body></html>"""
-    pending = fit / "report.html.tmp"
-    pending.write_text(html, encoding="utf-8")
-    pending.replace(fit / "report.html")
-    print(f"Saved {fit / 'report.html'} with {len(history):,} training-history rows.", flush=True)
+    destinations = [fit / "report.html"]
+    if args.mirror:
+        destinations.append(args.mirror)
+    for dest in destinations:
+        pending = dest.with_suffix(dest.suffix + ".tmp")
+        pending.write_text(html, encoding="utf-8")
+        pending.replace(dest)
+        print(f"Saved {dest}", flush=True)
 
 
 if __name__ == "__main__":

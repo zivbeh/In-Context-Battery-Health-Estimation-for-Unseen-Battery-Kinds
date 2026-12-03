@@ -1,0 +1,7 @@
+# The experiment manifests record SHA-256 hashes of the generated file bytes.
+one_query_context_controls_75pct/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+one_query_context_controls_75pct/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+one_query_all_splits_75pct_100ep_rank*_comparison/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+one_query_all_splits_75pct_100ep_rank*_comparison/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+one_query_all_splits_75pct_100ep_lora_*/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+one_query_all_splits_75pct_100ep_lora_*/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

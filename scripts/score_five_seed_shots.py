@@ -22,9 +22,9 @@ KEY = [*CELL, "position", "shots", "query_index"]
 PRIOR = RESULTS_DIR / "one_query_stability"
 
 
-def open_selection(folder, train_hash, modes, seeds, checkpoint):
+def open_selection(folder, train_hash, modes, seeds, checkpoint, *, expected_modes=MODES):
     manifest = json.loads((folder / "selection.json").read_text(encoding="utf-8"))
-    if not manifest["complete"] or set(manifest["modes"]) != set(MODES):
+    if not manifest["complete"] or set(manifest["modes"]) != set(expected_modes):
         raise RuntimeError("Training and validation selection must finish before evaluation")
     runs = []
     for mode in modes:

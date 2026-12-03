@@ -34,6 +34,17 @@ def name(kind):
     return NAMES.get(kind, str(kind))
 
 
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def download_file(path, label, *, prefix=""):
+    mime = "application/json" if path.suffix == ".json" else "text/csv"
+    content = base64.b64encode(path.read_bytes()).decode("ascii")
+    return (f'<a href="data:{mime};base64,{content}" download="{escape(prefix + path.name)}">'
+            f'{escape(label)} ↓</a>')
+
+
 def point(v):
     return f"{float(v):.2f}"
 

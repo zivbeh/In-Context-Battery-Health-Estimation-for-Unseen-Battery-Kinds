@@ -3,6 +3,7 @@
 import argparse
 import gc
 import json
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
@@ -78,7 +79,16 @@ def run(args):
         raise RuntimeError("CUDA is required")
     torch.set_num_threads(2)
     prior = json.loads(args.prior_selection.read_text())
-    methods = [Candidate(**prior["modes"][m]["config"]) for m in ("head", "lora", "full")]
+    modes = ("lora",) if args.lora_plateau or args.lora_rank is not None else ("head", "lora", "full")
+    methods = [Candidate(**prior["modes"][m]["config"]) for m in modes]
+    if args.lora_rank is not None:
+        if args.lora_rank < 1:
+            raise ValueError("LoRA rank must be positive")
+        base = methods[0]
+        rate_tag = base.id.split("_lr")[-1]
+        methods = [replace(base, rank=args.lora_rank, id=f"lora_r{args.lora_rank}_lr{rate_tag}")]
+    plateau_config = (dict(mode="min", factor=0.5, patience=10, threshold=0.02,
+                           threshold_mode="abs", min_lr=2e-5) if args.lora_plateau else None)
     if not prior["complete"]:
         raise ValueError("Prior hyperparameter selection is incomplete")
     data = Episodes(args.episodes)
@@ -99,7 +109,7 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     plan = dict(episode_pack_sha256=args.digest, checkpoint=str(args.checkpoint.resolve()),
                 prior_selection_sha256=pack_digest(args.prior_selection), methods=[m.id for m in methods],
-                configs={m.mode: prior["modes"][m.mode]["config"] for m in methods},
+                configs={m.mode: asdict(m) for m in methods},
                 shots=SHOTS, seeds=SEEDS, epochs=args.epochs, batch_size=args.batch_size,
                 per_kind_per_epoch=schedule.quota, training_endpoints=schedule.counts,
                 incomplete_endpoints_excluded=schedule.incomplete, episode_visit_counts=coverage,
@@ -113,6 +123,9 @@ def run(args):
     if args.equal_validation_cell_weight:
         plan["selection"] = ("Lowest validation MAE, averaging queries within cell, then cells within dataset, "
                              "then represented datasets and five shot counts equally")
+    if plateau_config is not None:
+        plan["lr_scheduler"] = {"name": "ReduceLROnPlateau", "metric": "validation_macro_mae_pp",
+                                **plateau_config}
     # JSON converts tuples to lists on serialization. Normalize before checking a resumed plan.
     plan = json.loads(json.dumps(plan))
     p = args.output / "plan.json"
@@ -136,11 +149,12 @@ def run(args):
         runs = []
         for seed in SEEDS:
             result = fit(args, data, schedule, val, method, seed, args.epochs, encoder, cache,
-                         compact_attention=True, equal_validation_cell_weight=args.equal_validation_cell_weight)
+                         compact_attention=True, equal_validation_cell_weight=args.equal_validation_cell_weight,
+                         plateau_config=plateau_config)
             runs.append({key: result[key] for key in ("seed", "dir", "best_epoch", "best_validation_mae_pp",
                                                        "epochs_run")})
             prune_resume(args.output / result["dir"])
-        selected["modes"][mode] = dict(config=prior["modes"][mode]["config"], runs=runs)
+        selected["modes"][mode] = dict(config=asdict(method), runs=runs)
         atomic_json(output, selected)
         del encoder, cache
         gc.collect()
@@ -158,6 +172,10 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=15)
     parser.add_argument("--quota", type=int, default=2400)
     parser.add_argument("--batch-size", type=int, default=90)
+    parser.add_argument("--lora-plateau", action="store_true",
+                        help="Fit LoRA alone and halve its learning rate on validation plateaus")
+    parser.add_argument("--lora-rank", type=int,
+                        help="Fit LoRA alone at the given rank using the selected LoRA learning rate")
     parser.add_argument("--equal-validation-cell-weight", action="store_true",
                         help="Give cells equal weight within each dataset when validating many queries per cell")
     parser.add_argument("--min-shot-conditions", type=int, choices=range(1, len(SHOTS) + 1), default=len(SHOTS),

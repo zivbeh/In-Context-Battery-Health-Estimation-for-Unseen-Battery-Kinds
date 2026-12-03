@@ -1,0 +1,59 @@
+{
+  "selected_rank": 24,
+  "ranks": {
+    "4": {
+      "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+      "selected_k": 10,
+      "validation_mae_pp": {
+        "1": 7.020589923858642,
+        "2": 2.2552282333374025,
+        "5": 1.9392341136932374,
+        "10": 1.9342129945755004,
+        "20": 2.102338171005249
+      },
+      "selection_sha256": "bda79e47e48a480578111942311054dba2841a0d7b5ac997de86ce817b253ec4",
+      "mean_best_macro_validation_mae_pp": 3.050320768356323
+    },
+    "8": {
+      "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+      "selected_k": 10,
+      "validation_mae_pp": {
+        "1": 7.020392036437988,
+        "2": 2.2236414909362794,
+        "5": 1.9602429389953613,
+        "10": 1.8689171075820923,
+        "20": 1.9665486097335816
+      },
+      "selection_sha256": "3811c46ab256530f1bb81fe496b1ce904f8ee8f8452644074267cd538a720413",
+      "mean_best_macro_validation_mae_pp": 3.0079484939575196
+    },
+    "16": {
+      "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+      "selected_k": 20,
+      "validation_mae_pp": {
+        "1": 7.020320701599121,
+        "2": 2.1911030292510985,
+        "5": 1.9261539459228516,
+        "10": 1.8203428030014037,
+        "20": 1.812207245826721
+      },
+      "selection_sha256": "57eadcc61f9fa4af3ee5ff2fcf0faf02ec53244a3b372371f2e1ef1b04d0933d",
+      "mean_best_macro_validation_mae_pp": 2.9540255069732666
+    },
+    "24": {
+      "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+      "selected_k": 20,
+      "validation_mae_pp": {
+        "1": 7.020095157623291,
+        "2": 2.2055084228515627,
+        "5": 1.8777845621109008,
+        "10": 1.7392695426940918,
+        "20": 1.7057095050811768
+      },
+      "selection_sha256": "af7f24f4aae0cb092ca189731e2ffd3066e7072bfee229f54451aaf101763dbe",
+      "mean_best_macro_validation_mae_pp": 2.9096734046936037
+    }
+  },
+  "rank_criterion": "Lowest mean best macro validation MAE across paired seeds and all five K; ties use smaller rank",
+  "fixed_comparison_k": 20
+}

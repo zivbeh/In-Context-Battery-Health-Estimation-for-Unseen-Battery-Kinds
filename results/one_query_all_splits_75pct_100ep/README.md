@@ -1,6 +1,6 @@
 # Chronos-2 battery health estimation using 75% of eligible clips per cell
 
-[Open the HTML report](report.html) for the error by support count, the training and validation histories of all 15 fits, and the matched comparisons with the previous checkpoints.
+[Open the HTML report](report.html) for the error by support count, training and validation curves, and matched comparisons with the previous checkpoints. The [LoRA rank comparison](report.html#lora-ranks) includes ranks 2, 4, 8, 16, and 24 on the same 75% split.
 
 The experiment keeps the original physical cells in training, validation and testing. Within each cell, it selects 75% of eligible query clips, rounded to the nearest whole clip with halves rounded up. The selection spans the recording on an evenly spaced time grid. The denominator is the eligible query clips in the project's processed archives. Earlier experiments used a capped training pool and scored one final query per cell for their primary result.
 
@@ -30,7 +30,7 @@ From the root of a fresh checkout of the `Junbo` branch, run the following in a 
 
 ```sh
 python -m pip install -e .
-python scripts/report_all_splits.py --packs results/one_query_all_splits_75pct_100ep/sampling
+python scripts/report_all_splits.py --packs results/one_query_all_splits_75pct_100ep/sampling --mirror results/one_query_reserved/report.html
 ```
 
 ## Retrain and score

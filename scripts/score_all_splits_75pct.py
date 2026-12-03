@@ -153,12 +153,14 @@ def verify_reference_finals(frame, reference_fit):
     return differences
 
 
-def summarize(frame, final_only=False):
+def summarize(frame, final_only=False, *, arm_methods=None):
     if final_only:
         frame = frame[frame.is_final]
     group_cols = [*CELL, "shots"]
     cell_detail, by_seed, scores = [], [], []
-    for arm, methods in [("control", CONTROL), *((arm, MODES) for arm in ARMS)]:
+    if arm_methods is None:
+        arm_methods = [("control", CONTROL), *((arm, MODES) for arm in ARMS)]
+    for arm, methods in arm_methods:
         for method in methods:
             cols = prediction_columns(arm, method)
             forecasts = frame[cols].to_numpy(dtype=float)
@@ -190,19 +192,19 @@ def summarize(frame, final_only=False):
     return tuple(pd.concat(items,ignore_index=True) for items in (cell_detail,by_seed,scores))
 
 
-def paired_intervals(cells, locks):
+def paired_intervals(cells, locks, *, methods=MODES, current_arm="current", reference_arm="reference"):
     # Cells, not clips, are independent resampling units. One joint draw across K
     # preserves each physical cell's correlated queries and both models' predictions.
     rng = np.random.default_rng(28275)
     out = []
-    fixed = [(m,k,k,"fixed_k") for m in MODES for k in KS]
-    contrasts = [*fixed, ("lora",locks["current"]["selected_k"],locks["reference"]["selected_k"],"validation_selected")]
+    fixed = [(m,k,k,"fixed_k") for m in methods for k in KS]
+    contrasts = [*fixed, ("lora",locks[current_arm]["selected_k"],locks[reference_arm]["selected_k"],"validation_selected")]
     for cohort, cohort_cells in cells[cells.cohort.isin(["external","familiar"])].groupby("cohort"):
         estimates, boot = [], []
         for _, subset in cohort_cells.groupby("dataset"):
             wide = subset.pivot(index="cell",columns=["arm","method","shots"],values="ensemble_mae_pp")
-            current = np.column_stack([wide["current",m,k] for m,k,_,_ in contrasts])
-            reference = np.column_stack([wide["reference",m,k] for m,_,k,_ in contrasts])
+            current = np.column_stack([wide[current_arm,m,k] for m,k,_,_ in contrasts])
+            reference = np.column_stack([wide[reference_arm,m,k] for m,_,k,_ in contrasts])
             if not (np.isfinite(current).all() and np.isfinite(reference).all()):
                 raise ValueError("Missing a paired cell in the matched interval")
             delta = current-reference

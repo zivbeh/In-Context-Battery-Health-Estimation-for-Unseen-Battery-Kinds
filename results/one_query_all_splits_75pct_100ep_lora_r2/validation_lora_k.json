@@ -1,0 +1,12 @@
+{
+  "criterion": "Lowest mean per-K validation MAE over five seeds at the retained epochs; ties use smaller K",
+  "selected_k": 10,
+  "validation_mae_pp": {
+    "1": 7.020924472808838,
+    "2": 2.3059428215026854,
+    "5": 2.0252840757369994,
+    "10": 1.9809111833572388,
+    "20": 2.208865928649902
+  },
+  "selection_sha256": "eb2037fe5ce8f84308e1001892bd619a3dc4a25297b95c048bed1aa5d77031d7"
+}

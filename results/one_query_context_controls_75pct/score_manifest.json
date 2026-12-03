@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "protocol_sha256": "61c3d99af32b91974497a77966d99fc8eb10d72513fef0b6e3d8b99aecc3a09e",
+  "inference_complete_sha256": "1ca7504f12c66bb9cc55fe235eee435f6080cb5c7df4c7f2131e33f63fbdb4e4",
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "archived_test_manifest_sha256": "6e54052f3a13c9c33d3e83404dbcdc970e91dd23de9ab00f140ee3a6e5706301",
+  "predictions_sha256": {
+    "familiar": "0a6ed4877f57fc7831b6e2dc18e5457eef23bb8b0d283795f17ca0a3ab53cf94",
+    "external": "e31aae6d8e7d75e30c27944d223d349cec3daf3f27c08b17ae43c14ac976616e"
+  },
+  "files_sha256": {
+    "condition_scores.csv": "d259c52f35c505035ba76cd821f33eaa2e2d76be1300e46b37edb9525c29c87e",
+    "paired_contrasts.csv": "118ca52378228c1d06910a2bd1872e9fa67721bca6285c2fb524f923ce89a49f",
+    "cell_scores.csv": "a708778312d8664c855cf99c3c5e60b39d71dba4021a6a05a4f43c7ea7b75d6f",
+    "stability.csv": "5f22546f31f0b0d66a63092bb20a31a21efd06e670a9bebd07e1ada8d5526fea"
+  },
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 28275,
+  "contrasts": [
+    "B-A",
+    "C-A",
+    "D-C"
+  ],
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "ranks": [
+    24,
+    2
+  ],
+  "shots": 20
+}
