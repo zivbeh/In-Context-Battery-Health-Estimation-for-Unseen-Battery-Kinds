@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg role="img" aria-labelledby="one-query-wf-title one-query-wf-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="790pt" height="902pt" viewBox="0 0 790 902" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg role="img" aria-labelledby="one-query-wf-title one-query-wf-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="790pt" height="990pt" viewBox="0 0 790 990" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>Battery-health experiment workflow</title>
- <title id="one-query-wf-title">Battery-health experiment workflow</title><desc id="one-query-wf-desc">A real 30-minute target clip supplies 12 features. Two matched Chronos-2 models use labeled histories from the same or another battery. The final panel shows the four methods on held-out datasets.</desc><metadata>
+ <title id="one-query-wf-title">Battery-health experiment workflow</title><desc id="one-query-wf-desc">A real 30-minute target clip supplies 12 features. Two matched Chronos-2 models use labeled histories from the same or another battery. Using the target cell’s own history lowered error by 3.63 SoH points on unseen datasets. Averaging the donor’s labels beat cross-cell LoRA by 0.23 points (paired 95% interval 0.05–0.41). On familiar datasets, cross-cell LoRA improved on the donor mean by 0.87 points.</desc><metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
@@ -23,8 +23,8 @@
  </defs>
  <g id="one-query-workflow-figure_1">
   <g id="one-query-workflow-patch_1">
-   <path d="M 0 902 
-L 790 902 
+   <path d="M 0 990 
+L 790 990 
 L 790 0 
 L 0 0 
 z
@@ -32,24 +32,24 @@ z
   </g>
   <g id="one-query-workflow-axes_1">
    <g id="one-query-workflow-patch_2">
-    <path d="M 211 107 
-Q 226 107 239.602458 107 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
-    <path d="M 234.802458 104.6 
-L 239.602458 107 
-L 234.802458 109.4 
+    <path d="M 214 104 
+Q 225.5 104 235.602458 104 
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 230.802458 101.6 
+L 235.602458 104 
+L 230.802458 106.4 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_3">
-    <path d="M 487 107 
-Q 502 107 515.602458 107 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
-    <path d="M 510.802458 104.6 
-L 515.602458 107 
-L 510.802458 109.4 
+    <path d="M 477 104 
+Q 490 104 501.602458 104 
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 496.802458 101.6 
+L 501.602458 104 
+L 496.802458 106.4 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_4">
     <path d="M 38 153.8 
@@ -62,7 +62,7 @@ C 28.874736 169.299715 27.8 166.705072 27.8 164
 C 27.8 161.294928 28.874736 158.700285 30.787511 156.787511 
 C 32.700285 154.874736 35.294928 153.8 38 153.8 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #173538"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #173538"/>
    </g>
    <g id="one-query-workflow-patch_5">
     <path d="M 140 213 
@@ -70,7 +70,7 @@ L 173.666667 213
 L 173.666667 238 
 L 140 238 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f4"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f4"/>
    </g>
    <g id="one-query-workflow-patch_6">
     <path d="M 173.666667 213 
@@ -78,7 +78,7 @@ L 207.333333 213
 L 207.333333 238 
 L 173.666667 238 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fafbfa"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fafbfa"/>
    </g>
    <g id="one-query-workflow-patch_7">
     <path d="M 207.333333 213 
@@ -86,7 +86,7 @@ L 241 213
 L 241 238 
 L 207.333333 238 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f4"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f4"/>
    </g>
    <g id="one-query-workflow-patch_8">
     <path d="M 241 213 
@@ -94,7 +94,7 @@ L 274.666667 213
 L 274.666667 238 
 L 241 238 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fafbfa"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fafbfa"/>
    </g>
    <g id="one-query-workflow-patch_9">
     <path d="M 274.666667 213 
@@ -102,7 +102,7 @@ L 308.333333 213
 L 308.333333 238 
 L 274.666667 238 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f4"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f4"/>
    </g>
    <g id="one-query-workflow-patch_10">
     <path d="M 308.333333 213 
@@ -110,7 +110,7 @@ L 342 213
 L 342 238 
 L 308.333333 238 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fafbfa"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fafbfa"/>
    </g>
    <g id="one-query-workflow-patch_11">
     <path d="M 140 253 
@@ -118,7 +118,7 @@ L 173.666667 253
 L 173.666667 278 
 L 140 278 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f4"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f4"/>
    </g>
    <g id="one-query-workflow-patch_12">
     <path d="M 173.666667 253 
@@ -126,7 +126,7 @@ L 207.333333 253
 L 207.333333 278 
 L 173.666667 278 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fafbfa"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fafbfa"/>
    </g>
    <g id="one-query-workflow-patch_13">
     <path d="M 207.333333 253 
@@ -134,7 +134,7 @@ L 241 253
 L 241 278 
 L 207.333333 278 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f4"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f4"/>
    </g>
    <g id="one-query-workflow-patch_14">
     <path d="M 241 253 
@@ -142,7 +142,7 @@ L 274.666667 253
 L 274.666667 278 
 L 241 278 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fafbfa"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fafbfa"/>
    </g>
    <g id="one-query-workflow-patch_15">
     <path d="M 274.666667 253 
@@ -150,7 +150,7 @@ L 308.333333 253
 L 308.333333 278 
 L 274.666667 278 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f4"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f4"/>
    </g>
    <g id="one-query-workflow-patch_16">
     <path d="M 308.333333 253 
@@ -158,17 +158,17 @@ L 342 253
 L 342 278 
 L 308.333333 278 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fafbfa"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fafbfa"/>
    </g>
    <g id="one-query-workflow-patch_17">
     <path d="M 354 246 
 Q 368 246 380.602458 246 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 375.802458 243.6 
 L 380.602458 246 
 L 375.802458 248.4 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_18">
     <path d="M 440 243 
@@ -181,7 +181,7 @@ Q 433 264 433 257
 L 433 250 
 Q 433 243 440 243 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_19">
     <path d="M 440 270 
@@ -194,7 +194,7 @@ Q 433 291 433 284
 L 433 277 
 Q 433 270 440 270 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_20">
     <path d="M 497.2 243 
@@ -207,7 +207,7 @@ Q 490.2 264 490.2 257
 L 490.2 250 
 Q 490.2 243 497.2 243 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_21">
     <path d="M 497.2 270 
@@ -220,7 +220,7 @@ Q 490.2 291 490.2 284
 L 490.2 277 
 Q 490.2 270 497.2 270 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_22">
     <path d="M 554.4 243 
@@ -233,7 +233,7 @@ Q 547.4 264 547.4 257
 L 547.4 250 
 Q 547.4 243 554.4 243 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_23">
     <path d="M 554.4 270 
@@ -246,7 +246,7 @@ Q 547.4 291 547.4 284
 L 547.4 277 
 Q 547.4 270 554.4 270 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_24">
     <path d="M 611.6 243 
@@ -259,7 +259,7 @@ Q 604.6 264 604.6 257
 L 604.6 250 
 Q 604.6 243 611.6 243 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_25">
     <path d="M 611.6 270 
@@ -272,7 +272,7 @@ Q 604.6 291 604.6 284
 L 604.6 277 
 Q 604.6 270 611.6 270 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_26">
     <path d="M 668.8 243 
@@ -285,7 +285,7 @@ Q 661.8 264 661.8 257
 L 661.8 250 
 Q 661.8 243 668.8 243 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_27">
     <path d="M 668.8 270 
@@ -298,7 +298,7 @@ Q 661.8 291 661.8 284
 L 661.8 277 
 Q 661.8 270 668.8 270 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_28">
     <path d="M 726 243 
@@ -311,7 +311,7 @@ Q 719 264 719 257
 L 719 250 
 Q 719 243 726 243 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_29">
     <path d="M 726 270 
@@ -324,7 +324,7 @@ Q 719 291 719 284
 L 719 277 
 Q 719 270 726 270 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_30">
     <path d="M 38 334.8 
@@ -337,27 +337,27 @@ C 28.874736 350.299715 27.8 347.705072 27.8 345
 C 27.8 342.294928 28.874736 339.700285 30.787511 337.787511 
 C 32.700285 335.874736 35.294928 334.8 38 334.8 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #173538"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #173538"/>
    </g>
    <g id="one-query-workflow-patch_31">
     <path d="M 207 389 
 Q 207 395.5 207 400.602458 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 209.4 395.802458 
 L 207 400.602458 
 L 204.6 395.802458 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #066954; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #066954; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_32">
     <path d="M 582 389 
 Q 582 395.5 582 400.602458 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 584.4 395.802458 
 L 582 400.602458 
 L 579.6 395.802458 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #924a24; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #924a24; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_33">
     <path d="M 34 404 
@@ -370,7 +370,7 @@ Q 27 520 27 513
 L 27 411 
 Q 27 404 34 404 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1; stroke: #b9cbc7; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1; stroke: #b9cbc7; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="one-query-workflow-patch_34">
     <path d="M 414 404 
@@ -383,27 +383,27 @@ Q 407 520 407 513
 L 407 411 
 Q 407 404 414 404 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fbf1e9; stroke: #b9cbc7; stroke-width: 0.85; stroke-linejoin: miter"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fbf1e9; stroke: #b9cbc7; stroke-width: 0.85; stroke-linejoin: miter"/>
    </g>
    <g id="one-query-workflow-patch_35">
     <path d="M 207 520 
 Q 207 528.5 207 535.602458 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 209.4 530.802458 
 L 207 535.602458 
 L 204.6 530.802458 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #066954; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #066954; stroke: #066954; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_36">
     <path d="M 582 520 
 Q 582 528.5 582 535.602458 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 584.4 530.802458 
 L 582 535.602458 
 L 579.6 530.802458 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #924a24; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #924a24; stroke: #924a24; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_37">
     <path d="M 38 581.8 
@@ -416,27 +416,27 @@ C 28.874736 597.299715 27.8 594.705072 27.8 592
 C 27.8 589.294928 28.874736 586.700285 30.787511 584.787511 
 C 32.700285 582.874736 35.294928 581.8 38 581.8 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #173538"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #173538"/>
    </g>
    <g id="one-query-workflow-patch_38">
     <path d="M 275 668 
 Q 288.5 668 300.602458 668 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 295.802458 665.6 
 L 300.602458 668 
 L 295.802458 670.4 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_39">
     <path d="M 525 668 
 Q 538 668 549.602458 668 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
     <path d="M 544.802458 665.6 
 L 549.602458 668 
 L 544.802458 670.4 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #405c61; stroke: #405c61; stroke-width: 1.25; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-patch_40">
     <path d="M 34 687 
@@ -449,7 +449,7 @@ Q 27 724 27 717
 L 27 694 
 Q 27 687 34 687 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #ecf5f1"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-patch_41">
     <path d="M 286 687 
@@ -462,7 +462,7 @@ Q 279 724 279 717
 L 279 694 
 Q 279 687 286 687 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #fbf1e9"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #fbf1e9"/>
    </g>
    <g id="one-query-workflow-patch_42">
     <path d="M 538 687 
@@ -475,7 +475,7 @@ Q 531 724 531 717
 L 531 694 
 Q 531 687 538 687 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #f1f5f8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #f1f5f8"/>
    </g>
    <g id="one-query-workflow-patch_43">
     <path d="M 38 772.8 
@@ -488,17 +488,30 @@ C 28.874736 788.299715 27.8 785.705072 27.8 783
 C 27.8 780.294928 28.874736 777.700285 30.787511 775.787511 
 C 32.700285 773.874736 35.294928 772.8 38 772.8 
 z
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: #173538"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #173538"/>
+   </g>
+   <g id="one-query-workflow-patch_44">
+    <path d="M 34 902 
+L 756 902 
+Q 763 902 763 909 
+L 763 971 
+Q 763 978 756 978 
+L 34 978 
+Q 27 978 27 971 
+L 27 909 
+Q 27 902 34 902 
+z
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: #ecf5f1"/>
    </g>
    <g id="one-query-workflow-line2d_1">
-    <path d="M 27 78 
-L 763 78 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+    <path d="M 27 75 
+L 763 75 
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_2">
     <path d="M 27 140 
 L 763 140 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_3">
     <path d="M 140 215.976196 
@@ -513,7 +526,7 @@ L 333.022222 233.642487
 L 336.388889 234.480362 
 L 340.877778 235.581772 
 L 340.877778 235.581772 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.45; stroke-linecap: square"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.45; stroke-linecap: square"/>
    </g>
    <g id="one-query-workflow-line2d_4">
     <path d="M 140 273.476349 
@@ -543,132 +556,132 @@ L 262.322222 253.624451
 L 266.811111 253.001526 
 L 340.877778 253 
 L 340.877778 253 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #285887; stroke-width: 1.45; stroke-linecap: square"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #285887; stroke-width: 1.45; stroke-linecap: square"/>
    </g>
    <g id="one-query-workflow-line2d_5">
     <path d="M 27 321 
 L 763 321 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_6">
     <path d="M 395 382 
 L 395 389 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_7">
     <path d="M 207 389 
 L 582 389 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_8">
     <path d="M 43 477 
 L 367 477 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_9">
     <path d="M 43 470 
 L 43 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_10">
     <path d="M 51.665783 470 
 L 51.665783 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_11">
     <path d="M 59.248344 470 
 L 59.248344 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_12">
     <path d="M 67.914127 470 
 L 67.914127 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_13">
     <path d="M 75.496688 470 
 L 75.496688 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_14">
     <path d="M 84.162471 470 
 L 84.162471 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_15">
     <path d="M 91.745032 470 
 L 91.745032 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_16">
     <path d="M 100.410815 470 
 L 100.410815 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_17">
     <path d="M 107.993376 470 
 L 107.993376 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_18">
     <path d="M 117.742382 470 
 L 117.742382 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_19">
     <path d="M 125.324943 470 
 L 125.324943 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_20">
     <path d="M 133.990726 470 
 L 133.990726 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_21">
     <path d="M 141.573287 470 
 L 141.573287 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_22">
     <path d="M 150.23907 470 
 L 150.23907 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_23">
     <path d="M 158.904853 470 
 L 158.904853 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_24">
     <path d="M 167.570637 470 
 L 167.570637 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_25">
     <path d="M 175.153197 470 
 L 175.153197 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_26">
     <path d="M 183.818981 470 
 L 183.818981 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_27">
     <path d="M 191.401541 470 
 L 191.401541 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_28">
     <path d="M 201.150548 470 
 L 201.150548 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #066954; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_29">
     <path d="M 205 466 
 L 205 487 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #405c61; stroke-width: 0.8"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #405c61; stroke-width: 0.8"/>
    </g>
    <g id="one-query-workflow-line2d_30">
     <defs>
@@ -679,406 +692,424 @@ L -3.535534 0
 z
 " style="stroke: #066954; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#one-query-workflow-p35841e1acf)">
+    <g clip-path="url(#one-query-workflow-p26ba25ca2f)">
      <use xlink:href="#one-query-workflow-md0a93e710d" x="367" y="477" style="fill: #066954; stroke: #066954; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="one-query-workflow-line2d_31">
     <path d="M 423 477 
 L 747 477 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_32">
     <path d="M 423 470 
 L 423 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_33">
     <path d="M 440.319216 470 
 L 440.319216 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_34">
     <path d="M 457.424073 470 
 L 457.424073 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_35">
     <path d="M 474.325958 470 
 L 474.325958 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_36">
     <path d="M 491.864692 470 
 L 491.864692 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_37">
     <path d="M 508.349246 470 
 L 508.349246 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_38">
     <path d="M 525.880679 470 
 L 525.880679 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_39">
     <path d="M 542.365234 470 
 L 542.365234 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_40">
     <path d="M 559.662626 470 
 L 559.662626 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_41">
     <path d="M 576.564511 470 
 L 576.564511 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_42">
     <path d="M 593.329694 470 
 L 593.329694 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_43">
     <path d="M 610.579355 470 
 L 610.579355 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_44">
     <path d="M 627.473449 470 
 L 627.473449 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_45">
     <path d="M 644.375334 470 
 L 644.375334 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_46">
     <path d="M 661.383228 470 
 L 661.383228 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_47">
     <path d="M 678.563334 470 
 L 678.563334 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_48">
     <path d="M 695.956056 470 
 L 695.956056 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_49">
     <path d="M 712.927496 470 
 L 712.927496 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_50">
     <path d="M 730.376335 470 
 L 730.376335 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_51">
     <path d="M 747 470 
 L 747 482 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #924a24; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_52">
     <path d="M 27 568 
 L 763 568 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_53">
     <path d="M 27 759 
 L 763 759 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_54">
     <path d="M 204 827 
 L 204 865 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_55">
     <path d="M 390 827 
 L 390 865 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-line2d_56">
     <path d="M 576 827 
 L 576 865 
-" clip-path="url(#one-query-workflow-p35841e1acf)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
+" clip-path="url(#one-query-workflow-p26ba25ca2f)" style="fill: none; stroke: #b9cbc7; stroke-linecap: round"/>
    </g>
    <g id="one-query-workflow-text_1">
     <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="26" y="38.235312" transform="rotate(-0 26 38.235312)">From a battery recording to one health estimate</text>
    </g>
    <g id="one-query-workflow-text_2">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="27" y="62.117656" transform="rotate(-0 27 62.117656)">Matched Chronos-2 experiment  /  one completed query clip  /  20 labeled support clips</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="27" y="62.117656" transform="rotate(-0 27 62.117656)">Three studies on four unseen datasets  ·  20 labeled clips per test query  ·  errors in SoH percentage points</text>
    </g>
    <g id="one-query-workflow-text_3">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="27" y="103.117656" transform="rotate(-0 27 103.117656)">Model comparison</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="27" y="94.117656" transform="rotate(-0 27 94.117656)">Same-cell model comparison</text>
    </g>
    <g id="one-query-workflow-text_4">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="27" y="121.650008" transform="rotate(-0 27 121.650008)">Frozen, head, LoRA, full tuning</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="27" y="113.650008" transform="rotate(-0 27 113.650008)">Frozen 4.21  ·  Rank-16 LoRA 1.45</text>
    </g>
    <g id="one-query-workflow-text_5">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="257" y="103.117656" transform="rotate(-0 257 103.117656)">Same-cell context controls</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="27" y="128.650008" transform="rotate(-0 27 128.650008)">Full tuning 1.63  ·  Trained head 7.44</text>
    </g>
    <g id="one-query-workflow-text_6">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="257" y="121.650008" transform="rotate(-0 257 121.650008)">Health history and shuffled pairs</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="253" y="94.117656" transform="rotate(-0 253 94.117656)">Same-cell context controls</text>
    </g>
    <g id="one-query-workflow-text_7">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="534" y="103.117656" transform="rotate(-0 534 103.117656)">Cross-cell transfer test</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="253" y="113.650008" transform="rotate(-0 253 113.650008)">Rank-24 LoRA scored 1.61 in time order</text>
    </g>
    <g id="one-query-workflow-text_8">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="534" y="121.650008" transform="rotate(-0 534 121.650008)">Same query, two sources of labels</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="253" y="128.650008" transform="rotate(-0 253 128.650008)">and 5.25 after shuffling 19 older pairs.</text>
    </g>
    <g id="one-query-workflow-text_9">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="167.057422" transform="rotate(-0 38 167.057422)">1</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="519" y="94.117656" transform="rotate(-0 519 94.117656)">Cross-cell transfer test</text>
    </g>
    <g id="one-query-workflow-text_10">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="168.41668" transform="rotate(-0 58 168.41668)">Convert the target clip into 12 electrical features</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="519" y="113.650008" transform="rotate(-0 519 113.650008)">Two rank-24 models trained at 20 supports.</text>
    </g>
    <g id="one-query-workflow-text_11">
-    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="192.935793" transform="rotate(-0 28 192.935793)">NASA RW1  ·  archive clip 34  ·  readings every 10 seconds</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="519" y="128.650008" transform="rotate(-0 519 128.650008)">Own history 2.11  ·  Donor history 5.74</text>
    </g>
    <g id="one-query-workflow-text_12">
-    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="28" y="228.805469" transform="rotate(-0 28 228.805469)">Current (C-rate)</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="167.057422" transform="rotate(-0 38 167.057422)">1</text>
    </g>
    <g id="one-query-workflow-text_13">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="215.078125" transform="rotate(-0 135 215.078125)">1.00</text>
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="168.41668" transform="rotate(-0 58 168.41668)">Convert the target clip into 12 electrical features</text>
    </g>
    <g id="one-query-workflow-text_14">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="240.078125" transform="rotate(-0 135 240.078125)">0.60</text>
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="192.935793" transform="rotate(-0 28 192.935793)">NASA RW1  ·  archive clip 34  ·  readings every 10 seconds</text>
    </g>
    <g id="one-query-workflow-text_15">
-    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="28" y="268.805891" transform="rotate(-0 28 268.805891)">Scaled voltage</text>
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="28" y="228.805469" transform="rotate(-0 28 228.805469)">Current (C-rate)</text>
    </g>
    <g id="one-query-workflow-text_16">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="255.078125" transform="rotate(-0 135 255.078125)">1.00</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="215.078125" transform="rotate(-0 135 215.078125)">1.00</text>
    </g>
    <g id="one-query-workflow-text_17">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="280.078125" transform="rotate(-0 135 280.078125)">0.75</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="240.078125" transform="rotate(-0 135 240.078125)">0.60</text>
    </g>
    <g id="one-query-workflow-text_18">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="140" y="292.208008" transform="rotate(-0 140 292.208008)">0</text>
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="28" y="268.805891" transform="rotate(-0 28 268.805891)">Scaled voltage</text>
    </g>
    <g id="one-query-workflow-text_19">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="173.666667" y="292.208008" transform="rotate(-0 173.666667 292.208008)">5</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="255.078125" transform="rotate(-0 135 255.078125)">1.00</text>
    </g>
    <g id="one-query-workflow-text_20">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="207.333333" y="292.208008" transform="rotate(-0 207.333333 292.208008)">10</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="135" y="280.078125" transform="rotate(-0 135 280.078125)">0.75</text>
    </g>
    <g id="one-query-workflow-text_21">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="241" y="292.208008" transform="rotate(-0 241 292.208008)">15</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="140" y="292.208008" transform="rotate(-0 140 292.208008)">0</text>
    </g>
    <g id="one-query-workflow-text_22">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="274.666667" y="292.208008" transform="rotate(-0 274.666667 292.208008)">20</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="173.666667" y="292.208008" transform="rotate(-0 173.666667 292.208008)">5</text>
    </g>
    <g id="one-query-workflow-text_23">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="308.333333" y="292.208008" transform="rotate(-0 308.333333 292.208008)">25</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="207.333333" y="292.208008" transform="rotate(-0 207.333333 292.208008)">10</text>
    </g>
    <g id="one-query-workflow-text_24">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="342" y="292.208008" transform="rotate(-0 342 292.208008)">30</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="241" y="292.208008" transform="rotate(-0 241 292.208008)">15</text>
    </g>
    <g id="one-query-workflow-text_25">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="241" y="307.338242" transform="rotate(-0 241 307.338242)">Time in clip (min)</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="274.666667" y="292.208008" transform="rotate(-0 274.666667 292.208008)">20</text>
    </g>
    <g id="one-query-workflow-text_26">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="397" y="209.117656" transform="rotate(-0 397 209.117656)">Mean in each 5-minute window</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="308.333333" y="292.208008" transform="rotate(-0 308.333333 292.208008)">25</text>
    </g>
    <g id="one-query-workflow-text_27">
-    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="455" y="232.623633" transform="rotate(-0 455 232.623633)">0–5</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="342" y="292.208008" transform="rotate(-0 342 292.208008)">30</text>
    </g>
    <g id="one-query-workflow-text_28">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="455" y="255.649609" transform="rotate(-0 455 255.649609)">0.95</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="241" y="307.338242" transform="rotate(-0 241 307.338242)">Time in clip (min)</text>
    </g>
    <g id="one-query-workflow-text_29">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="455" y="282.649609" transform="rotate(-0 455 282.649609)">0.86</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="397" y="209.117656" transform="rotate(-0 397 209.117656)">Mean in each 5-minute window</text>
    </g>
    <g id="one-query-workflow-text_30">
-    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="512.2" y="232.623633" transform="rotate(-0 512.2 232.623633)">5–10</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="455" y="232.623633" transform="rotate(-0 455 232.623633)">0–5</text>
    </g>
    <g id="one-query-workflow-text_31">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="512.2" y="255.649609" transform="rotate(-0 512.2 255.649609)">0.95</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="455" y="255.649609" transform="rotate(-0 455 255.649609)">0.95</text>
    </g>
    <g id="one-query-workflow-text_32">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="512.2" y="282.649609" transform="rotate(-0 512.2 282.649609)">0.91</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="455" y="282.649609" transform="rotate(-0 455 282.649609)">0.86</text>
    </g>
    <g id="one-query-workflow-text_33">
-    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="569.4" y="232.623633" transform="rotate(-0 569.4 232.623633)">10–15</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="512.2" y="232.623633" transform="rotate(-0 512.2 232.623633)">5–10</text>
    </g>
    <g id="one-query-workflow-text_34">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="569.4" y="255.649609" transform="rotate(-0 569.4 255.649609)">0.95</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="512.2" y="255.649609" transform="rotate(-0 512.2 255.649609)">0.95</text>
    </g>
    <g id="one-query-workflow-text_35">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="569.4" y="282.649609" transform="rotate(-0 569.4 282.649609)">0.95</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="512.2" y="282.649609" transform="rotate(-0 512.2 282.649609)">0.91</text>
    </g>
    <g id="one-query-workflow-text_36">
-    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="626.6" y="232.623633" transform="rotate(-0 626.6 232.623633)">15–20</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="569.4" y="232.623633" transform="rotate(-0 569.4 232.623633)">10–15</text>
    </g>
    <g id="one-query-workflow-text_37">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="626.6" y="255.649609" transform="rotate(-0 626.6 255.649609)">0.95</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="569.4" y="255.649609" transform="rotate(-0 569.4 255.649609)">0.95</text>
    </g>
    <g id="one-query-workflow-text_38">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="626.6" y="282.649609" transform="rotate(-0 626.6 282.649609)">0.99</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="569.4" y="282.649609" transform="rotate(-0 569.4 282.649609)">0.95</text>
    </g>
    <g id="one-query-workflow-text_39">
-    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="683.8" y="232.623633" transform="rotate(-0 683.8 232.623633)">20–25</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="626.6" y="232.623633" transform="rotate(-0 626.6 232.623633)">15–20</text>
    </g>
    <g id="one-query-workflow-text_40">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="683.8" y="255.649609" transform="rotate(-0 683.8 255.649609)">0.85</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="626.6" y="255.649609" transform="rotate(-0 626.6 255.649609)">0.95</text>
    </g>
    <g id="one-query-workflow-text_41">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="683.8" y="282.649609" transform="rotate(-0 683.8 282.649609)">1.00</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="626.6" y="282.649609" transform="rotate(-0 626.6 282.649609)">0.99</text>
    </g>
    <g id="one-query-workflow-text_42">
-    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="741" y="232.623633" transform="rotate(-0 741 232.623633)">25–30</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="683.8" y="232.623633" transform="rotate(-0 683.8 232.623633)">20–25</text>
    </g>
    <g id="one-query-workflow-text_43">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="741" y="255.649609" transform="rotate(-0 741 255.649609)">0.70</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="683.8" y="255.649609" transform="rotate(-0 683.8 255.649609)">0.85</text>
    </g>
    <g id="one-query-workflow-text_44">
-    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="741" y="282.649609" transform="rotate(-0 741 282.649609)">1.00</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="683.8" y="282.649609" transform="rotate(-0 683.8 282.649609)">1.00</text>
    </g>
    <g id="one-query-workflow-text_45">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="397" y="232.598047" transform="rotate(-0 397 232.598047)">min</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="741" y="232.623633" transform="rotate(-0 741 232.623633)">25–30</text>
    </g>
    <g id="one-query-workflow-text_46">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="397" y="256.117188" transform="rotate(-0 397 256.117188)">I</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #066954" x="741" y="255.649609" transform="rotate(-0 741 255.649609)">0.70</text>
    </g>
    <g id="one-query-workflow-text_47">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="397" y="283.117188" transform="rotate(-0 397 283.117188)">V</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #285887" x="741" y="282.649609" transform="rotate(-0 741 282.649609)">1.00</text>
    </g>
    <g id="one-query-workflow-text_48">
-    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="397" y="307.909813" transform="rotate(-0 397 307.909813)">The query’s state of health (SoH) stays hidden.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="397" y="232.598047" transform="rotate(-0 397 232.598047)">min</text>
    </g>
    <g id="one-query-workflow-text_49">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="348.057422" transform="rotate(-0 38 348.057422)">2</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="397" y="256.117188" transform="rotate(-0 397 256.117188)">I</text>
    </g>
    <g id="one-query-workflow-text_50">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="349.41668" transform="rotate(-0 58 349.41668)">Pair the same query with two alternative histories</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="397" y="283.117188" transform="rotate(-0 397 283.117188)">V</text>
    </g>
    <g id="one-query-workflow-text_51">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="395" y="374.987754" transform="rotate(-0 395 374.987754)">Identical 12 query features</text>
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="397" y="307.909813" transform="rotate(-0 397 307.909813)">The query’s state of health (SoH) stays hidden.</text>
    </g>
    <g id="one-query-workflow-text_52">
-    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="40" y="428.767168" transform="rotate(-0 40 428.767168)">Same-cell history  ·  RW1</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="348.057422" transform="rotate(-0 38 348.057422)">2</text>
    </g>
    <g id="one-query-workflow-text_53">
-    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="40" y="451.77991" transform="rotate(-0 40 451.77991)">20 earlier clips from the target cell</text>
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="349.41668" transform="rotate(-0 58 349.41668)">Pair the same query with two alternative histories</text>
    </g>
    <g id="one-query-workflow-text_54">
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="43" y="503.546086" transform="rotate(-0 43 503.546086)">First clip</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="395" y="374.987754" transform="rotate(-0 395 374.987754)">Identical 12 query features</text>
    </g>
    <g id="one-query-workflow-text_55">
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="205" y="503.546086" transform="rotate(-0 205 503.546086)">Halfway</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="40" y="428.767168" transform="rotate(-0 40 428.767168)">Same-cell history  ·  RW1</text>
    </g>
    <g id="one-query-workflow-text_56">
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="367" y="503.545703" transform="rotate(-0 367 503.545703)">Query</text>
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="40" y="451.77991" transform="rotate(-0 40 451.77991)">20 earlier clips from the target cell</text>
    </g>
    <g id="one-query-workflow-text_57">
-    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #924a24" x="420" y="428.767168" transform="rotate(-0 420 428.767168)">Cross-cell history  ·  RW23</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="43" y="503.546086" transform="rotate(-0 43 503.546086)">First clip</text>
    </g>
    <g id="one-query-workflow-text_58">
-    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="420" y="451.77991" transform="rotate(-0 420 451.77991)">20 clips from one archived cell of the same kind</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #405c61" x="205" y="503.546086" transform="rotate(-0 205 503.546086)">Halfway</text>
    </g>
    <g id="one-query-workflow-text_59">
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="423" y="503.546086" transform="rotate(-0 423 503.546086)">First clip</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="367" y="503.545703" transform="rotate(-0 367 503.545703)">Query</text>
    </g>
    <g id="one-query-workflow-text_60">
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="747" y="503.546086" transform="rotate(-0 747 503.546086)">Last donor clip</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #924a24" x="420" y="428.767168" transform="rotate(-0 420 428.767168)">Cross-cell history  ·  RW23</text>
    </g>
    <g id="one-query-workflow-text_61">
-    <text style="font-size: 11.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173538" x="395" y="554.039715" transform="rotate(-0 395 554.039715)">Each tick supplies 12 electrical features and one known SoH label.</text>
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="420" y="451.77991" transform="rotate(-0 420 451.77991)">20 clips from one archived cell of the same kind</text>
    </g>
    <g id="one-query-workflow-text_62">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="595.057422" transform="rotate(-0 38 595.057422)">3</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="423" y="503.546086" transform="rotate(-0 423 503.546086)">First clip</text>
    </g>
    <g id="one-query-workflow-text_63">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="596.41668" transform="rotate(-0 58 596.41668)">Fit on development cells, then predict the held-out query</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #405c61" x="747" y="503.546086" transform="rotate(-0 747 503.546086)">Last donor clip</text>
    </g>
    <g id="one-query-workflow-text_64">
-    <text style="font-size: 12.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="28" y="622.143637" transform="rotate(-0 28 622.143637)">Rank-24 LoRA  ·  28,132 training queries across five datasets  ·  5 seeds  ·  100 epochs</text>
+    <text style="font-size: 11.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173538" x="395" y="554.039715" transform="rotate(-0 395 554.039715)">Each tick supplies 12 electrical features and one known SoH label.</text>
    </g>
    <g id="one-query-workflow-text_65">
-    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="644.987754" transform="rotate(-0 28 644.987754)">Select each checkpoint on 2,836 validation queries. Freeze its weights for testing.</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="595.057422" transform="rotate(-0 38 595.057422)">3</text>
    </g>
    <g id="one-query-workflow-text_66">
-    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="28" y="670.909813" transform="rotate(-0 28 670.909813)">20 labeled supports + query features</text>
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="596.41668" transform="rotate(-0 58 596.41668)">Fit on development cells, then predict the held-out query</text>
    </g>
    <g id="one-query-workflow-text_67">
-    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="317" y="670.909813" transform="rotate(-0 317 670.909813)">Chronos-2 native median head</text>
+    <text style="font-size: 12.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="28" y="622.143637" transform="rotate(-0 28 622.143637)">Rank-24 LoRA  ·  28,132 training queries across five datasets  ·  5 seeds  ·  100 epochs</text>
    </g>
    <g id="one-query-workflow-text_68">
-    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="566" y="670.909375" transform="rotate(-0 566 670.909375)">One SoH per query</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="644.987754" transform="rotate(-0 28 644.987754)">Select each checkpoint on 2,836 validation queries. Freeze its weights for testing.</text>
    </g>
    <g id="one-query-workflow-text_69">
-    <text style="font-size: 10.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="37" y="708.831871" transform="rotate(-0 37 708.831871)">With RW1 history</text>
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="28" y="670.909813" transform="rotate(-0 28 670.909813)">20 labeled supports + query features</text>
    </g>
    <g id="one-query-workflow-text_70">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #066954" x="249" y="709.636719" transform="rotate(-0 249 709.636719)">97.67%</text>
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="317" y="670.909813" transform="rotate(-0 317 670.909813)">Chronos-2 native median head</text>
    </g>
    <g id="one-query-workflow-text_71">
-    <text style="font-size: 10.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="289" y="708.831871" transform="rotate(-0 289 708.831871)">With RW23 history</text>
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="566" y="670.909375" transform="rotate(-0 566 670.909375)">One SoH per query</text>
    </g>
    <g id="one-query-workflow-text_72">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #924a24" x="501" y="709.636719" transform="rotate(-0 501 709.636719)">90.57%</text>
+    <text style="font-size: 10.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="37" y="708.831871" transform="rotate(-0 37 708.831871)">With RW1 history</text>
    </g>
    <g id="one-query-workflow-text_73">
-    <text style="font-size: 10.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="541" y="708.831871" transform="rotate(-0 541 708.831871)">Hidden reference</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #066954" x="249" y="709.636719" transform="rotate(-0 249 709.636719)">97.67%</text>
    </g>
    <g id="one-query-workflow-text_74">
-    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #173538" x="753" y="709.636719" transform="rotate(-0 753 709.636719)">97.19%</text>
+    <text style="font-size: 10.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="289" y="708.831871" transform="rotate(-0 289 708.831871)">With RW23 history</text>
    </g>
    <g id="one-query-workflow-text_75">
-    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="745.701969" transform="rotate(-0 28 745.701969)">Example estimates average the five fitted seeds. The reference comes from capacity diagnostics.</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #924a24" x="501" y="709.636719" transform="rotate(-0 501 709.636719)">90.57%</text>
    </g>
    <g id="one-query-workflow-text_76">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="786.057422" transform="rotate(-0 38 786.057422)">4</text>
+    <text style="font-size: 10.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="541" y="708.831871" transform="rotate(-0 541 708.831871)">Hidden reference</text>
    </g>
    <g id="one-query-workflow-text_77">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="787.41668" transform="rotate(-0 58 787.41668)">Repeat on held-out cells and compare errors</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #173538" x="753" y="709.636719" transform="rotate(-0 753 709.636719)">97.19%</text>
    </g>
    <g id="one-query-workflow-text_78">
-    <text style="font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="28" y="810.013734" transform="rotate(-0 28 810.013734)">Unseen datasets  ·  156 target cells  ·  52,732 distinct queries  ·  mean absolute error in SoH points</text>
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="745.701969" transform="rotate(-0 28 745.701969)">Example estimates average the five fitted seeds. The reference comes from capacity diagnostics.</text>
    </g>
    <g id="one-query-workflow-text_79">
-    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="28" y="836.77991" transform="rotate(-0 28 836.77991)">Same-cell LoRA</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="38" y="786.057422" transform="rotate(-0 38 786.057422)">4</text>
    </g>
    <g id="one-query-workflow-text_80">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="28" y="859.675781" transform="rotate(-0 28 859.675781)">2.11</text>
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="58" y="787.41668" transform="rotate(-0 58 787.41668)">Repeat on held-out cells and compare errors</text>
    </g>
    <g id="one-query-workflow-text_81">
-    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #924a24" x="214" y="836.77991" transform="rotate(-0 214 836.77991)">Cross-cell LoRA</text>
+    <text style="font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="28" y="810.013734" transform="rotate(-0 28 810.013734)">Unseen datasets  ·  156 target cells  ·  52,732 distinct queries  ·  mean absolute error in SoH points</text>
    </g>
    <g id="one-query-workflow-text_82">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #924a24" x="214" y="859.675781" transform="rotate(-0 214 859.675781)">5.74</text>
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="28" y="836.77991" transform="rotate(-0 28 836.77991)">Same-cell LoRA</text>
    </g>
    <g id="one-query-workflow-text_83">
-    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="400" y="836.77991" transform="rotate(-0 400 836.77991)">Donor-label mean</text>
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="28" y="859.675781" transform="rotate(-0 28 859.675781)">2.11</text>
    </g>
    <g id="one-query-workflow-text_84">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="400" y="859.675781" transform="rotate(-0 400 859.675781)">5.51</text>
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #924a24" x="214" y="836.77991" transform="rotate(-0 214 836.77991)">Cross-cell LoRA</text>
    </g>
    <g id="one-query-workflow-text_85">
-    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="586" y="836.77991" transform="rotate(-0 586 836.77991)">Query-only MLP</text>
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #924a24" x="214" y="859.675781" transform="rotate(-0 214 859.675781)">5.74</text>
    </g>
    <g id="one-query-workflow-text_86">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="586" y="859.675781" transform="rotate(-0 586 859.675781)">10.41</text>
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="400" y="836.77991" transform="rotate(-0 400 836.77991)">Donor-label mean</text>
    </g>
    <g id="one-query-workflow-text_87">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="400" y="859.675781" transform="rotate(-0 400 859.675781)">5.51</text>
+   </g>
+   <g id="one-query-workflow-text_88">
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="586" y="836.77991" transform="rotate(-0 586 836.77991)">Query-only MLP</text>
+   </g>
+   <g id="one-query-workflow-text_89">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #285887" x="586" y="859.675781" transform="rotate(-0 586 859.675781)">10.41</text>
+   </g>
+   <g id="one-query-workflow-text_90">
     <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #405c61" x="28" y="885.416184" transform="rotate(-0 28 885.416184)">Each donor prediction uses one battery. Errors are averaged over three donor choices and weighted equally across datasets.</text>
+   </g>
+   <g id="one-query-workflow-text_91">
+    <text style="font-weight: 700; font-size: 12.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #066954" x="40" y="924.3255" transform="rotate(-0 40 924.3255)">Using the target cell’s own history lowered error by 3.63 SoH points on unseen datasets.</text>
+   </g>
+   <g id="one-query-workflow-text_92">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="40" y="946.909813" transform="rotate(-0 40 946.909813)">Averaging the donor’s labels beat cross-cell LoRA by 0.23 points (paired 95% interval 0.05–0.41).</text>
+   </g>
+   <g id="one-query-workflow-text_93">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173538" x="40" y="964.909813" transform="rotate(-0 40 964.909813)">On familiar datasets, cross-cell LoRA improved on the donor mean by 0.87 points.</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="one-query-workflow-p35841e1acf">
-   <rect x="0" y="0" width="790" height="902"/>
+  <clipPath id="one-query-workflow-p26ba25ca2f">
+   <rect x="0" y="0" width="790" height="990"/>
   </clipPath>
  </defs>
 </svg>

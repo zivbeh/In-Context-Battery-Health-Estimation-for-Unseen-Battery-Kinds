@@ -5,6 +5,7 @@ from base64 import b64encode
 from html import escape
 from math import ceil
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import numpy as np
 import pandas as pd
@@ -35,7 +36,9 @@ def workflow_section(folder):
     if not svg.is_file():
         return ""
     pdf = svg.with_suffix(".pdf")
-    svg_url = "data:image/svg+xml;base64," + b64encode(svg.read_bytes()).decode("ascii")
+    svg_bytes = svg.read_bytes()
+    description = ET.fromstring(svg_bytes).findtext("{http://www.w3.org/2000/svg}desc")
+    svg_url = "data:image/svg+xml;base64," + b64encode(svg_bytes).decode("ascii")
     pdf_url = "data:application/pdf;base64," + b64encode(pdf.read_bytes()).decode("ascii")
     return f"""<section id="workflow"><h2>Experiment workflow</h2>
     <figure><input type="checkbox" id="workflow-zoom" aria-controls="workflow-view">
@@ -44,8 +47,7 @@ def workflow_section(folder):
     <img src="{svg_url}" alt="Current and voltage from one clip become 12 features. Chronos-2 estimates one
     health value using 20 labeled clips from the target cell or from a donor. Baselines use the query features
     alone or the donor’s mean health. Each method is scored against the same hidden query label."></div>
-    <figcaption>Each query is one completed 30-minute clip. The matched Chronos-2 models use identical
-    query measurements. The source of the 20 labeled examples changes between arms.</figcaption></figure>
+    <figcaption>{escape(description or "The matched models use identical query measurements and different health histories.")}</figcaption></figure>
     <p class="downloads"><a href="{svg_url}" download="{svg.name}">Download SVG</a>
     <a href="{pdf_url}" download="{pdf.name}">Download PDF</a></p></section>"""
 

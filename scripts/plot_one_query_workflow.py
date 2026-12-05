@@ -15,7 +15,7 @@ from battery_icl.paths import PROCESSED_DIR, RESULTS_DIR
 
 OUT = RESULTS_DIR / "one_query_cross_cell_75pct"
 PACKS = PROCESSED_DIR / "one_query_all_splits_75pct"
-W, H = 790, 902
+W, H = 790, 990
 INK, MUTED, RULE = "#173538", "#405c61", "#b9cbc7"
 TEAL, OCHRE, BLUE = "#066954", "#924a24", "#285887"
 MINT, SAND, PALE = "#ecf5f1", "#fbf1e9", "#f1f5f8"
@@ -51,6 +51,17 @@ def render():
     row, signal, own_age, donor_age = load_example()
     plan = json.loads((OUT / "fit_plan.json").read_text())
     scores = pd.read_csv(OUT / "scores.csv").query("cohort == 'external' and dataset == 'equal_dataset_mean'").set_index("method")
+    adaptation = pd.read_csv(RESULTS_DIR / "one_query_all_splits_75pct_100ep" / "test_scores.csv").query(
+        "cohort == 'external' and dataset == 'equal_dataset_mean' and shots == 20 and arm in ['current', 'control']"
+    ).set_index("method").ensemble_mae_pp
+    controls = pd.read_csv(RESULTS_DIR / "one_query_context_controls_75pct" / "condition_scores.csv")
+    ordered = controls.loc[(controls["slice"] == "all") & (controls.cohort == "external")
+                           & (controls.dataset == "equal_dataset_mean") & (controls["rank"] == 24)
+                           ].set_index("condition").ensemble_mae_pp
+    paired = pd.read_csv(OUT / "paired_contrasts.csv").query("dataset == 'equal_dataset_mean'").set_index(["cohort", "reference"])
+    own_gap = paired.loc[("external", "same"), "delta_pp"]
+    donor_gap = paired.loc[("external", "donor_mean")]
+    familiar_gain = -paired.loc[("familiar", "donor_mean"), "delta_pp"]
     ext = scores.loc["cross"]
     fig = Figure(figsize=(W / 72, H / 72), facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(H, 0))
@@ -76,16 +87,19 @@ def render():
         text(58, y, title, 17, weight="bold")
 
     text(26, 32, "From a battery recording to one health estimate", 24, weight="bold")
-    text(27, 59, "Matched Chronos-2 experiment  /  one completed query clip  /  20 labeled support clips", 12, MUTED)
-    line(27, 78, 763, 78)
-    text(27, 100, "Model comparison", 12, weight="bold")
-    text(27, 119, "Frozen, head, LoRA, full tuning", 10.2, MUTED)
-    arrow(211, 107, 241, 107)
-    text(257, 100, "Same-cell context controls", 12, weight="bold")
-    text(257, 119, "Health history and shuffled pairs", 10.2, MUTED)
-    arrow(487, 107, 517, 107)
-    text(534, 100, "Cross-cell transfer test", 12, TEAL, "bold")
-    text(534, 119, "Same query, two sources of labels", 10.2, MUTED)
+    text(27, 59, "Three studies on four unseen datasets  ·  20 labeled clips per test query  ·  errors in SoH percentage points", 12, MUTED)
+    line(27, 75, 763, 75)
+    text(27, 91, "Same-cell model comparison", 12, weight="bold")
+    text(27, 111, f"Frozen {adaptation.frozen:.2f}  ·  Rank-16 LoRA {adaptation.lora:.2f}", 10.2, MUTED)
+    text(27, 126, f"Full tuning {adaptation.full:.2f}  ·  Trained head {adaptation['head']:.2f}", 10.2, MUTED)
+    arrow(214, 104, 237, 104)
+    text(253, 91, "Same-cell context controls", 12, weight="bold")
+    text(253, 111, f"Rank-24 LoRA scored {ordered['A']:.2f} in time order", 10.2, MUTED)
+    text(253, 126, f"and {ordered['C']:.2f} after shuffling 19 older pairs.", 10.2, MUTED)
+    arrow(477, 104, 503, 104)
+    text(519, 91, "Cross-cell transfer test", 12, TEAL, "bold")
+    text(519, 111, "Two rank-24 models trained at 20 supports.", 10.2, MUTED)
+    text(519, 126, f"Own history {scores.loc['same', 'mae_pp']:.2f}  ·  Donor history {scores.loc['cross', 'mae_pp']:.2f}", 10.2, MUTED)
     line(27, 140, 763, 140)
 
     stage("1", 164, "Convert the target clip into 12 electrical features")
@@ -181,13 +195,23 @@ def render():
         text(x, 855, f"{scores.loc[key, 'mae_pp']:.2f}", 18, color, "bold")
     text(28, 883, "Each donor prediction uses one battery. Errors are averaged over three donor choices and weighted equally across datasets.",
          9.3, MUTED)
-    return fig
+    summary = [
+        f"Using the target cell’s own history lowered error by {own_gap:.2f} SoH points on unseen datasets.",
+        f"Averaging the donor’s labels beat cross-cell LoRA by {donor_gap.delta_pp:.2f} points "
+        f"(paired 95% interval {donor_gap.lower_95_pp:.2f}–{donor_gap.upper_95_pp:.2f}).",
+        f"On familiar datasets, cross-cell LoRA improved on the donor mean by {familiar_gain:.2f} points.",
+    ]
+    box(27, 902, 736, 76, MINT, "none")
+    text(40, 921, summary[0], 12.8, TEAL, "bold")
+    text(40, 944, summary[1], 11.2)
+    text(40, 962, summary[2], 11.2)
+    return fig, " ".join(summary)
 
 
 if __name__ == "__main__":
     with mpl.rc_context({"font.family": "DejaVu Sans", "svg.fonttype": "none", "pdf.fonttype": 42,
                          "svg.hashsalt": "one-query-experiment-workflow"}):
-        figure = render()
+        figure, summary = render()
         base = OUT / "one_query_workflow"
         figure.savefig(base.with_suffix(".png"), dpi=190)
         figure.savefig(base.with_suffix(".pdf"), metadata={"Title": "Battery-health experiment workflow"})
@@ -202,6 +226,6 @@ if __name__ == "__main__":
         source = source.replace('<metadata>', '<title id="one-query-wf-title">Battery-health experiment workflow</title>'
                                 '<desc id="one-query-wf-desc">A real 30-minute target clip supplies 12 features. Two '
                                 'matched Chronos-2 models use labeled histories from the same or another battery. '
-                                'The final panel shows the four methods on held-out datasets.</desc><metadata>', 1)
+                                f'{summary}</desc><metadata>', 1)
         ET.fromstring(source)
         svg.write_text(source, encoding="utf-8")
