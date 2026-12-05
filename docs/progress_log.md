@@ -6,6 +6,12 @@ that reproduces them. Hypotheses are in [hypotheses.md](hypotheses.md).
 
 ---
 
+## Week of 30 November 2026
+
+### Cross-cell calibration on unseen battery kinds
+
+We trained two rank-24 Chronos-2 models on matched queries from five development datasets. One received 20 labeled clips from a separate battery of the same kind. The other received 20 earlier clips from the target itself. Across four external datasets (156 target cells), cross-cell MAE was 5.74 SoH points, compared with 5.51 for the mean of the same donor labels, 10.41 for the query-only MLP and 2.11 for the matched same-cell model. The paired difference between cross-cell Chronos-2 and the donor mean was +0.23 points (95% target-cell interval +0.05 to +0.41). Each prediction used one fully characterized donor. [Protocol, validation curves and per-dataset results](../results/one_query_cross_cell_75pct/README.md)
+
 ## Week of 23 November 2026
 
 ### VAH07 direct SoH prediction with 1, 2, 5 and 10 labelled clips

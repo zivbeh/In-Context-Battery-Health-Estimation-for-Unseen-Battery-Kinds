@@ -1,0 +1,55 @@
+{
+  "protocol": "matched-k20-v1",
+  "cross_train_pack": "22daa86f352408c0adc29563f57fbfaa0d3f9441582ee9bdc0920d58c9913bf7",
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "prior_plan_sha256": "36452074f4240ce28a629b3b855af0fd4d6dc14c7b69ddd4fdf92d91a74875ce",
+  "pretrained_sha256": {
+    "config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+    "model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+  },
+  "checkpoint_revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "shots": 20,
+  "rank": 24,
+  "alpha": 48,
+  "modules": [
+    "q",
+    "v"
+  ],
+  "lr": 0.0002,
+  "epochs": 100,
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "batch_size": 90,
+  "per_kind_per_epoch": 240,
+  "training_endpoints": {
+    "cmu": 5200,
+    "kit": 11409,
+    "lyon": 5267,
+    "tum": 4344,
+    "xjtu": 1912
+  },
+  "validation_targets": 2836,
+  "validation_cells": 6,
+  "order_sha256": {
+    "282": "665e16a1a985cefbcc7fca56526afb5ca515bad64aae4d7f7f624b3dab1e4db6",
+    "283": "db48ada640fcf3a2d320c346db1ce14c0eb02659b42d3012f672c14748f9faee",
+    "284": "d241055f8b26549bcd25b97f1d0ba0499859fc8797a6d5fe586cb1648def2267",
+    "285": "cf654a2202c1f2ce8c528d749175a7eee413ba751c0a8912a3f4a091c7047c9c",
+    "286": "f2808ecd655b62d38a96133f1f64cfc2cf13c3aa45c52fa62ce7ed2238218d6d"
+  },
+  "arms": [
+    "cross",
+    "same"
+  ],
+  "optimizer": "fused AdamW; weight decay 0.01; gradient norm 1; constant rate",
+  "objective": "smooth L1 in SoH points, beta=1",
+  "selection": "earliest minimum validation MAE: queries within cells, cells within datasets, equal datasets",
+  "torch_version": "2.11.0+cu128",
+  "chronos_version": "2.3.2",
+  "peft_version": "0.21.0"
+}

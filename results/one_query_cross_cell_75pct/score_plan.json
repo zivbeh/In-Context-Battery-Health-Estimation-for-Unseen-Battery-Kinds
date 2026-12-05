@@ -1,0 +1,23 @@
+{
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "cross_train_pack": "22daa86f352408c0adc29563f57fbfaa0d3f9441582ee9bdc0920d58c9913bf7",
+  "selection_sha256": "61acb810e4785862aaf8f8ed4095c938de9cf11b6f91c43d2b6458ce4e318407",
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "score_batch_size": 256,
+  "precision": "float32",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "test_packs": {
+    "familiar": "2c841056d074bd445b2961a0f7f99bda635b04954ac1bfcd4b45e72b3d404bba",
+    "external": "d258e3ebda06810931dc2ec44ccb3ca2f73f9784eeafd5046e885299ef1241d4"
+  },
+  "same_test_packs": {
+    "familiar": "43e92263d666b6d3f9c2e81737a39e833fe26c540a56bda1ac57c647d07c4776",
+    "external": "a16f2ea3803cbc9fe26534ba4204c3011586498d740967460c846859be9fb20e"
+  }
+}

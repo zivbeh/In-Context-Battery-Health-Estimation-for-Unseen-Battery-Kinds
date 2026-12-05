@@ -1,0 +1,8 @@
+{
+  "arm": "cross",
+  "seed": 282,
+  "best_epoch": 100,
+  "best_validation_mae_pp": 5.330219403563855,
+  "dir": "runs/cross_lora_r24/seed_282",
+  "weights_sha256": "d262e63d34d9c7a0d1353b219edf0c89dd7def531cce5d5fa5c12743ac58a7b7"
+}

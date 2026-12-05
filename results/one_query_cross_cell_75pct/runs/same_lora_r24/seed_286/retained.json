@@ -1,0 +1,8 @@
+{
+  "arm": "same",
+  "seed": 286,
+  "best_epoch": 88,
+  "best_validation_mae_pp": 1.3422371558285855,
+  "dir": "runs/same_lora_r24/seed_286",
+  "weights_sha256": "ac5c00705435b9551c114a1e353a9183b30a4fdac49e2181b818b09d3f6ef744"
+}

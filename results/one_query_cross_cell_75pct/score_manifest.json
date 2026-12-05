@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "original_training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "training_pack": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000",
+  "donor_training_pack": "22daa86f352408c0adc29563f57fbfaa0d3f9441582ee9bdc0920d58c9913bf7",
+  "files_sha256": {
+    "training_history.csv": "82ac4b1f2e31d59b4a521867557562568c331b5e7c44aff763e604e83c652941",
+    "validation_checkpoints.csv": "af6b7ef6db2edc7c8af6d927d98977d7e69a8f6a2d266e0aa65c675772811645",
+    "donor_pack_manifest.json": "663b290aa2d2f88e749340f835a4af2f01b39341ffbcf409682bbc8369e79447",
+    "donor_assignments.csv": "5547858cf979d8b35fb6e36fefe9f4d5e39817c1e87664361adfa6c67db9719a",
+    "donor_library.csv": "dd6f5ddf4a95e826b6a8b0f09b4e3a6b7e06247bec149d125629205895ac577b",
+    "scores.csv": "04c3f51953a34ce04857914c9e86a910d5741d153833c920d9341ccfb02ce3f9",
+    "paired_contrasts.csv": "72c71a81d5712d5b4c75b27daf86b49a60444659f6c0adcf5de7ab66516e5751",
+    "cell_scores.csv": "bbd0ec5bc0c763e23e2fc9be87f302fa9130471d81dd97d79dd623aef1fdccee",
+    "seed_scores.csv": "d2952fde44f07406e4ac9210769a242aface6db9095379ef8b60e2f973c95073",
+    "donor_cell_scores.csv": "12716f5410b86cd10659537bac20da685b470b48092fb2e93c632d0f3c0eec4f",
+    "donor_sensitivity.csv": "80a7fd463d34f6a119b4af7e06b41efdc60a5605f4c47308eb71e1ff2e30822a"
+  },
+  "predictions_sha256": {
+    "familiar": "8aabb585f14613dcfe7354d325e92490b239f67fb0ed3e17a3e5a49312df430c",
+    "external": "6409796d6f0718dac388b47a70f8634bf00c89e80802cbcec351b9c35c44d13b"
+  },
+  "inference_manifest_sha256": "23ba9ccc1b136141c97f814481d10ded9a72636850132bfb839ba471990fb8f2",
+  "archived_predictions_sha256": {
+    "external": "c73df3d75ba6e40abd710f63cc8b96937c56b632bdb4c7d445a60fd310fddea1",
+    "familiar": "0efec60111a3c0f104667f8c4b6b1aa435ad6623581a3c0d7a191c857df101ee"
+  },
+  "query_only_predictions_sha256": {
+    "external": "7559c751eddcc3b7b77cbd70335bc110083716cc7a4048ff99d81a5eb7ff7420",
+    "familiar": "b36dc2646c29b9861e60e24d6ece73d00cc7d6c2336980771b02b546406d7af2"
+  },
+  "shots": 20,
+  "donor_draws": 3,
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "rank": 24,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 28275,
+  "contrast": "cross minus reference",
+  "weighting": "Average fitted seed predictions within donor; absolute error; average donors within query, queries within target cell, cells within dataset, then datasets within cohort."
+}

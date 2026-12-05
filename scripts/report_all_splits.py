@@ -1,6 +1,7 @@
-"""Render the matched within-cell 75% Chronos-2 experiment as a standalone report."""
+"""Build the cumulative single-query battery-health report from the saved experiments."""
 
 import argparse
+from base64 import b64encode
 from html import escape
 from math import ceil
 from pathlib import Path
@@ -17,6 +18,9 @@ from report_five_seed_shots import (
 )
 from report_lora_ranks import rank_results
 from report_context_controls import CONTEXT_DIR, context_section
+from report_cross_cell_one_query import CROSS_CELL_DIR, cross_cell_section
+from report_one_query_schedule import schedule_section
+from report_query_fractions import fraction_section
 from report_one_query_stability import render_table
 
 
@@ -24,6 +28,26 @@ SPLITS = {"train": "Training", "validation": "Validation", "seen_test": "Familia
           "new_kind_test": "External test"}
 COHORTS = {"familiar": "Familiar test", "external": "External test"}
 METHOD_NAMES = {**MODES, **REFERENCES}
+
+
+def workflow_section(folder):
+    svg = folder / "one_query_workflow.svg"
+    if not svg.is_file():
+        return ""
+    pdf = svg.with_suffix(".pdf")
+    svg_url = "data:image/svg+xml;base64," + b64encode(svg.read_bytes()).decode("ascii")
+    pdf_url = "data:application/pdf;base64," + b64encode(pdf.read_bytes()).decode("ascii")
+    return f"""<section id="workflow"><h2>Experiment workflow</h2>
+    <figure><input type="checkbox" id="workflow-zoom" aria-controls="workflow-view">
+    <label for="workflow-zoom">Enlarge diagram</label>
+    <div id="workflow-view" role="region" aria-label="Experiment workflow diagram" tabindex="0">
+    <img src="{svg_url}" alt="Current and voltage from one clip become 12 features. Chronos-2 estimates one
+    health value using 20 labeled clips from the target cell or from a donor. Baselines use the query features
+    alone or the donor’s mean health. Each method is scored against the same hidden query label."></div>
+    <figcaption>Each query is one completed 30-minute clip. The matched Chronos-2 models use identical
+    query measurements. The source of the 20 labeled examples changes between arms.</figcaption></figure>
+    <p class="downloads"><a href="{svg_url}" download="{svg.name}">Download SVG</a>
+    <a href="{pdf_url}" download="{pdf.name}">Download PDF</a></p></section>"""
 
 
 def inventory_section(cells):
@@ -147,7 +171,8 @@ def comparison_section(intervals, selected_k, earlier_k, selected_count, referen
                 f"(K = {earlier_k}) and <strong>{row.current_mae_pp:.2f} points</strong> for the "
                 f"75% model (K = {selected_k}). The paired change was {row.delta_pp:+.2f} points "
                 f"(95% cell-bootstrap interval {row.lower_95_pp:+.2f} to {row.upper_95_pp:+.2f}).")
-    return headline, f"""<section id="comparison"><h2>Comparison on the same test queries</h2>
+    return f"""<section id="comparison"><h2>50% and 75% models on the same test queries</h2>
+    <p>{headline}</p>
     <p>The reference checkpoints come from the 50% training-target, 100-epoch experiment.
     Both sets of checkpoints were scored on the 75% test queries shown here. The earlier training
     set comprised {reference_count:,} targets from a capped pool. This run used {selected_count:,}
@@ -161,7 +186,7 @@ def comparison_section(intervals, selected_k, earlier_k, selected_count, referen
     A familiar dataset represented by a single test cell contributes no within-dataset variation to this interval.</p></section>"""
 
 
-def training_section(selection, history, checkpoints, lock, *, has_rank_comparison=False):
+def training_section(selection, history, checkpoints, lock, related=()):
     current_k = int(lock["selected_k"])
     rows = [(k, f"{lock['validation_mae_pp'][str(k)]:.2f}") for k in KS]
     plots = []
@@ -182,9 +207,9 @@ def training_section(selection, history, checkpoints, lock, *, has_rank_comparis
         rotation = (f"<p>Training rotated support counts as each target was revisited. The per-target "
                     f"coverage was {counts} distinct support counts, out of five. Every primary evaluation "
                     "query was scored at all five support counts.</p>")
-    rank_link = ('<p>See the <a href="#rank-training">training and validation curves by LoRA rank</a> '
-                 'for ranks 2, 4, 8, 16, and 24.</p>' if has_rank_comparison else "")
-    return f"""<section id="training"><h2>Training and validation</h2>{rank_link}
+    links = " · ".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in related)
+    more_curves = f'<p class="note">Related learning curves</p><p>{links}</p>' if links else ""
+    return f"""<section id="training"><h2>Training and validation by adaptation method</h2>{more_curves}
     <p>All three adaptations ran for {epochs} epochs with five seeds. Each epoch drew
     {selection["per_kind_per_epoch"]:,} targets per training dataset ({per_epoch:,} presentations in total).
     With batch size {selection["batch_size"]}, this yielded {updates:,} optimizer updates per fit.
@@ -269,8 +294,8 @@ def main():
     counts = primary_cells.groupby("split").selected_queries.sum()
     if int(counts.train) != sum(selection["training_endpoints"].values()):
         raise ValueError("Fit selection and cell inventory disagree on the number of training targets")
-    summary, comparison = comparison_section(paired, selected_k, int(earlier["selected_k"]),
-                                             counts.train, sum(prior_plan["training_endpoints"].values()))
+    comparison = comparison_section(paired, selected_k, int(earlier["selected_k"]),
+                                    counts.train, sum(prior_plan["training_endpoints"].values()))
     history_path = fit / "training_history.csv"
     history.to_csv(history_path, index=False)
     files = [(packs / "cells.csv", "Per-cell sampling counts"), (fit / "test_scores.csv", "Test errors"),
@@ -303,19 +328,48 @@ def main():
         if control_manifest["complete"] and control_manifest["training_pack"] == selection["episode_pack_sha256"]:
             controls = context_section(control_dir, control_manifest)
     control_nav = '<a href="#context-controls">Context controls</a>' if controls else ""
+    cross_cell = ""
+    cross_dir = fit.parent / CROSS_CELL_DIR
+    cross_manifest_path = cross_dir / "score_manifest.json"
+    if cross_manifest_path.is_file():
+        cross_manifest = read_json(cross_manifest_path)
+        if cross_manifest["complete"] and cross_manifest["original_training_pack"] == selection["episode_pack_sha256"]:
+            cross_cell = cross_cell_section(cross_dir, cross_manifest)
+    cross_nav = '<a href="#cross-cell">Cross-cell transfer</a>' if cross_cell else ""
+    workflow = workflow_section(cross_dir) if cross_cell else ""
+    workflow_nav = '<a href="#workflow">Workflow</a>' if workflow else ""
+    scheduler = ""
+    schedule_dir = fit.with_name(f"{fit.name}_lora_plateau")
+    if (schedule_dir / "paired_validation.csv").is_file():
+        scheduler = schedule_section(fit, schedule_dir, selection)
+    schedule_nav = '<a href="#lr-schedule">Learning-rate schedule</a>' if scheduler else ""
+    fractions = fraction_section(fit, args.reference)
+    fraction_nav = '<a href="#training-data">Training data and epochs</a>' if fractions else ""
+    curve_links = [(anchor, label) for available, anchor, label in (
+        (cross_cell, "cross-cell-training", "same-cell and cross-cell models"),
+        (controls and (control_dir / "query_only/training_history.csv").is_file(), "query-only-training", "query-only MLP"),
+        (rank_sections, "rank-training", "LoRA ranks"), (scheduler, "lr-schedule", "learning-rate schedule"))
+        if available]
     reference_name = escape(args.reference.name)
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chronos-2 battery health · 75% of eligible queries per cell</title>
-    <style>{STYLE_SHEET}</style></head><body><header><nav aria-label="Report sections">
-    <b>Battery health · Chronos-2</b><a href="#split">Data split</a><a href="#test">Test errors</a>
-    <a href="#comparison">Model comparison</a>{rank_nav}{control_nav}<a href="#training">Learning curves</a>
+    <title>Chronos-2 battery health · Single-query experiments</title>
+    <style>{STYLE_SHEET}
+    #workflow figure{{padding:12px}}#workflow-view{{overflow-x:auto}}
+    #workflow-view img{{display:block;width:100%;height:auto}}
+    #workflow-zoom:checked ~ #workflow-view img{{min-width:990px;width:150%;max-width:none}}
+    #workflow label{{cursor:pointer;font-size:14px}}#workflow figcaption{{margin-top:8px}}
+    @media print{{#workflow-zoom,#workflow label{{display:none}}#workflow-zoom:checked ~ #workflow-view img{{min-width:0;width:100%}}}}
+    </style></head><body><header><nav aria-label="Report sections">
+    <b>Battery health · Chronos-2</b>{workflow_nav}{cross_nav}{control_nav}<a href="#split">Data split</a>
+    <a href="#test">Same-cell errors</a>{rank_nav}{schedule_nav}{fraction_nav}
+    <a href="#comparison">Matched 50% and 75%</a><a href="#training">Learning curves</a>
     <a href="#timing">Label timing</a><a href="#files">Data</a></nav></header>
-    <main><div class="hero"><h1>Estimating battery health across each cell’s recording</h1>
-    <p>75% of eligible query clips per cell · Five seeds · {selection["epochs"]} epochs</p>
-    <p class="result">{summary}</p></div>{inventory_section(cells)}
-    {results_section(scores, cells, selected_k)}{comparison}{controls}{rank_sections}
-    {training_section(selection, history, checkpoints, lock, has_rank_comparison=bool(rank_sections))}
+    <main><div class="hero"><h1>Estimating battery health from one 30-minute clip</h1>
+    <p>How much does a battery’s own health history help, and how much transfers from another cell of the same kind?</p>
+    </div>{workflow}{cross_cell}{controls}{inventory_section(cells)}
+    {results_section(scores, cells, selected_k)}{rank_sections}{scheduler}{fractions}{comparison}
+    {training_section(selection, history, checkpoints, lock, curve_links)}
     {timing_section(audit, scores, clear_scores, selected_k)}<section id="files"><h2>Data and earlier results</h2><div class="downloads">{downloads}</div>
     <p>The <a href="../{reference_name}/report.html">previous 100-epoch report</a> includes the one-final-query results
     and the earlier 10%, 25% and 50% training-target comparisons.</p></section>

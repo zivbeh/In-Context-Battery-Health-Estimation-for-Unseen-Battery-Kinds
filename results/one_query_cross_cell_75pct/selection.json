@@ -1,0 +1,94 @@
+{
+  "complete": true,
+  "fit_plan_sha256": "3377fbfa24bc057c7ab40247872f9e0e1d08f06a39501721e9dd3e0b1649b37d",
+  "runs": [
+    {
+      "arm": "cross",
+      "seed": 282,
+      "best_epoch": 100,
+      "best_validation_mae_pp": 5.330219403563855,
+      "dir": "runs/cross_lora_r24/seed_282",
+      "weights_sha256": "d262e63d34d9c7a0d1353b219edf0c89dd7def531cce5d5fa5c12743ac58a7b7"
+    },
+    {
+      "arm": "cross",
+      "seed": 283,
+      "best_epoch": 90,
+      "best_validation_mae_pp": 5.572382397883631,
+      "dir": "runs/cross_lora_r24/seed_283",
+      "weights_sha256": "4480bfcb020123b63d7bcd906f631e9e1e3b0b6e2722e88a8477fb5bb8755e5e"
+    },
+    {
+      "arm": "cross",
+      "seed": 284,
+      "best_epoch": 97,
+      "best_validation_mae_pp": 5.4190495313845455,
+      "dir": "runs/cross_lora_r24/seed_284",
+      "weights_sha256": "a702804af85d0951644d4c8ba1ed7298ca45fa07431b80e370d2789b066b4b8e"
+    },
+    {
+      "arm": "cross",
+      "seed": 285,
+      "best_epoch": 72,
+      "best_validation_mae_pp": 5.618364822765475,
+      "dir": "runs/cross_lora_r24/seed_285",
+      "weights_sha256": "f51efe544a1d42eb9f428a89c13aa73468785ac189bb643bb2666bf34ac7bcba"
+    },
+    {
+      "arm": "cross",
+      "seed": 286,
+      "best_epoch": 83,
+      "best_validation_mae_pp": 5.557906862759087,
+      "dir": "runs/cross_lora_r24/seed_286",
+      "weights_sha256": "3f375b7cc1c0e37de6982a690c3e4c713fe90d3aba91c786514c2d535cd8dbcf"
+    },
+    {
+      "arm": "same",
+      "seed": 282,
+      "best_epoch": 92,
+      "best_validation_mae_pp": 1.3400780552022764,
+      "dir": "runs/same_lora_r24/seed_282",
+      "weights_sha256": "ee547ca6e48dbe5502bdb17e57ffd8d4f47224628d6e6924c0b304a835671991"
+    },
+    {
+      "arm": "same",
+      "seed": 283,
+      "best_epoch": 89,
+      "best_validation_mae_pp": 1.3189085938672558,
+      "dir": "runs/same_lora_r24/seed_283",
+      "weights_sha256": "05cc2023cb6abe059345c5479969298aa77ab66ff4d90ce5959f84e5fa31a2bc"
+    },
+    {
+      "arm": "same",
+      "seed": 284,
+      "best_epoch": 93,
+      "best_validation_mae_pp": 1.3658010190477012,
+      "dir": "runs/same_lora_r24/seed_284",
+      "weights_sha256": "5db5c0d5f93b2bc60f4f15a41a5639a39161ae659f6b155cf2fa07594d2acc96"
+    },
+    {
+      "arm": "same",
+      "seed": 285,
+      "best_epoch": 77,
+      "best_validation_mae_pp": 1.3073210834910007,
+      "dir": "runs/same_lora_r24/seed_285",
+      "weights_sha256": "db169fdf763b89bdda5783ca7c6ef5f608fc34a16d52d60721b0a6a1ed28aa91"
+    },
+    {
+      "arm": "same",
+      "seed": 286,
+      "best_epoch": 88,
+      "best_validation_mae_pp": 1.3422371558285855,
+      "dir": "runs/same_lora_r24/seed_286",
+      "weights_sha256": "ac5c00705435b9551c114a1e353a9183b30a4fdac49e2181b818b09d3f6ef744"
+    }
+  ],
+  "seeds": [
+    282,
+    283,
+    284,
+    285,
+    286
+  ],
+  "training_history_sha256": "82ac4b1f2e31d59b4a521867557562568c331b5e7c44aff763e604e83c652941"
+}

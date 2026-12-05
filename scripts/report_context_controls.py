@@ -10,7 +10,7 @@ from matplotlib.figure import Figure
 
 from battery_icl.paths import RESULTS_DIR
 from one_query_report_charts import GRID, STYLE, _svg
-from report_five_seed_shots import SEEDS, STYLE_SHEET, download_file, read_json
+from report_five_seed_shots import SEEDS, SEED_COLORS, STYLE_SHEET, download_file, history_plot, read_json
 from report_one_query_stability import render_table
 
 
@@ -178,6 +178,28 @@ def context_section(out, manifest):
         same training cells, five seeds, and 100-epoch budget. The latest-SoH reference copies the most
         recent supplied label. D−C provides the within-checkpoint test of whether the older pairs matter.</p>{ref_table}"""
         links += download_file(reference_file, "Query-only and latest-SoH references", prefix="context_")
+        curve_file = reference_file.with_name("training_history.csv")
+        if curve_file.is_file():
+            checkpoint = read_json(reference_file.with_name("selection.json"))
+            curves = pd.read_csv(curve_file).sort_values(["seed", "epoch"])
+            expected = pd.MultiIndex.from_product([SEEDS, range(1, checkpoint["epochs"] + 1)], names=["seed", "epoch"])
+            if (checkpoint["training_pack"] != manifest["training_pack"] or checkpoint["seeds"] != list(SEEDS)
+                    or not curves.set_index(["seed", "epoch"]).index.equals(expected)):
+                raise ValueError("Query-only learning curves differ from the scored split or seed set")
+            retained = pd.DataFrame(checkpoint["retained"]).set_index("seed")
+            curves["selected"] = curves.epoch.eq(curves.seed.map(retained.epoch))
+            best = curves.loc[curves.selected].set_index("seed").validation_mae_pp
+            np.testing.assert_allclose(best, retained.validation_mae_pp)
+            np.testing.assert_allclose(best, curves.groupby("seed").validation_mae_pp.min())
+            curves["mode"] = "query_only"
+            legend = "".join(f'<span><i style="background:{color}"></i>Seed {seed}</span>'
+                             for seed, color in zip(SEEDS, SEED_COLORS, strict=True))
+            figures = "".join(f"<figure><h4>{label}</h4>{history_plot(curves, 'query_only', metric)}</figure>"
+                              for label, metric in (("Training loss", "training_huber_pp"), ("Validation MAE", "validation_mae_pp")))
+            references += f"""<details id="query-only-training"><summary>Query-only MLP training and validation curves</summary>
+            <p>Each line follows one seed. Open circles mark its lowest validation MAE.</p>
+            <p class="legend">{legend}</p><div class="plots">{figures}</div></details>"""
+            links += download_file(curve_file, "Query-only learning curves", prefix="query_only_")
     return f"""<section id="context-controls"><h2>Do matched electrical clips and health labels help?</h2>
     <p>On external cells with the validation-selected rank 24, the change in MAE after breaking older clip–label
     pairs was <strong>{primary.delta_pp:+.4f} SoH points</strong> (95% paired interval

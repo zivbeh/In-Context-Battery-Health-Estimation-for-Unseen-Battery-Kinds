@@ -18,6 +18,7 @@ faster for the same or better accuracy. See [docs/hypotheses.md](docs/hypotheses
 
 | Path | What it is |
 |---|---|
+| [Cross-cell Chronos-2 experiment](results/one_query_cross_cell_75pct/README.md) | Estimate a target cell’s health using 20 labeled clips from one other battery of the same kind, with matched same-cell and query-only controls |
 | [75% same-cell Chronos-2 experiment](results/one_query_all_splits_75pct_100ep/README.md) | Five-seed results on 156 external cells, training and validation curves, and instructions to rebuild the HTML report |
 | [docs/progress_log.md](docs/progress_log.md) | Week-by-week lab notebook: what we did, what we found, what is next |
 | [docs/hypotheses.md](docs/hypotheses.md) | The hypotheses, each with its metric and pass condition |

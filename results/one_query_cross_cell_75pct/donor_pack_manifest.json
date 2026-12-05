@@ -1,0 +1,79 @@
+{
+  "seed": 20261203,
+  "k": 20,
+  "test_draws": 3,
+  "counts": {
+    "train": {
+      "cells": 46,
+      "unique_queries": 28132,
+      "rows": 28132
+    },
+    "validation": {
+      "cells": 6,
+      "unique_queries": 2836,
+      "rows": 2836
+    },
+    "seen_test": {
+      "cells": 8,
+      "unique_queries": 3515,
+      "rows": 10545
+    },
+    "new_kind_test": {
+      "cells": 156,
+      "unique_queries": 52732,
+      "rows": 158196
+    }
+  },
+  "packs": {
+    "episodes": {
+      "rows": 30968,
+      "sha256": "22daa86f352408c0adc29563f57fbfaa0d3f9441582ee9bdc0920d58c9913bf7"
+    },
+    "familiar": {
+      "rows": 10545,
+      "sha256": "2c841056d074bd445b2961a0f7f99bda635b04954ac1bfcd4b45e72b3d404bba"
+    },
+    "external": {
+      "rows": 158196,
+      "sha256": "d258e3ebda06810931dc2ec44ccb3ca2f73f9784eeafd5046e885299ef1241d4"
+    }
+  },
+  "reference_packs": {
+    "episodes": {
+      "rows": 154840,
+      "sha256": "ac1e1986156f6d533e2575720eeceb41dc32d09ed703a4c1857391e929d9d000"
+    },
+    "familiar": {
+      "rows": 23060,
+      "sha256": "43e92263d666b6d3f9c2e81737a39e833fe26c540a56bda1ac57c647d07c4776"
+    },
+    "external": {
+      "rows": 263660,
+      "sha256": "a16f2ea3803cbc9fe26534ba4204c3011586498d740967460c846859be9fb20e"
+    }
+  },
+  "source_sha256": {
+    "cmu": "2dda019de5dfa1472676fd68f12aa90cb832628afaa901cc1ed20e924435ffd1",
+    "kit": "27c6f3314b9adf4d74eb72494373d4935dd56c3a88d9546f8c30f97e177f9419",
+    "lyon": "f33c5802cb52947c9f48a2c91d4ec89331e9d4e16685d655a4ea50aa0fb929f6",
+    "tum": "95d30856d1ebab180197342034c49d7e96697acf86f3147b6b659cdff4d7933f",
+    "xjtu": "1118e1eae17edd6f261542c4a70777c90c457f0225d1b26c79e2767d81af1869",
+    "nasa": "2a38a583321342c5f629f5ebe29ca6adf52bf6e7db52637e8c87dadec5ab0ab5",
+    "stanford_nca": "681d8a3acac80cd99c49333d438b8373ff8bfba28e95b3bc4d9b9b63f2b023e7",
+    "stanford_lg": "184b48e4a0e757fd3c748520edbf00c086ab43d71fbc7cfd2c370eabce6cb5cf",
+    "rwth": "e19ed0f9108bcf331cbc8c9516d935f0aa6d31773b826583f358f4cfc4b2c088"
+  },
+  "cells_sha256": "b75a23c147b2a527e74e7e75648af2fc6edd8539bb253d539e579abe9a1841fb",
+  "query_selection": "Use identical 75% K=20 query indices and features; exclude every TUM highway query.",
+  "calibration_exception": "TUM highway is exclusively a development donor for commuter training. Its 1097 former familiar-test queries are removed for all methods.",
+  "training_donors": "Different same-dataset training cell; randomly permute a balanced list of donors over each cell's query rows. No query time, signal or label used in assignment.",
+  "validation_donors": "One fixed same-dataset training donor per validation cell.",
+  "familiar_donors": "Three distinct same-dataset training donors per target cell, fixed across all its queries.",
+  "external_donors": "Independently shuffle sorted K=20-eligible physical cell IDs per dataset and assign three folds round robin. Select three distinct archival donors outside each target's entire fold, fixed across its queries. No external data enters model fitting or epoch selection.",
+  "donor_clips": "For each archived donor, choose 20 distinct chronological clips nearest a uniform grid of elapsed time spanning the full available donor archive, including endpoints.",
+  "feature_channels": "Six successive 5-minute means of current and six of voltage from each 30-minute clip.",
+  "inventory_sha256": {
+    "donor_assignments.csv": "5547858cf979d8b35fb6e36fefe9f4d5e39817c1e87664361adfa6c67db9719a",
+    "donor_library.csv": "dd6f5ddf4a95e826b6a8b0f09b4e3a6b7e06247bec149d125629205895ac577b"
+  }
+}
