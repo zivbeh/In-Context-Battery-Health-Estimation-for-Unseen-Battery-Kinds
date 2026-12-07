@@ -1,0 +1,3 @@
+# The stretch table built by stretches.py (tens of MB, rebuilt from data/processed).
+data/
+__pycache__/

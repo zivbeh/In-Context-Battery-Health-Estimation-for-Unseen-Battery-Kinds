@@ -1,0 +1,606 @@
+kind,k,method,band,mae,mae_std,cells,moments
+kit,1,network,100-95,2.19267,1.18378,35.0,3020.0
+kit,1,network_without_charge,100-95,1.25086,0.37047,35.0,3020.0
+kit,1,charge_measurement,100-95,2.95164,0.12498,35.0,3020.0
+kit,1,clock,100-95,1.77769,0.00651,35.0,3020.0
+kit,1,predict_100,100-95,2.88163,0.00601,35.0,3020.0
+kit,1,network,95-90,1.16644,0.56139,35.0,6513.2
+kit,1,network_without_charge,95-90,2.78322,0.8761,35.0,6513.2
+kit,1,charge_measurement,95-90,3.05755,0.18367,35.0,6513.2
+kit,1,clock,95-90,4.10047,0.02346,35.0,6513.2
+kit,1,predict_100,95-90,7.74611,0.00816,35.0,6513.2
+kit,1,network,90-85,2.169,0.31551,35.0,10813.4
+kit,1,network_without_charge,90-85,3.89267,0.71291,35.0,10813.4
+kit,1,charge_measurement,90-85,2.72914,0.11217,35.0,10813.4
+kit,1,clock,90-85,5.14787,0.07271,35.0,10813.4
+kit,1,predict_100,90-85,12.61164,0.00596,35.0,10813.4
+kit,1,network,85-80,3.38759,0.28021,35.0,17550.2
+kit,1,network_without_charge,85-80,4.41679,1.00285,35.0,17550.2
+kit,1,charge_measurement,85-80,2.84366,0.09467,35.0,17550.2
+kit,1,clock,85-80,6.60614,0.13944,35.0,17550.2
+kit,1,predict_100,85-80,17.78608,0.0137,35.0,17550.2
+kit,1,network,80-70,3.62313,0.60797,35.0,38376.2
+kit,1,network_without_charge,80-70,6.0298,0.83276,35.0,38376.2
+kit,1,charge_measurement,80-70,3.26453,0.18523,35.0,38376.2
+kit,1,clock,80-70,7.54105,0.21244,35.0,38376.2
+kit,1,predict_100,80-70,23.39629,0.04423,35.0,38376.2
+kit,1,network,100-70,2.81788,0.29679,35.0,76273.0
+kit,1,network_without_charge,100-70,4.45796,0.65451,35.0,76273.0
+kit,1,charge_measurement,100-70,3.04604,0.11408,35.0,76273.0
+kit,1,clock,100-70,5.94265,0.11043,35.0,76273.0
+kit,1,predict_100,100-70,17.85555,0.05526,35.0,76273.0
+kit,1,network,below 95,2.89043,0.2922,35.0,73253.0
+kit,1,network_without_charge,below 95,4.71671,0.6919,35.0,73253.0
+kit,1,charge_measurement,below 95,3.05431,0.12019,35.0,73253.0
+kit,1,clock,below 95,6.27403,0.12669,35.0,73253.0
+kit,1,predict_100,below 95,18.67872,0.05235,35.0,73253.0
+kit,2,network,100-95,2.92395,0.56564,34.0,2950.6
+kit,2,network_without_charge,100-95,1.09785,0.39699,34.0,2950.6
+kit,2,charge_measurement,100-95,2.99998,0.68888,34.0,2950.6
+kit,2,clock,100-95,1.77511,0.01056,34.0,2950.6
+kit,2,predict_100,100-95,2.88256,0.00816,34.0,2950.6
+kit,2,network,95-90,2.022,0.47958,34.0,6380.2
+kit,2,network_without_charge,95-90,2.66043,0.74932,34.0,6380.2
+kit,2,charge_measurement,95-90,3.68554,0.6431,34.0,6380.2
+kit,2,clock,95-90,4.08146,0.0246,34.0,6380.2
+kit,2,predict_100,95-90,7.7441,0.00864,34.0,6380.2
+kit,2,network,90-85,2.1533,0.3098,34.0,10505.2
+kit,2,network_without_charge,90-85,3.79805,0.4764,34.0,10505.2
+kit,2,charge_measurement,90-85,3.20086,0.57784,34.0,10505.2
+kit,2,clock,90-85,5.12913,0.09663,34.0,10505.2
+kit,2,predict_100,90-85,12.60712,0.00389,34.0,10505.2
+kit,2,network,85-80,3.43058,0.1344,34.0,17031.0
+kit,2,network_without_charge,85-80,4.1549,0.68245,34.0,17031.0
+kit,2,charge_measurement,85-80,2.92597,0.50011,34.0,17031.0
+kit,2,clock,85-80,6.61425,0.19017,34.0,17031.0
+kit,2,predict_100,85-80,17.7888,0.01607,34.0,17031.0
+kit,2,network,80-70,3.57909,0.25814,34.0,37131.2
+kit,2,network_without_charge,80-70,5.51636,0.73652,34.0,37131.2
+kit,2,charge_measurement,80-70,3.35648,0.48177,34.0,37131.2
+kit,2,clock,80-70,7.50632,0.24173,34.0,37131.2
+kit,2,predict_100,80-70,23.37004,0.05207,34.0,37131.2
+kit,2,network,100-70,2.9433,0.08794,34.0,73998.2
+kit,2,network_without_charge,100-70,4.1386,0.55976,34.0,73998.2
+kit,2,charge_measurement,100-70,3.16997,0.49962,34.0,73998.2
+kit,2,clock,100-70,5.91499,0.1444,34.0,73998.2
+kit,2,predict_100,100-70,17.81999,0.11217,34.0,73998.2
+kit,2,network,below 95,2.97538,0.07753,34.0,71047.6
+kit,2,network_without_charge,below 95,4.38904,0.58757,34.0,71047.6
+kit,2,charge_measurement,below 95,3.19797,0.49107,34.0,71047.6
+kit,2,clock,below 95,6.24581,0.15756,34.0,71047.6
+kit,2,predict_100,below 95,18.64557,0.09811,34.0,71047.6
+kit,4,network,100-95,1.93495,0.50291,32.0,2742.8
+kit,4,network_without_charge,100-95,1.07858,0.3889,32.0,2742.8
+kit,4,charge_measurement,100-95,2.93436,0.10018,32.0,2742.8
+kit,4,clock,100-95,1.77328,0.01057,32.0,2742.8
+kit,4,predict_100,100-95,2.87139,0.00462,32.0,2742.8
+kit,4,network,95-90,0.95824,0.19319,32.0,5976.6
+kit,4,network_without_charge,95-90,2.67984,0.84441,32.0,5976.6
+kit,4,charge_measurement,95-90,2.96299,0.15538,32.0,5976.6
+kit,4,clock,95-90,4.12553,0.07219,32.0,5976.6
+kit,4,predict_100,95-90,7.75618,0.01577,32.0,5976.6
+kit,4,network,90-85,2.32625,0.36374,32.0,9995.6
+kit,4,network_without_charge,90-85,3.80428,0.4394,32.0,9995.6
+kit,4,charge_measurement,90-85,2.70296,0.09688,32.0,9995.6
+kit,4,clock,90-85,5.14186,0.09588,32.0,9995.6
+kit,4,predict_100,90-85,12.60739,0.01227,32.0,9995.6
+kit,4,network,85-80,3.74217,0.26553,32.0,16205.8
+kit,4,network_without_charge,85-80,4.15837,0.92354,32.0,16205.8
+kit,4,charge_measurement,85-80,2.90527,0.08096,32.0,16205.8
+kit,4,clock,85-80,6.55628,0.13606,32.0,16205.8
+kit,4,predict_100,85-80,17.78079,0.02281,32.0,16205.8
+kit,4,network,80-70,3.93558,0.63098,32.0,34718.2
+kit,4,network_without_charge,80-70,5.78443,0.96647,32.0,34718.2
+kit,4,charge_measurement,80-70,3.34753,0.13371,32.0,34718.2
+kit,4,clock,80-70,7.42938,0.18067,32.0,34718.2
+kit,4,predict_100,80-70,23.33441,0.05855,32.0,34718.2
+kit,4,network,100-70,3.00827,0.25469,32.0,69639.0
+kit,4,network_without_charge,100-70,4.2777,0.67843,32.0,69639.0
+kit,4,charge_measurement,100-70,3.09996,0.08101,32.0,69639.0
+kit,4,clock,100-70,5.89338,0.10963,32.0,69639.0
+kit,4,predict_100,100-70,17.82,0.14927,32.0,69639.0
+kit,4,network,below 95,3.11442,0.29893,32.0,66896.2
+kit,4,network_without_charge,below 95,4.52947,0.72328,32.0,66896.2
+kit,4,charge_measurement,below 95,3.11046,0.08521,32.0,66896.2
+kit,4,clock,below 95,6.21741,0.12228,32.0,66896.2
+kit,4,predict_100,below 95,18.63365,0.13697,32.0,66896.2
+kit,8,network,100-95,2.39558,0.68449,28.0,2397.8
+kit,8,network_without_charge,100-95,0.93439,0.38128,28.0,2397.8
+kit,8,charge_measurement,100-95,4.11617,2.84139,28.0,2397.8
+kit,8,clock,100-95,1.78582,0.02053,28.0,2397.8
+kit,8,predict_100,100-95,2.89285,0.01889,28.0,2397.8
+kit,8,network,95-90,1.29717,0.21185,28.0,5096.6
+kit,8,network_without_charge,95-90,2.31229,0.80592,28.0,5096.6
+kit,8,charge_measurement,95-90,3.5247,1.80731,28.0,5096.6
+kit,8,clock,95-90,4.09818,0.06379,28.0,5096.6
+kit,8,predict_100,95-90,7.73566,0.02642,28.0,5096.6
+kit,8,network,90-85,2.51864,0.34395,28.0,8594.8
+kit,8,network_without_charge,90-85,3.69103,0.55653,28.0,8594.8
+kit,8,charge_measurement,90-85,2.88435,1.12379,28.0,8594.8
+kit,8,clock,90-85,5.19854,0.20052,28.0,8594.8
+kit,8,predict_100,90-85,12.62462,0.02636,28.0,8594.8
+kit,8,network,85-80,3.76941,0.17069,28.0,13951.4
+kit,8,network_without_charge,85-80,3.8733,0.76079,28.0,13951.4
+kit,8,charge_measurement,85-80,3.06618,1.02758,28.0,13951.4
+kit,8,clock,85-80,6.65151,0.40602,28.0,13951.4
+kit,8,predict_100,85-80,17.76887,0.02454,28.0,13951.4
+kit,8,network,80-70,3.67723,0.33399,28.0,30237.8
+kit,8,network_without_charge,80-70,5.79266,0.66208,28.0,30237.8
+kit,8,charge_measurement,80-70,3.2794,0.98741,28.0,30237.8
+kit,8,clock,80-70,7.74851,0.35412,28.0,30237.8
+kit,8,predict_100,80-70,23.44445,0.14524,28.0,30237.8
+kit,8,network,100-70,2.97823,0.07134,28.0,60278.4
+kit,8,network_without_charge,100-70,4.15456,0.53843,28.0,60278.4
+kit,8,charge_measurement,100-70,3.21101,1.01281,28.0,60278.4
+kit,8,clock,100-70,6.00725,0.23576,28.0,60278.4
+kit,8,predict_100,100-70,17.80504,0.17445,28.0,60278.4
+kit,8,network,below 95,3.05778,0.04242,28.0,57880.6
+kit,8,network_without_charge,below 95,4.42206,0.56565,28.0,57880.6
+kit,8,charge_measurement,below 95,3.16039,0.98086,28.0,57880.6
+kit,8,clock,below 95,6.36635,0.25386,28.0,57880.6
+kit,8,predict_100,below 95,18.65779,0.17993,28.0,57880.6
+xjtu,1,network,100-95,2.49342,0.75537,7.0,92.6
+xjtu,1,network_without_charge,100-95,2.86655,1.24904,7.0,92.6
+xjtu,1,charge_measurement,100-95,1.84757,0.1127,7.0,92.6
+xjtu,1,clock,100-95,3.26305,0.07772,7.0,92.6
+xjtu,1,predict_100,100-95,1.95578,0.10167,7.0,92.6
+xjtu,1,network,95-90,5.07148,2.71144,7.0,25.6
+xjtu,1,network_without_charge,95-90,5.00731,3.27576,7.0,25.6
+xjtu,1,charge_measurement,95-90,6.21354,0.06807,7.0,25.6
+xjtu,1,clock,95-90,1.3427,0.03316,7.0,25.6
+xjtu,1,predict_100,95-90,7.34391,0.06907,7.0,25.6
+xjtu,1,network,90-85,9.77633,2.90654,7.0,19.6
+xjtu,1,network_without_charge,90-85,9.68911,3.52504,7.0,19.6
+xjtu,1,charge_measurement,90-85,11.0276,0.04082,7.0,19.6
+xjtu,1,clock,90-85,3.58004,0.17375,7.0,19.6
+xjtu,1,predict_100,90-85,12.22532,0.029,7.0,19.6
+xjtu,1,network,85-80,14.41795,3.13577,5.2,7.0
+xjtu,1,network_without_charge,85-80,14.46648,3.75444,5.2,7.0
+xjtu,1,charge_measurement,85-80,15.57606,0.15267,5.2,7.0
+xjtu,1,clock,85-80,8.08643,0.07096,5.2,7.0
+xjtu,1,predict_100,85-80,17.01921,0.22571,5.2,7.0
+xjtu,1,network,80-70,17.87041,0.27513,1.0,1.0
+xjtu,1,network_without_charge,80-70,16.58895,1.02089,1.0,1.0
+xjtu,1,charge_measurement,80-70,22.27633,0.02372,1.0,1.0
+xjtu,1,clock,80-70,14.61271,0.0,1.0,1.0
+xjtu,1,predict_100,80-70,22.887,0.0,1.0,1.0
+xjtu,1,network,100-70,5.65754,0.93851,7.0,145.2
+xjtu,1,network_without_charge,100-70,5.61985,1.12606,7.0,145.2
+xjtu,1,charge_measurement,100-70,6.19952,0.15507,7.0,145.2
+xjtu,1,clock,100-70,3.15399,0.08031,7.0,145.2
+xjtu,1,predict_100,100-70,6.52739,0.17139,7.0,145.2
+xjtu,1,network,below 95,8.31112,2.74034,7.0,52.6
+xjtu,1,network_without_charge,below 95,8.26697,3.29314,7.0,52.6
+xjtu,1,charge_measurement,below 95,9.52706,0.13526,7.0,52.6
+xjtu,1,clock,below 95,3.15923,0.17372,7.0,52.6
+xjtu,1,predict_100,below 95,10.70958,0.13938,7.0,52.6
+xjtu,2,network,100-95,2.54889,0.56482,6.0,77.4
+xjtu,2,network_without_charge,100-95,3.53188,1.12108,6.0,77.4
+xjtu,2,charge_measurement,100-95,1.76372,0.08492,6.0,77.4
+xjtu,2,clock,100-95,3.28318,0.08609,6.0,77.4
+xjtu,2,predict_100,100-95,1.90144,0.09006,6.0,77.4
+xjtu,2,network,95-90,3.70875,2.09396,6.0,23.2
+xjtu,2,network_without_charge,95-90,2.64607,2.62237,6.0,23.2
+xjtu,2,charge_measurement,95-90,6.22921,0.30323,6.0,23.2
+xjtu,2,clock,95-90,1.47577,0.13946,6.0,23.2
+xjtu,2,predict_100,95-90,7.3347,0.05194,6.0,23.2
+xjtu,2,network,90-85,8.18254,2.44443,6.0,16.4
+xjtu,2,network_without_charge,90-85,6.83697,3.10676,6.0,16.4
+xjtu,2,charge_measurement,90-85,11.02692,0.37143,6.0,16.4
+xjtu,2,clock,90-85,3.40447,0.26509,6.0,16.4
+xjtu,2,predict_100,90-85,12.17077,0.07173,6.0,16.4
+xjtu,2,network,85-80,12.5675,2.12849,4.8,6.4
+xjtu,2,network_without_charge,85-80,11.27151,2.9365,4.8,6.4
+xjtu,2,charge_measurement,85-80,15.43476,0.34378,4.8,6.4
+xjtu,2,clock,85-80,7.63992,0.36057,4.8,6.4
+xjtu,2,predict_100,85-80,16.69609,0.41778,4.8,6.4
+xjtu,2,network,80-70,19.88329,2.24558,1.0,1.0
+xjtu,2,network_without_charge,80-70,17.70583,3.45479,1.0,1.0
+xjtu,2,charge_measurement,80-70,22.24093,0.04233,1.0,1.0
+xjtu,2,clock,80-70,14.61271,0.0,1.0,1.0
+xjtu,2,predict_100,80-70,22.887,0.0,1.0,1.0
+xjtu,2,network,100-70,5.20724,1.12742,6.0,124.2
+xjtu,2,network_without_charge,100-70,4.76126,1.32782,6.0,124.2
+xjtu,2,charge_measurement,100-70,6.19327,0.37707,6.0,124.2
+xjtu,2,clock,100-70,3.19263,0.05221,6.0,124.2
+xjtu,2,predict_100,100-70,6.56003,0.38803,6.0,124.2
+xjtu,2,network,below 95,6.865,2.10104,6.0,46.8
+xjtu,2,network_without_charge,below 95,5.69139,2.67093,6.0,46.8
+xjtu,2,charge_measurement,below 95,9.60755,0.14004,6.0,46.8
+xjtu,2,clock,below 95,3.17417,0.21789,6.0,46.8
+xjtu,2,predict_100,below 95,10.74326,0.27927,6.0,46.8
+xjtu,4,network,100-95,1.94499,0.18379,4.0,64.4
+xjtu,4,network_without_charge,100-95,2.8725,1.40105,4.0,64.4
+xjtu,4,charge_measurement,100-95,1.73116,0.29825,4.0,64.4
+xjtu,4,clock,100-95,3.18117,0.16033,4.0,64.4
+xjtu,4,predict_100,100-95,1.86648,0.29769,4.0,64.4
+xjtu,4,network,95-90,4.83578,1.44037,4.0,15.2
+xjtu,4,network_without_charge,95-90,3.80981,2.53682,4.0,15.2
+xjtu,4,charge_measurement,95-90,6.01529,0.4669,4.0,15.2
+xjtu,4,clock,95-90,1.29626,0.1804,4.0,15.2
+xjtu,4,predict_100,95-90,7.41286,0.14865,4.0,15.2
+xjtu,4,network,90-85,9.72775,1.46998,4.0,11.0
+xjtu,4,network_without_charge,90-85,8.45272,2.80826,4.0,11.0
+xjtu,4,charge_measurement,90-85,10.85355,0.53586,4.0,11.0
+xjtu,4,clock,90-85,3.84208,0.49319,4.0,11.0
+xjtu,4,predict_100,90-85,12.30483,0.09881,4.0,11.0
+xjtu,4,network,85-80,13.64368,1.89335,3.0,3.8
+xjtu,4,network_without_charge,85-80,12.74133,2.8683,3.0,3.8
+xjtu,4,charge_measurement,85-80,14.79841,1.2423,3.0,3.8
+xjtu,4,clock,85-80,7.88346,0.85685,3.0,3.8
+xjtu,4,predict_100,85-80,16.64028,0.59556,3.0,3.8
+xjtu,4,network,100-70,5.51036,1.10186,4.0,94.8
+xjtu,4,network_without_charge,100-70,4.91276,1.40723,4.0,94.8
+xjtu,4,charge_measurement,100-70,5.92675,0.79949,4.0,94.8
+xjtu,4,clock,100-70,3.12695,0.21828,4.0,94.8
+xjtu,4,predict_100,100-70,6.32499,0.77892,4.0,94.8
+xjtu,4,network,below 95,8.12035,1.54391,4.0,30.4
+xjtu,4,network_without_charge,below 95,6.98286,2.70244,4.0,30.4
+xjtu,4,charge_measurement,below 95,9.2582,0.65726,4.0,30.4
+xjtu,4,clock,below 95,3.28234,0.50357,4.0,30.4
+xjtu,4,predict_100,below 95,10.69742,0.33492,4.0,30.4
+xjtu,4,network,80-70,20.32064,0.31756,1.0,1.0
+xjtu,4,network_without_charge,80-70,16.35822,0.42242,1.0,1.0
+xjtu,4,charge_measurement,80-70,22.30063,0.05425,1.0,1.0
+xjtu,4,clock,80-70,14.61271,0.0,1.0,1.0
+xjtu,4,predict_100,80-70,22.887,0.0,1.0,1.0
+cmu,1,network,100-95,0.53176,0.02387,21.0,4624.2
+cmu,1,network_without_charge,100-95,0.77987,0.07213,21.0,4624.2
+cmu,1,charge_measurement,100-95,0.85149,0.04008,21.0,4624.2
+cmu,1,clock,100-95,1.09356,0.00359,21.0,4624.2
+cmu,1,predict_100,100-95,2.82978,0.00207,21.0,4624.2
+cmu,1,network,95-90,0.54466,0.03425,21.0,8009.0
+cmu,1,network_without_charge,95-90,0.61402,0.14967,21.0,8009.0
+cmu,1,charge_measurement,95-90,2.0124,0.03181,21.0,8009.0
+cmu,1,clock,95-90,2.23931,0.01582,21.0,8009.0
+cmu,1,predict_100,95-90,7.63005,0.00288,21.0,8009.0
+cmu,1,network,90-85,0.78625,0.01836,20.0,11476.6
+cmu,1,network_without_charge,90-85,2.06945,0.34549,20.0,11476.6
+cmu,1,charge_measurement,90-85,3.68584,0.08201,20.0,11476.6
+cmu,1,clock,90-85,2.73213,0.02002,20.0,11476.6
+cmu,1,predict_100,90-85,12.61564,0.00323,20.0,11476.6
+cmu,1,network,85-80,2.12065,0.29653,18.0,9229.4
+cmu,1,network_without_charge,85-80,1.30427,0.04157,18.0,9229.4
+cmu,1,charge_measurement,85-80,5.45198,0.23594,18.0,9229.4
+cmu,1,clock,85-80,3.27444,0.03631,18.0,9229.4
+cmu,1,predict_100,85-80,16.90214,0.01696,18.0,9229.4
+cmu,1,network,80-70,4.20838,0.30271,8.4,6003.6
+cmu,1,network_without_charge,80-70,4.43468,0.3116,8.4,6003.6
+cmu,1,charge_measurement,80-70,5.96085,0.06264,8.4,6003.6
+cmu,1,clock,80-70,4.89022,0.03639,8.4,6003.6
+cmu,1,predict_100,80-70,21.63329,0.08952,8.4,6003.6
+cmu,1,network,100-70,1.38203,0.09984,21.0,39342.8
+cmu,1,network_without_charge,100-70,1.65086,0.18116,21.0,39342.8
+cmu,1,charge_measurement,100-70,3.51369,0.0648,21.0,39342.8
+cmu,1,clock,100-70,2.60293,0.03655,21.0,39342.8
+cmu,1,predict_100,100-70,11.6583,0.09431,21.0,39342.8
+cmu,1,network,below 95,1.48098,0.10713,21.0,34718.6
+cmu,1,network_without_charge,below 95,1.7766,0.20495,21.0,34718.6
+cmu,1,charge_measurement,below 95,3.86443,0.0714,21.0,34718.6
+cmu,1,clock,below 95,2.81306,0.03843,21.0,34718.6
+cmu,1,predict_100,below 95,12.96095,0.09024,21.0,34718.6
+cmu,2,network,100-95,0.50237,0.03388,20.0,4380.4
+cmu,2,network_without_charge,100-95,0.70438,0.02489,20.0,4380.4
+cmu,2,charge_measurement,100-95,0.86979,0.08053,20.0,4380.4
+cmu,2,clock,100-95,1.09406,0.00459,20.0,4380.4
+cmu,2,predict_100,100-95,2.82886,0.00257,20.0,4380.4
+cmu,2,network,95-90,0.54386,0.04109,20.0,7621.2
+cmu,2,network_without_charge,95-90,0.56132,0.06805,20.0,7621.2
+cmu,2,charge_measurement,95-90,1.99948,0.1004,20.0,7621.2
+cmu,2,clock,95-90,2.23118,0.04638,20.0,7621.2
+cmu,2,predict_100,95-90,7.62732,0.00645,20.0,7621.2
+cmu,2,network,90-85,0.75953,0.04887,19.0,10881.0
+cmu,2,network_without_charge,90-85,2.10465,0.25802,19.0,10881.0
+cmu,2,charge_measurement,90-85,3.64447,0.10304,19.0,10881.0
+cmu,2,clock,90-85,2.72478,0.0641,19.0,10881.0
+cmu,2,predict_100,90-85,12.61855,0.00808,19.0,10881.0
+cmu,2,network,85-80,2.09483,0.27391,17.2,8665.2
+cmu,2,network_without_charge,85-80,1.28784,0.04108,17.2,8665.2
+cmu,2,charge_measurement,85-80,5.54824,0.18607,17.2,8665.2
+cmu,2,clock,85-80,3.26604,0.06185,17.2,8665.2
+cmu,2,predict_100,85-80,16.89423,0.06401,17.2,8665.2
+cmu,2,network,80-70,4.32456,0.21201,7.6,5349.8
+cmu,2,network_without_charge,80-70,4.53446,0.15743,7.6,5349.8
+cmu,2,charge_measurement,80-70,6.14278,0.47743,7.6,5349.8
+cmu,2,clock,80-70,4.97589,0.09264,7.6,5349.8
+cmu,2,predict_100,80-70,21.65958,0.2382,7.6,5349.8
+cmu,2,network,100-70,1.35098,0.04147,20.0,36897.6
+cmu,2,network_without_charge,100-70,1.637,0.06881,20.0,36897.6
+cmu,2,charge_measurement,100-70,3.53747,0.1697,20.0,36897.6
+cmu,2,clock,100-70,2.5816,0.01853,20.0,36897.6
+cmu,2,predict_100,100-70,11.60984,0.19255,20.0,36897.6
+cmu,2,network,below 95,1.45088,0.04509,20.0,32517.2
+cmu,2,network_without_charge,below 95,1.77528,0.09288,20.0,32517.2
+cmu,2,charge_measurement,below 95,3.89431,0.17392,20.0,32517.2
+cmu,2,clock,below 95,2.78733,0.025,20.0,32517.2
+cmu,2,predict_100,below 95,12.90984,0.17748,20.0,32517.2
+cmu,4,network,100-95,0.4748,0.04961,18.0,3962.0
+cmu,4,network_without_charge,100-95,0.60543,0.12562,18.0,3962.0
+cmu,4,charge_measurement,100-95,0.87227,0.07634,18.0,3962.0
+cmu,4,clock,100-95,1.09574,0.01534,18.0,3962.0
+cmu,4,predict_100,100-95,2.82934,0.00394,18.0,3962.0
+cmu,4,network,95-90,0.64257,0.08876,18.0,6770.8
+cmu,4,network_without_charge,95-90,0.5162,0.05483,18.0,6770.8
+cmu,4,charge_measurement,95-90,2.04385,0.12384,18.0,6770.8
+cmu,4,clock,95-90,2.26651,0.0571,18.0,6770.8
+cmu,4,predict_100,95-90,7.6131,0.00206,18.0,6770.8
+cmu,4,network,90-85,0.89998,0.06167,17.0,9781.2
+cmu,4,network_without_charge,90-85,1.61357,0.26237,17.0,9781.2
+cmu,4,charge_measurement,90-85,3.72667,0.07948,17.0,9781.2
+cmu,4,clock,90-85,2.78793,0.06825,17.0,9781.2
+cmu,4,predict_100,90-85,12.62557,0.01943,17.0,9781.2
+cmu,4,network,85-80,1.99563,0.10094,15.6,8586.4
+cmu,4,network_without_charge,85-80,1.27987,0.10124,15.6,8586.4
+cmu,4,charge_measurement,85-80,5.7828,0.19522,15.6,8586.4
+cmu,4,clock,85-80,3.22377,0.07828,15.6,8586.4
+cmu,4,predict_100,85-80,16.98252,0.10392,15.6,8586.4
+cmu,4,network,80-70,4.04806,0.11192,8.0,5279.0
+cmu,4,network_without_charge,80-70,4.27157,0.16855,8.0,5279.0
+cmu,4,charge_measurement,80-70,5.8141,0.40246,8.0,5279.0
+cmu,4,clock,80-70,4.83426,0.04504,8.0,5279.0
+cmu,4,predict_100,80-70,21.56121,0.16763,8.0,5279.0
+cmu,4,network,100-70,1.42574,0.07691,18.0,34379.4
+cmu,4,network_without_charge,100-70,1.4433,0.11779,18.0,34379.4
+cmu,4,charge_measurement,100-70,3.67671,0.18639,18.0,34379.4
+cmu,4,clock,100-70,2.64242,0.08794,18.0,34379.4
+cmu,4,predict_100,100-70,11.82525,0.22978,18.0,34379.4
+cmu,4,network,below 95,1.5275,0.08016,18.0,30417.4
+cmu,4,network_without_charge,below 95,1.55461,0.12542,18.0,30417.4
+cmu,4,charge_measurement,below 95,4.07273,0.21281,18.0,30417.4
+cmu,4,clock,below 95,2.85297,0.09448,18.0,30417.4
+cmu,4,predict_100,below 95,13.11984,0.21615,18.0,30417.4
+cmu,8,network,100-95,0.4677,0.02344,14.0,3069.6
+cmu,8,network_without_charge,100-95,0.66622,0.07343,14.0,3069.6
+cmu,8,charge_measurement,100-95,0.78941,0.11295,14.0,3069.6
+cmu,8,clock,100-95,1.09989,0.01896,14.0,3069.6
+cmu,8,predict_100,100-95,2.8302,0.00634,14.0,3069.6
+cmu,8,network,95-90,0.53951,0.04682,14.0,5326.8
+cmu,8,network_without_charge,95-90,0.47233,0.08184,14.0,5326.8
+cmu,8,charge_measurement,95-90,1.9906,0.1634,14.0,5326.8
+cmu,8,clock,95-90,2.26415,0.13868,14.0,5326.8
+cmu,8,predict_100,95-90,7.63779,0.04926,14.0,5326.8
+cmu,8,network,90-85,0.82572,0.07043,13.4,7678.0
+cmu,8,network_without_charge,90-85,1.81198,0.22129,13.4,7678.0
+cmu,8,charge_measurement,90-85,3.70536,0.1753,13.4,7678.0
+cmu,8,clock,90-85,2.7549,0.21991,13.4,7678.0
+cmu,8,predict_100,90-85,12.61597,0.02856,13.4,7678.0
+cmu,8,network,85-80,1.95595,0.13084,12.2,6073.8
+cmu,8,network_without_charge,85-80,1.31207,0.06234,12.2,6073.8
+cmu,8,charge_measurement,85-80,5.51004,0.69274,12.2,6073.8
+cmu,8,clock,85-80,3.30701,0.31491,12.2,6073.8
+cmu,8,predict_100,85-80,16.91447,0.13739,12.2,6073.8
+cmu,8,network,80-70,4.28339,0.52547,5.6,4109.0
+cmu,8,network_without_charge,80-70,4.40398,0.31767,5.6,4109.0
+cmu,8,charge_measurement,80-70,6.20939,1.15008,5.6,4109.0
+cmu,8,clock,80-70,5.02644,0.10086,5.6,4109.0
+cmu,8,predict_100,80-70,21.70377,0.301,5.6,4109.0
+cmu,8,network,100-70,1.35273,0.11369,14.0,26257.2
+cmu,8,network_without_charge,100-70,1.52638,0.11677,14.0,26257.2
+cmu,8,charge_measurement,100-70,3.56527,0.35808,14.0,26257.2
+cmu,8,clock,100-70,2.64875,0.18223,14.0,26257.2
+cmu,8,predict_100,100-70,11.72847,0.56657,14.0,26257.2
+cmu,8,network,below 95,1.44733,0.11983,14.0,23187.6
+cmu,8,network_without_charge,below 95,1.64394,0.11954,14.0,23187.6
+cmu,8,charge_measurement,below 95,3.96374,0.40433,14.0,23187.6
+cmu,8,clock,below 95,2.86334,0.20457,14.0,23187.6
+cmu,8,predict_100,below 95,13.02908,0.52422,14.0,23187.6
+stanford_lg,1,network,100-95,0.40354,0.05617,9.0,2164.6
+stanford_lg,1,network_without_charge,100-95,0.64229,0.16283,9.0,2164.6
+stanford_lg,1,charge_measurement,100-95,1.62482,0.03361,9.0,2164.6
+stanford_lg,1,clock,100-95,1.83984,0.03347,9.0,2164.6
+stanford_lg,1,predict_100,100-95,2.22639,0.00784,9.0,2164.6
+stanford_lg,1,network,95-90,0.62981,0.15891,6.2,1466.0
+stanford_lg,1,network_without_charge,95-90,0.73451,0.2121,6.2,1466.0
+stanford_lg,1,charge_measurement,95-90,3.29029,0.13715,6.2,1466.0
+stanford_lg,1,clock,95-90,3.66539,0.05167,6.2,1466.0
+stanford_lg,1,predict_100,95-90,6.29597,0.05352,6.2,1466.0
+stanford_lg,1,network,100-70,0.49729,0.05693,9.0,3630.6
+stanford_lg,1,network_without_charge,100-70,0.66678,0.09197,9.0,3630.6
+stanford_lg,1,charge_measurement,100-70,2.13593,0.0649,9.0,3630.6
+stanford_lg,1,clock,100-70,2.24508,0.06964,9.0,3630.6
+stanford_lg,1,predict_100,100-70,3.412,0.15036,9.0,3630.6
+stanford_lg,1,network,below 95,0.62981,0.15891,6.2,1466.0
+stanford_lg,1,network_without_charge,below 95,0.73451,0.2121,6.2,1466.0
+stanford_lg,1,charge_measurement,below 95,3.29029,0.13715,6.2,1466.0
+stanford_lg,1,clock,below 95,3.66539,0.05167,6.2,1466.0
+stanford_lg,1,predict_100,below 95,6.29597,0.05352,6.2,1466.0
+stanford_lg,2,network,100-95,1.3428,1.43662,8.0,1961.2
+stanford_lg,2,network_without_charge,100-95,1.61605,1.33929,8.0,1961.2
+stanford_lg,2,charge_measurement,100-95,1.73171,0.10709,8.0,1961.2
+stanford_lg,2,clock,100-95,1.89523,0.19275,8.0,1961.2
+stanford_lg,2,predict_100,100-95,2.1612,0.12095,8.0,1961.2
+stanford_lg,2,network,95-90,2.02197,1.95406,5.6,1469.4
+stanford_lg,2,network_without_charge,95-90,2.56194,2.50327,5.6,1469.4
+stanford_lg,2,charge_measurement,95-90,3.34129,0.75234,5.6,1469.4
+stanford_lg,2,clock,95-90,3.67314,0.18716,5.6,1469.4
+stanford_lg,2,predict_100,95-90,6.43829,0.13174,5.6,1469.4
+stanford_lg,2,network,100-70,1.56695,1.53821,8.0,3430.6
+stanford_lg,2,network_without_charge,100-70,1.88324,1.65141,8.0,3430.6
+stanford_lg,2,charge_measurement,100-70,2.279,0.2751,8.0,3430.6
+stanford_lg,2,clock,100-70,2.32926,0.20979,8.0,3430.6
+stanford_lg,2,predict_100,100-70,3.51451,0.17098,8.0,3430.6
+stanford_lg,2,network,below 95,2.02197,1.95406,5.6,1469.4
+stanford_lg,2,network_without_charge,below 95,2.56194,2.50327,5.6,1469.4
+stanford_lg,2,charge_measurement,below 95,3.34129,0.75234,5.6,1469.4
+stanford_lg,2,clock,below 95,3.67314,0.18716,5.6,1469.4
+stanford_lg,2,predict_100,below 95,6.43829,0.13174,5.6,1469.4
+stanford_lg,4,network,100-95,0.85832,0.37208,6.0,1516.6
+stanford_lg,4,network_without_charge,100-95,1.28026,0.76989,6.0,1516.6
+stanford_lg,4,charge_measurement,100-95,1.74538,0.23021,6.0,1516.6
+stanford_lg,4,clock,100-95,1.89131,0.15647,6.0,1516.6
+stanford_lg,4,predict_100,100-95,2.26774,0.29856,6.0,1516.6
+stanford_lg,4,network,95-90,1.03515,0.65173,4.6,1158.0
+stanford_lg,4,network_without_charge,95-90,1.13654,1.1051,4.6,1158.0
+stanford_lg,4,charge_measurement,95-90,2.23424,0.83542,4.6,1158.0
+stanford_lg,4,clock,95-90,3.67842,0.21992,4.6,1158.0
+stanford_lg,4,predict_100,95-90,6.37354,0.30738,4.6,1158.0
+stanford_lg,4,network,100-70,0.94203,0.38511,6.0,2674.6
+stanford_lg,4,network_without_charge,100-70,1.18582,0.82296,6.0,2674.6
+stanford_lg,4,charge_measurement,100-70,1.95546,0.39299,6.0,2674.6
+stanford_lg,4,clock,100-70,2.36605,0.21003,6.0,2674.6
+stanford_lg,4,predict_100,100-70,3.68103,0.2768,6.0,2674.6
+stanford_lg,4,network,below 95,1.03515,0.65173,4.6,1158.0
+stanford_lg,4,network_without_charge,below 95,1.13654,1.1051,4.6,1158.0
+stanford_lg,4,charge_measurement,below 95,2.23424,0.83542,4.6,1158.0
+stanford_lg,4,clock,below 95,3.67842,0.21992,4.6,1158.0
+stanford_lg,4,predict_100,below 95,6.37354,0.30738,4.6,1158.0
+stanford_lg,8,network,100-95,0.9012,0.14179,2.0,468.0
+stanford_lg,8,network_without_charge,100-95,0.96344,0.25976,2.0,468.0
+stanford_lg,8,charge_measurement,100-95,1.83132,0.74032,2.0,468.0
+stanford_lg,8,clock,100-95,1.54324,0.51263,2.0,468.0
+stanford_lg,8,predict_100,100-95,2.09766,0.32739,2.0,468.0
+stanford_lg,8,network,95-90,1.38819,0.85037,1.0,227.4
+stanford_lg,8,network_without_charge,95-90,0.71789,0.55286,1.0,227.4
+stanford_lg,8,charge_measurement,95-90,1.15554,1.25473,1.0,227.4
+stanford_lg,8,clock,95-90,3.63549,0.80138,1.0,227.4
+stanford_lg,8,predict_100,95-90,6.08862,0.90841,1.0,227.4
+stanford_lg,8,network,100-70,0.95896,0.14869,2.0,695.4
+stanford_lg,8,network_without_charge,100-70,0.89599,0.23333,2.0,695.4
+stanford_lg,8,charge_measurement,100-70,1.80852,0.95749,2.0,695.4
+stanford_lg,8,clock,100-70,1.89301,0.50351,2.0,695.4
+stanford_lg,8,predict_100,100-70,2.85783,0.3218,2.0,695.4
+stanford_lg,8,network,below 95,1.38819,0.85037,1.0,227.4
+stanford_lg,8,network_without_charge,below 95,0.71789,0.55286,1.0,227.4
+stanford_lg,8,charge_measurement,below 95,1.15554,1.25473,1.0,227.4
+stanford_lg,8,clock,below 95,3.63549,0.80138,1.0,227.4
+stanford_lg,8,predict_100,below 95,6.08862,0.90841,1.0,227.4
+stanford_nca,1,network,100-95,2.89731,1.18635,33.0,7053.4
+stanford_nca,1,network_without_charge,100-95,1.61046,0.93779,33.0,7053.4
+stanford_nca,1,charge_measurement,100-95,2.48608,0.03012,33.0,7053.4
+stanford_nca,1,clock,100-95,1.21834,0.01867,33.0,7053.4
+stanford_nca,1,predict_100,100-95,2.91719,0.00848,33.0,7053.4
+stanford_nca,1,network,95-90,5.03178,1.16438,27.2,16086.0
+stanford_nca,1,network_without_charge,95-90,2.72865,1.68433,27.2,16086.0
+stanford_nca,1,charge_measurement,95-90,5.06903,0.10336,27.2,16086.0
+stanford_nca,1,clock,95-90,6.65812,0.04104,27.2,16086.0
+stanford_nca,1,predict_100,95-90,7.78401,0.01067,27.2,16086.0
+stanford_nca,1,network,90-85,5.1765,1.82828,28.2,22482.6
+stanford_nca,1,network_without_charge,90-85,2.75842,1.95718,28.2,22482.6
+stanford_nca,1,charge_measurement,90-85,6.00622,0.13313,28.2,22482.6
+stanford_nca,1,clock,90-85,9.00837,0.03185,28.2,22482.6
+stanford_nca,1,predict_100,90-85,12.3583,0.00703,28.2,22482.6
+stanford_nca,1,network,85-80,6.00644,3.51966,28.2,22168.4
+stanford_nca,1,network_without_charge,85-80,4.82137,3.68026,28.2,22168.4
+stanford_nca,1,charge_measurement,85-80,7.2944,0.21864,28.2,22168.4
+stanford_nca,1,clock,85-80,7.81818,0.03358,28.2,22168.4
+stanford_nca,1,predict_100,85-80,17.438,0.02865,28.2,22168.4
+stanford_nca,1,network,80-70,5.77535,4.36501,20.6,2912.4
+stanford_nca,1,network_without_charge,80-70,5.60197,5.37265,20.6,2912.4
+stanford_nca,1,charge_measurement,80-70,6.49931,0.14277,20.6,2912.4
+stanford_nca,1,clock,80-70,7.57923,0.06548,20.6,2912.4
+stanford_nca,1,predict_100,80-70,20.3215,0.00473,20.6,2912.4
+stanford_nca,1,network,100-70,5.11068,1.68871,36.0,70702.8
+stanford_nca,1,network_without_charge,100-70,3.08711,2.0289,36.0,70702.8
+stanford_nca,1,charge_measurement,100-70,5.69081,0.07814,36.0,70702.8
+stanford_nca,1,clock,100-70,6.3485,0.08658,36.0,70702.8
+stanford_nca,1,predict_100,100-70,10.65248,0.11415,36.0,70702.8
+stanford_nca,1,network,below 95,6.05661,2.31476,32.2,63649.4
+stanford_nca,1,network_without_charge,below 95,3.76393,2.59146,32.2,63649.4
+stanford_nca,1,charge_measurement,below 95,7.16711,0.12327,32.2,63649.4
+stanford_nca,1,clock,below 95,8.20974,0.03207,32.2,63649.4
+stanford_nca,1,predict_100,below 95,13.76517,0.03705,32.2,63649.4
+stanford_nca,2,network,100-95,1.56685,0.50121,32.0,6795.8
+stanford_nca,2,network_without_charge,100-95,2.1744,0.76665,32.0,6795.8
+stanford_nca,2,charge_measurement,100-95,2.40753,0.19831,32.0,6795.8
+stanford_nca,2,clock,100-95,1.18865,0.02588,32.0,6795.8
+stanford_nca,2,predict_100,100-95,2.9077,0.01208,32.0,6795.8
+stanford_nca,2,network,95-90,3.25354,1.23934,26.4,15248.0
+stanford_nca,2,network_without_charge,95-90,2.60769,1.01558,26.4,15248.0
+stanford_nca,2,charge_measurement,95-90,4.8832,0.28225,26.4,15248.0
+stanford_nca,2,clock,95-90,6.58052,0.04302,26.4,15248.0
+stanford_nca,2,predict_100,95-90,7.7785,0.00697,26.4,15248.0
+stanford_nca,2,network,90-85,4.13645,1.525,27.4,21278.0
+stanford_nca,2,network_without_charge,90-85,2.61864,0.22724,27.4,21278.0
+stanford_nca,2,charge_measurement,90-85,6.056,0.22389,27.4,21278.0
+stanford_nca,2,clock,90-85,8.95879,0.03641,27.4,21278.0
+stanford_nca,2,predict_100,90-85,12.36152,0.03586,27.4,21278.0
+stanford_nca,2,network,85-80,4.90575,1.06894,27.4,20364.0
+stanford_nca,2,network_without_charge,85-80,2.68315,0.93399,27.4,20364.0
+stanford_nca,2,charge_measurement,85-80,7.42103,0.2298,27.4,20364.0
+stanford_nca,2,clock,85-80,7.81644,0.08713,27.4,20364.0
+stanford_nca,2,predict_100,85-80,17.42261,0.01122,27.4,20364.0
+stanford_nca,2,network,80-70,4.6349,0.73767,19.4,2599.2
+stanford_nca,2,network_without_charge,80-70,3.8459,1.09698,19.4,2599.2
+stanford_nca,2,charge_measurement,80-70,6.5852,0.32053,19.4,2599.2
+stanford_nca,2,clock,80-70,7.60018,0.20183,19.4,2599.2
+stanford_nca,2,predict_100,80-70,20.31982,0.01299,19.4,2599.2
+stanford_nca,2,network,100-70,4.05146,0.99009,35.0,66285.0
+stanford_nca,2,network_without_charge,100-70,2.47292,0.36901,35.0,66285.0
+stanford_nca,2,charge_measurement,100-70,5.68842,0.16167,35.0,66285.0
+stanford_nca,2,clock,100-70,6.31607,0.11523,35.0,66285.0
+stanford_nca,2,predict_100,100-70,10.63671,0.16432,35.0,66285.0
+stanford_nca,2,network,below 95,5.09513,1.01364,31.2,59489.2
+stanford_nca,2,network_without_charge,below 95,2.81407,0.36287,31.2,59489.2
+stanford_nca,2,charge_measurement,below 95,7.1734,0.23031,31.2,59489.2
+stanford_nca,2,clock,below 95,8.20423,0.09046,31.2,59489.2
+stanford_nca,2,predict_100,below 95,13.73494,0.12111,31.2,59489.2
+stanford_nca,4,network,100-95,1.71674,0.65278,30.0,6103.2
+stanford_nca,4,network_without_charge,100-95,2.42247,0.41916,30.0,6103.2
+stanford_nca,4,charge_measurement,100-95,2.2891,0.15283,30.0,6103.2
+stanford_nca,4,clock,100-95,1.15783,0.03018,30.0,6103.2
+stanford_nca,4,predict_100,100-95,2.89168,0.01219,30.0,6103.2
+stanford_nca,4,network,95-90,3.04127,0.37714,24.6,13646.8
+stanford_nca,4,network_without_charge,95-90,2.63492,1.07234,24.6,13646.8
+stanford_nca,4,charge_measurement,95-90,4.81287,0.27711,24.6,13646.8
+stanford_nca,4,clock,95-90,6.52917,0.10325,24.6,13646.8
+stanford_nca,4,predict_100,95-90,7.7843,0.01769,24.6,13646.8
+stanford_nca,4,network,90-85,3.76065,0.10846,25.4,18757.8
+stanford_nca,4,network_without_charge,90-85,1.96013,0.45988,25.4,18757.8
+stanford_nca,4,charge_measurement,90-85,6.02475,0.16842,25.4,18757.8
+stanford_nca,4,clock,90-85,8.93248,0.10378,25.4,18757.8
+stanford_nca,4,predict_100,90-85,12.36788,0.03213,25.4,18757.8
+stanford_nca,4,network,85-80,4.86174,0.72072,25.4,18288.4
+stanford_nca,4,network_without_charge,85-80,2.55066,0.90072,25.4,18288.4
+stanford_nca,4,charge_measurement,85-80,7.48851,0.47758,25.4,18288.4
+stanford_nca,4,clock,85-80,7.80908,0.1411,25.4,18288.4
+stanford_nca,4,predict_100,85-80,17.40791,0.01561,25.4,18288.4
+stanford_nca,4,network,80-70,4.80416,1.6786,17.6,2289.4
+stanford_nca,4,network_without_charge,80-70,4.70293,1.63335,17.6,2289.4
+stanford_nca,4,charge_measurement,80-70,6.6716,0.88734,17.6,2289.4
+stanford_nca,4,clock,80-70,7.60462,0.31722,17.6,2289.4
+stanford_nca,4,predict_100,80-70,20.32182,0.01589,17.6,2289.4
+stanford_nca,4,network,100-70,4.05449,0.47714,33.0,59085.6
+stanford_nca,4,network_without_charge,100-70,2.54749,0.55818,33.0,59085.6
+stanford_nca,4,charge_measurement,100-70,5.69182,0.16609,33.0,59085.6
+stanford_nca,4,clock,100-70,6.27441,0.15132,33.0,59085.6
+stanford_nca,4,predict_100,100-70,10.60161,0.1443,33.0,59085.6
+stanford_nca,4,network,below 95,5.10803,0.45562,29.2,52982.4
+stanford_nca,4,network_without_charge,below 95,2.72138,0.69339,29.2,52982.4
+stanford_nca,4,charge_measurement,below 95,7.23448,0.3081,29.2,52982.4
+stanford_nca,4,clock,below 95,8.20325,0.14024,29.2,52982.4
+stanford_nca,4,predict_100,below 95,13.76061,0.11392,29.2,52982.4
+stanford_nca,8,network,100-95,1.5383,0.63061,26.0,5630.0
+stanford_nca,8,network_without_charge,100-95,2.18929,0.5436,26.0,5630.0
+stanford_nca,8,charge_measurement,100-95,2.3346,0.06042,26.0,5630.0
+stanford_nca,8,clock,100-95,1.18538,0.04438,26.0,5630.0
+stanford_nca,8,predict_100,100-95,2.90452,0.0212,26.0,5630.0
+stanford_nca,8,network,95-90,3.29763,0.69807,21.0,13050.2
+stanford_nca,8,network_without_charge,95-90,1.96174,0.76532,21.0,13050.2
+stanford_nca,8,charge_measurement,95-90,4.52827,0.21521,21.0,13050.2
+stanford_nca,8,clock,95-90,6.6233,0.1367,21.0,13050.2
+stanford_nca,8,predict_100,95-90,7.83331,0.02481,21.0,13050.2
+stanford_nca,8,network,90-85,3.81111,0.36051,21.8,18578.6
+stanford_nca,8,network_without_charge,90-85,2.02997,0.06976,21.8,18578.6
+stanford_nca,8,charge_measurement,90-85,5.61031,0.34473,21.8,18578.6
+stanford_nca,8,clock,90-85,8.97664,0.11642,21.8,18578.6
+stanford_nca,8,predict_100,90-85,12.38127,0.07589,21.8,18578.6
+stanford_nca,8,network,85-80,4.2222,0.41605,21.8,18119.0
+stanford_nca,8,network_without_charge,85-80,1.84401,0.42314,21.8,18119.0
+stanford_nca,8,charge_measurement,85-80,6.99496,0.61841,21.8,18119.0
+stanford_nca,8,clock,85-80,7.92668,0.12949,21.8,18119.0
+stanford_nca,8,predict_100,85-80,17.42757,0.06185,21.8,18119.0
+stanford_nca,8,network,80-70,3.32177,0.43521,15.8,2534.8
+stanford_nca,8,network_without_charge,80-70,1.84164,1.057,15.8,2534.8
+stanford_nca,8,charge_measurement,80-70,6.16945,0.89798,15.8,2534.8
+stanford_nca,8,clock,80-70,7.88832,0.26392,15.8,2534.8
+stanford_nca,8,predict_100,80-70,20.32951,0.02156,15.8,2534.8
+stanford_nca,8,network,100-70,3.95662,0.27804,29.0,57912.6
+stanford_nca,8,network_without_charge,100-70,1.92573,0.25792,29.0,57912.6
+stanford_nca,8,charge_measurement,100-70,5.61881,0.16367,29.0,57912.6
+stanford_nca,8,clock,100-70,6.40312,0.2306,29.0,57912.6
+stanford_nca,8,predict_100,100-70,10.7625,0.447,29.0,57912.6
+stanford_nca,8,network,below 95,4.93953,0.26134,25.2,52282.6
+stanford_nca,8,network_without_charge,below 95,1.97652,0.31421,25.2,52282.6
+stanford_nca,8,charge_measurement,below 95,7.02829,0.40364,25.2,52282.6
+stanford_nca,8,clock,below 95,8.40119,0.1133,25.2,52282.6
+stanford_nca,8,predict_100,below 95,13.8981,0.06911,25.2,52282.6

@@ -20,6 +20,7 @@ faster for the same or better accuracy. See [docs/hypotheses.md](docs/hypotheses
 |---|---|
 | [Cross-cell Chronos-2 experiment](results/one_query_cross_cell_75pct/README.md) | Estimate a target cell’s health using 20 labeled clips from one other battery of the same kind, with matched same-cell and query-only controls |
 | [75% same-cell Chronos-2 experiment](results/one_query_all_splits_75pct_100ep/README.md) | Five-seed results on 156 external cells, training and validation curves, and instructions to rebuild the HTML report |
+| [Short lab test (setting 2)](short_lab_test/README.md) | Health of a new kind's cells from a few lab cells tested only early in life, plus older kinds' full-life data; code, results and a reproduction check |
 | [docs/progress_log.md](docs/progress_log.md) | Week-by-week lab notebook: what we did, what we found, what is next |
 | [docs/hypotheses.md](docs/hypotheses.md) | The hypotheses, each with its metric and pass condition |
 | [docs/splits.md](docs/splits.md) | Which kinds train, validate and test, and why |
@@ -33,6 +34,19 @@ faster for the same or better accuracy. See [docs/hypotheses.md](docs/hypotheses
 | [scripts/](scripts/) | Entry points: download, preprocess, train, evaluate, sync |
 | `data/` | Not in git. `raw/` as downloaded, `processed/` standardized |
 | `results/` | One folder per experiment run (metrics and plots are tracked, weights are not) |
+
+## Paper sections and their code
+
+| Paper section | Results and code |
+|---|---|
+| Cross-cell transfer (4.1, Appendix A) | [results/one_query_cross_cell_75pct/](results/one_query_cross_cell_75pct/README.md) |
+| Same-cell estimates, robustness checks, label-timing audit, hyperparameters (4.2, 4.5, Appendices B and C) | [results/one_query_all_splits_75pct_100ep/](results/one_query_all_splits_75pct_100ep/README.md) |
+| Context controls and the query-only MLP (4.3) | [results/one_query_context_controls_75pct/](results/one_query_context_controls_75pct/README.md) |
+| LoRA rank sweep (4.4) | [results/one_query_all_splits_75pct_100ep_rank_comparison/](results/one_query_all_splits_75pct_100ep_rank_comparison/README.md) and the `_lora_r2` to `_lora_r24` folders |
+| Learning-rate schedule (4.4) | [results/one_query_all_splits_75pct_100ep_lora_plateau/](results/one_query_all_splits_75pct_100ep_lora_plateau/README.md) |
+| Amount of training data (4.4) | `results/one_query_five_seed/` and `results/one_query_five_seed_50pct_100ep/` |
+| Setting 2: a new kind from short lab tests | [short_lab_test/](short_lab_test/README.md) |
+| Charge-event calibration, ridge 2.455 to 1.451 (5.3) | `results/x27_fused_incontext/results.csv` (K = 20, mean of `charge_only` and `ridge_all` over five kinds), from `scripts/run_x27_fused_incontext.py` |
 
 ## Getting started
 
