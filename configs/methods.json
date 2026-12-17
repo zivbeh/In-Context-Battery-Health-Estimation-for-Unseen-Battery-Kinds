@@ -1,0 +1,17 @@
+{
+ "ours": {
+  "fit": "sequence",
+  "arch": "gru",
+  "inputs": [
+   "u",
+   "u_ctx_cv",
+   "has_curves"
+  ],
+  "fill_missing": true,
+  "ensemble": 3,
+  "batch": 4096,
+  "max_steps": 8000,
+  "eval_every": 100,
+  "patience": 10
+ }
+}
