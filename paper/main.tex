@@ -37,13 +37,13 @@
 \title{{A Short Lab Test Is Enough to Estimate the Health of Every Cell of a New Battery Kind}}
 
 \author{
-  J{\o}rgen Rokne Dahle
+  Ziv Behar
   \And
   Junbo Fu
   \And
-  Kasper Andreas Haugaard
+  J{\o}rgen Rokne Dahle
   \And
-  Ziv Behar
+  Kasper Andreas Haugaard
 }
 
 \begin{document}
@@ -106,7 +106,7 @@ Figure~\ref{fig:setting} shows the two inputs on one kind, and Figure~\ref{fig:m
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig9_method.pdf}
-\caption{The method: the lab path (gold) gives the new kind its lab clock, adjusted to each test cell's usage; the test-cell path (blue) turns the cell's full charges into seven quantities at eight points of its life, read by a GRU; an MLP combines both into the cell's health, held by a running minimum so that it never rises. Dashed: training on the old kinds only.}
+\caption{The method: the lab path (gold) gives the new kind its lab clock, adjusted to each test cell's usage; the test-cell path (blue) turns the cell's full charges into seven quantities at eight points of its life, read by a GRU; an MLP combines what the GRU reads with the two clocks into the cell's health, held by a running minimum so that it never rises. Dashed: training on the old kinds only.}
 \label{fig:method}
 \end{figure}
 
@@ -157,7 +157,7 @@ Figure~\ref{fig:charges} shows the seven quantities on the test cell of Figure~\
 
 \subsection{Network and state-of-the-art estimator}
 
-A GRU with 16 units reads the seven charge quantities at the eight points. Its final state, the two clocks and a flag for whether the cell has charge curves at all pass through an MLP with two hidden layers of 32 units, whose output is the cell's health. One network serves every kind, and its output is not allowed to rise over time.
+A GRU with 16 units reads the seven charge quantities at the eight points. Its final state and the two clocks pass through an MLP with two hidden layers of 32 units, whose output is the cell's health. One network serves every kind, and its output is not allowed to rise over time.
 
 For comparison, the physics-informed estimator of Wang et al. [2] has been re-implemented from the authors' code, with the same networks, losses, learning-rate schedule and early stopping. Its inputs are statistics of each charge before a capacity measurement: its eight voltage features of the constant-current phase are computed from our stored charge curves, where charge is proportional to time, together with its constant-voltage charge, while its other current features need the raw current trace, which our format does not keep. It is trained the standard way, on a kind's own cells tested until drained: the cells are split into five groups, and each group is tested with the estimator trained on the other four.
 

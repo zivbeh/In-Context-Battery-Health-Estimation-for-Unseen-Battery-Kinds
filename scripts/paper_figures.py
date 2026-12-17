@@ -308,7 +308,7 @@ def fig_method() -> None:
     arrow(ax, (5.6, 2.65), (6.3, 2.65), BLUE)
     box(ax, 8.3, 2.05, 1.4, 2.9, "MLP\n2 × 32\nunits", edge=INK)
     arrow(ax, (7.7, 2.65), (8.3, 2.65), BLUE)
-    arrow(ax, (5.6, 4.45), (8.3, 4.45), GOLD, text="clocks + curve flag")
+    arrow(ax, (5.6, 4.45), (8.3, 4.45), GOLD, text="2 clocks")
     box(ax, 10.0, 2.95, 1.0, 1.1, "health\n(SoH)", edge=INK, face="white")
     arrow(ax, (9.7, 3.5), (10.0, 3.5), INK)
     # training (old kinds)

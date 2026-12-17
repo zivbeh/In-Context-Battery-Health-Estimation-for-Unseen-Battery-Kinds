@@ -4,7 +4,7 @@ Code, data pipeline and paper source for the paper of the same title.
 
 [[Paper source](paper/main.tex)] [[Figures](paper/figures/)] [[Results](results/)]
 
-Authors: Jørgen Rokne Dahle, Junbo Fu, Kasper Andreas Haugaard, Ziv Behar
+Authors: Ziv Behar, Junbo Fu, Jørgen Rokne Dahle, Kasper Andreas Haugaard
 
 # Abstract
 
@@ -85,9 +85,9 @@ paper/                main.tex, main_template.tex, neurips_2025.sty, figures/
 # BibTeX
 
 ```bibtex
-@misc{dahle2026shortlabtest,
+@misc{behar2026shortlabtest,
   title  = {A Short Lab Test Is Enough to Estimate the Health of Every Cell of a New Battery Kind},
-  author = {Dahle, J{\o}rgen Rokne and Fu, Junbo and Haugaard, Kasper Andreas and Behar, Ziv},
+  author = {Behar, Ziv and Fu, Junbo and Dahle, J{\o}rgen Rokne and Haugaard, Kasper Andreas},
   year   = {2026},
   url    = {https://github.com/zivbeh/In-Context-Battery-Health-Estimation-for-Unseen-Battery-Kinds}
 }
