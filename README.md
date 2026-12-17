@@ -75,7 +75,7 @@ scripts/
   data/               download and reduce the datasets
   run.py              hold out each kind in turn -> results/by_draw.csv
   sota_pinn.py        Wang et al. [2] trained on each kind's own cells -> results/sota_per_cell.csv
-  paper_figures.py    figures 1, 2, 4-7 and paper/figures/kinds.csv
+  paper_figures.py    figures 1, 2, 4-7, 9-15 and paper/figures/kinds.csv (Berkeley blue and gold)
   example_band.py     figure 8
   build_tex.py        paper/main_template.tex + results -> paper/main.tex
 results/              the results used in the paper

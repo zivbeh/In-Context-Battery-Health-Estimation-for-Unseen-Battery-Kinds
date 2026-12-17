@@ -63,20 +63,25 @@ def main(kind: str = "mich") -> None:
     inside = (t.health >= t.lo) & (t.health <= t.hi)
     print("inside the 80% range: above 85%", round(inside[t.health >= 0.85].mean(), 2),
           "below 85%", round(inside[t.health < 0.85].mean(), 2))
-    fig, ax = plt.subplots(figsize=(pf.W, 2.8))
+    fig, ax = plt.subplots(figsize=(pf.W, 2.5))
+    ax.axhspan(95, 101, color=pf.BAND, lw=0, zorder=0)
     for c, g in t.groupby("cell"):
-        ax.plot(g.u, 100 * g.health, color=pf.GREY, lw=0.4, alpha=0.4)
+        ax.plot(g.u, 100 * g.health, color=pf.GREY, lw=0.4, alpha=0.4, zorder=1)
     cells = sorted(t.cell.unique(), key=lambda c: t[t.cell == c].u.max())
     for c in [cells[len(cells) // 5], cells[len(cells) // 2], cells[4 * len(cells) // 5]]:
         g = t[t.cell == c]
-        ax.fill_between(g.u, 100 * g.lo.clip(upper=1), 100 * g.hi.clip(upper=1), color=pf.OURS, alpha=0.18, lw=0)
-        ax.plot(g.u, 100 * g.est, color=pf.OURS, lw=1.4)
-        ax.plot(g.u, 100 * g.health, color=pf.DARK, lw=1.0)
-    ax.axhline(85, color=pf.BASE, lw=0.8, ls="--"); ax.axvline(1, color=pf.BASE, lw=0.8, ls=":")
-    ax.set_ylim(68, 101); ax.grid()
-    ax.set_xlabel("lab clock u (charge passed / lab cells' charge passed at 95% health)"); ax.set_ylabel("health (%)")
-    ax.plot([], [], color=pf.DARK, lw=1.0, label="true health"); ax.plot([], [], color=pf.OURS, lw=1.4, label="estimate")
-    ax.fill_between([], [], [], color=pf.OURS, alpha=0.18, label="80% range"); ax.legend(frameon=False, loc="lower left")
+        ax.fill_between(g.u, 100 * g.lo.clip(upper=1), 100 * g.hi.clip(upper=1), color=pf.GOLD, alpha=0.35, lw=0,
+                        zorder=2)
+        ax.plot(g.u, 100 * g.health, color=pf.INK, lw=0.9, zorder=3)
+        ax.plot(g.u, 100 * g.est, color=pf.BLUE, lw=1.3, zorder=4)
+    ax.axhline(85, color=pf.INK, lw=0.6, ls="--"); ax.axvline(1, color=pf.INK, lw=0.6, ls=":")
+    ax.set_ylim(68, 101)
+    ax.set_xlabel("lab clock $u$ = charge passed / lab cells' charge passed at 95% health"); ax.set_ylabel("health (%)")
+    ax.text(0.03, 0.30, "measured health", color=pf.INK, transform=ax.transAxes, ha="left")
+    ax.text(0.03, 0.20, "estimate (this work)", color=pf.BLUE, transform=ax.transAxes, ha="left")
+    ax.text(0.03, 0.10, "80% range", color="#B07D00", transform=ax.transAxes, ha="left")
+    ax.text(0.03, 85.4, "85% health", ha="left", va="bottom")
+    ax.text(1.9, 96.4, "lab test", ha="left", va="bottom")
     fig.savefig(pf.OUT / "fig8_example_cells.png"); plt.close(fig)
     print(pf.OUT / "fig8_example_cells.png")
 

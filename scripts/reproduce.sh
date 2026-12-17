@@ -42,8 +42,8 @@ evaluate() {
 }
 
 paper() {
-    python scripts/paper_figures.py data         # paper/figures/kinds.csv, figures 1, 2, 4
-    python scripts/paper_figures.py results      # figures 5, 6, 7
+    python scripts/paper_figures.py data         # paper/figures/kinds.csv, figures 1, 2, 4, 9-11
+    python scripts/paper_figures.py results      # figures 5-7, 12-15
     python scripts/example_band.py mich          # figure 8
     python scripts/build_tex.py                  # paper/main.tex
 }

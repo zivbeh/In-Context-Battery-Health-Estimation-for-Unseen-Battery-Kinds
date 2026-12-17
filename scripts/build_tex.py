@@ -83,6 +83,16 @@ def main() -> None:
         rows.append(f"{name.loc[k, 'cell_model']} ({name.loc[k, 'source']}) & {'yes' if k in KNEE else 'no'} & "
                     f"{g(sota)} & {f2(whole.loc[k])} & {g(sota85)} & {g(below)} \\\\")
     V["KINDERRORS"] = "\n".join(rows)
+    # Figures 13-15 (per test cell, draw to draw, health bands), computed as in scripts/paper_figures.py
+    oc = d[(d.band == "cell") & d.kind.isin(both)].groupby(["kind", "cell"]).mae.mean()
+    sc = sraw[(sraw.band == "100-70") & sraw.kind.isin(both)].groupby(["kind", "cell"]).mae.mean()
+    sd = d[d.band == "100-70"].groupby(["kind", "k"]).mae.std().groupby("k").mean()
+    band = d.groupby(["kind", "k", "band"]).mae.mean().groupby(["kind", "band"]).mean().groupby("band").mean()
+    V.update({"CELL_MED_O": f1(oc.median()), "CELL_MED_S": f1(sc.median()), "CELL_N_O": f"{len(oc):,}",
+              "CELL_N_S": f"{len(sc):,}", "SD_K1": f2(sd.loc[1]), "SD_K8": f2(sd.loc[8]),
+              "B95_O": f1(band.loc["100-95"]), "B90_O": f1(band.loc["95-90"]), "B70_O": f1(band.loc["80-70"]),
+              "NNOCURVE": str(len(kinds) - len(both)), "CELLMIN": str(int(kinds.cells.min())),
+              "CELLMAX": str(int(kinds.cells.max()))})
     tex = (PAPER / "main_template.tex").read_text()
     for key, val in V.items():
         tex = tex.replace(f"<<{key}>>", val)
