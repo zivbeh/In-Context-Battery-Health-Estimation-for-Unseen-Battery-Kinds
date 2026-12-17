@@ -71,7 +71,7 @@ INFO = {  # cell model, chemistry, source
     "tongji2": ("18650, 3.5 Ah", "NCM", "Tongji"), "tongji3": ("18650, 2.5 Ah", "NCM+NCA", "Tongji"),
     "ul_pur": ("Panasonic NCR18650B", "NCA", "UL–Purdue"), "xjtu_all": ("Lishen 18650, 2.0 Ah", "NCM523", "XJTU"),
 }
-LABEL_S, LABEL_O = "Wang et al. [2], cells drained", "this work, lab cells to 95%"
+LABEL_S, LABEL_O = "Wang et al. [2], full ageing test", "this work, lab cells to 95%"
 
 
 def label(kind: str) -> str:
@@ -213,7 +213,7 @@ SOTA_COLOR = GOLD
 
 
 def sota_figures(paper: Path, sota_csv: Path) -> None:
-    """Result figures against Wang et al. 2024 trained on fully drained cells (gold); this work (blue)."""
+    """Result figures against Wang et al. 2024 trained on the full ageing test (gold); this work (blue)."""
     d = pd.read_csv(paper / "by_draw.csv")
     d = d[d.k.isin([1, 2, 4, 8]) & d.kind.isin(POOL) & (d.method == "ours")]
     s = pd.read_csv(sota_csv)
@@ -297,7 +297,7 @@ def fig_method() -> None:
     ax.set_xlim(0, 11); ax.set_ylim(0, 5.4); ax.axis("off")
     # lab path (gold)
     box(ax, 0.0, 3.95, 2.3, 1.0, "lab cells of the\nnew kind ($k$ = 1–8)", edge=GOLD)
-    box(ax, 3.1, 3.95, 2.5, 1.0, "lab clock $u$, and $u$\nadjusted to usage", edge=GOLD)
+    box(ax, 3.1, 3.95, 2.5, 1.0, "lab clock $u$ and\nusage-adjusted $u$", edge=GOLD)
     arrow(ax, (2.3, 4.45), (3.1, 4.45), GOLD)
     # test-cell path (blue)
     box(ax, 0.0, 2.05, 2.3, 1.2, "test cell:\nthroughput, usage\nand full charges", edge=BLUE)
@@ -308,7 +308,7 @@ def fig_method() -> None:
     arrow(ax, (5.6, 2.65), (6.3, 2.65), BLUE)
     box(ax, 8.3, 2.05, 1.4, 2.9, "MLP\n2 × 32\nunits", edge=INK)
     arrow(ax, (7.7, 2.65), (8.3, 2.65), BLUE)
-    arrow(ax, (5.6, 4.45), (8.3, 4.45), GOLD, text="2 clocks")
+    arrow(ax, (5.6, 4.45), (8.3, 4.45), GOLD)
     box(ax, 10.0, 2.95, 1.0, 1.1, "health\n(SoH)", edge=INK, face="white")
     arrow(ax, (9.7, 3.5), (10.0, 3.5), INK)
     # training (old kinds)
@@ -549,7 +549,7 @@ def fig_kind_scatter(ours: pd.Series, sota: pd.Series, days95: pd.Series) -> Non
     cols = [BLUE if k in KNEE else GOLD for k in both]
     a.plot([0, 5.2], [0, 5.2], color=GREY, lw=0.6, ls="--")
     a.scatter(sota[both], ours[both], s=14, c=cols, edgecolors="none", zorder=3)
-    a.set(xlim=(0, 5.2), ylim=(0, 5.2), xlabel="Wang et al. [2], cells drained", ylabel="this work, lab cells to 95%")
+    a.set(xlim=(0, 5.2), ylim=(0, 5.2), xlabel="Wang et al. [2], full ageing test", ylabel="this work, lab cells to 95%")
     better = int((ours[both] < sota[both]).sum())
     a.text(4.9, 0.4, f"this work lower:\n{better} of {len(both)} kinds", ha="right", va="bottom", linespacing=1.0)
     a.text(2.25, 5.1, f"Wang et al. lower:\n{len(both) - better} of {len(both)} kinds", ha="left", va="top",

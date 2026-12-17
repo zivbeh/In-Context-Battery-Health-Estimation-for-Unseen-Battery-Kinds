@@ -53,7 +53,7 @@
 \begin{center}\small \url{https://github.com/zivbeh/In-Context-Battery-Health-Estimation-for-Unseen-Battery-Kinds}\end{center}
 
 \begin{abstract}
-We demonstrate, for the first time, the estimation of the state of health (SoH) of every cell of a new lithium-ion battery kind over its whole life, from 100\% down to 70\%, with a laboratory test that stops as soon as a few cells of that kind reach 95\% health. Three advancements over the state of the art: (1) a lab clock that turns the charge throughput of the lab cells at 95\% health into the time scale of the new kind; (2) one recurrent network, trained only on older kinds, that reads each cell's own charge curves to place it on that clock; and (3) a dataset of <<NKINDS>> commercial cell kinds from <<NSTUDIES>> published studies (<<NCELLS>> cells), brought to one format with the charge and discharge curves at every capacity measurement. With each kind held out of training in turn, the mean absolute error (MAE) is <<OURS_SOTA_MEAN>> health points on the <<SOTA_N>> kinds with charge data, against <<SOTA_MEAN>> for the best-known recent estimator [2] trained on the same kind's cells tested until drained, while the lab test takes a median of only <<LABDAYS>> days. On the <<NKNEE>> kinds whose cells turn sharply late in life, a turn that a test stopping at 95\% never sees, the MAE below 85\% health is <<KS85_O>> points, against <<KS85_S>> for that estimator. As such, a short lab test can be enough to release a new battery kind with an SoH estimate for every one of its cells.
+New battery kinds enter service before their ageing tests finish, as a full laboratory ageing test can take years, so no estimator of their state of health (SoH) can be trained on them in time. We demonstrate, for the first time, the estimation of the SoH of every cell of a new lithium-ion battery kind over its whole life, from 100\% down to 70\%, with a laboratory test that stops as soon as a few cells of that kind reach 95\% health. Three advancements over the state of the art, in order of importance: (1) a dataset of <<NKINDS>> commercial cell kinds from <<NSTUDIES>> published studies (<<NCELLS>> cells), brought to one format with the charge and discharge curves at every capacity measurement; (2) a lab clock, i.e., each cell's charge throughput divided by the throughput at which the lab cells reached 95\% health, which gives the new kind its own time scale; and (3) one network, trained only on older kinds, that reads each cell's own charges to estimate its health. With each kind held out of training in turn, the mean absolute error (MAE) is <<OURS_SOTA_MEAN>> health points on the <<SOTA_N>> kinds with charge data, against <<SOTA_MEAN>> for the best-known recent estimator [2] trained on the full ageing test of the same kind, while our lab test takes a median of only <<LABDAYS>> days. On the <<NKNEE>> kinds whose cells turn sharply late in life, a turn that a test stopping at 95\% never sees, the MAE below 85\% health is <<KS85_O>> points, against <<KS85_S>> for that estimator. As such, a short lab test can be enough to release a new battery kind with an SoH estimate for every one of its cells.
 \end{abstract}
 
 \section{Background and state of the art}
@@ -68,7 +68,13 @@ Lithium-ion batteries now carry much of road transport and a growing share of gr
 
 \textbf{Cells that turn sharply.} Many cells lose capacity slowly for hundreds of cycles and then turn sharply, through lithium plating, loss of active material, electrolyte depletion and resistance growth that drives the cell into its voltage limits [30]. Fermín-Cueto et al. [31] identify the turn and predict it from a cell's own capacity history. Since cells of one kind turn at different times depending on how they are used, a lab test of a few cells that stops at 95\% cannot show when each cell will turn.
 
-Here, we ask \textbf{how short the laboratory test of a new battery kind can be while still letting us estimate the health of every one of its cells over its whole life} (Table~\ref{tab:prior}). A kind is a nominal cell design and chemistry. The lab tests a few cells of the new kind only until they reach 95\% health, while the other cells of that kind have no labels and record only their charge throughput and charges, as a BMS records them (Figures~\ref{fig:setting} and \ref{fig:method}). A network trained on the full lives of older kinds then combines how far each cell has worn relative to the lab cells with how its charges have changed since it was new, including late in life, when many cells turn sharply and lose capacity several times faster than before [30].
+Here, we ask \textbf{how short the laboratory test of a new battery kind can be while still letting us estimate the health of every one of its cells over its whole life} (Table~\ref{tab:prior}). A kind is one cell design and chemistry, such as the LG M50T 21700. The lab tests a few cells of the new kind, the lab cells, only until their health falls to 95\%. The other cells of that kind, the test cells, have no health labels and record only the charge they pass and the curves of their charges, as a BMS records them (Figures~\ref{fig:setting} and \ref{fig:method}). A network trained on the full lives of older kinds then combines how far each test cell has worn relative to the lab cells with how its charges have changed since it was new, including late in life, when many cells turn sharply and lose capacity several times faster than before [30]. Our contributions, in order of importance, are:
+
+\begin{enumerate}
+\item \textbf{A dataset of <<NKINDS>> commercial cell kinds} from <<NSTUDIES>> published studies (<<NCELLS>> cells), brought to one format with the charge and discharge curves at every capacity measurement, on which each kind can be held out of training in turn.
+\item \textbf{A short lab test with a lab clock.} A lab test that stops when a few cells reach 95\% health, a median of <<LABDAYS>> days, gives the new kind its own time scale: each cell's charge throughput divided by the throughput at which the lab cells reached 95\% health.
+\item \textbf{One network for every new kind.} Trained only on older kinds, it reads each cell's own charges and reaches an MAE of <<OURS_SOTA_MEAN>> health points on the <<SOTA_N>> kinds with charge data, against <<SOTA_MEAN>> for Wang et al. [2] trained on the full ageing test of the same kind, and <<KS85_O>> against <<KS85_S>> below 85\% health on the <<NKNEE>> kinds whose cells turn sharply.
+\end{enumerate}
 
 \begin{table}[t]
 \centering
@@ -94,7 +100,38 @@ This work & \ding{51} & <<NKINDS>> & <<NCELLS>> & Until 95\% health (median <<LA
 
 \subsection{Overview}
 
-Figure~\ref{fig:setting} shows the two inputs on one kind, and Figure~\ref{fig:method} the method as a whole. The lab path (gold) turns a few lab cells of the new kind, tested only until 95\% health, into the new kind's lab clock (Section~\ref{sec:clock}). The test-cell path (blue) turns each test cell's own full charges into seven charge quantities at eight points of its life (Section~\ref{sec:charges}). A gated recurrent unit (GRU) [36] reads the charge quantities, and a multilayer perceptron (MLP) combines what it reads with the two clocks into the cell's health. The network is trained only on old kinds, each of which plays the new kind in turn (dashed), and is then applied unchanged to the held-out kind.
+Figure~\ref{fig:setting} shows the two inputs on one kind, and Figure~\ref{fig:method} the method as a whole. The lab path (gold) turns a few lab cells of the new kind, tested only until 95\% health, into the new kind's lab clock (Section~\ref{sec:clock}). The test-cell path (blue) turns each test cell's own full charges into seven charge quantities at eight points of its life (Section~\ref{sec:charges}). A gated recurrent unit (GRU) [36] reads the charge quantities, and a multilayer perceptron (MLP) combines what it reads with the lab clock and the usage-adjusted clock into the cell's health. The network is trained only on old kinds, each of which plays the new kind in turn (dashed), and is then applied unchanged to the held-out kind.
+
+Table~\ref{tab:terms} defines the terms used in the rest of the paper.
+
+\begin{table}[t]
+\centering
+\caption{Terms used in this paper.}
+\label{tab:terms}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+kind & one cell design and chemistry, e.g., the LG M50T 21700; the same design in two studies is one kind \\
+new kind & the kind held out of training, whose cells are estimated \\
+old kinds & every other kind, labelled over its whole life: the only data the network is trained on \\
+lab cells & $k$ cells of the new kind ($k$ = 1, 2, 4 or 8) whose health is measured only until it first falls below 95\% \\
+test cells & every other cell of the new kind; their health is never shown to the method and is used only to score it \\
+draw & one random choice of the $k$ lab cells; five draws for each $k$ \\
+health (SoH) & a cell's measured capacity over its highest measured capacity, in \% \\
+health points & a difference in health in percentage points; every MAE is in health points \\
+throughput & the charge a cell has passed in and out so far, in full equivalent cycles (charge over twice the nominal capacity) \\
+lab clock $u$ & a cell's throughput divided by the lab cells' median throughput when they reached 95\% health; at $u = 1$ the cell has passed as much charge as the lab cells had at 95\%, at $u = 2$ twice as much \\
+usage-adjusted clock & the same, with the lab cells' throughput at 95\% first adjusted to the cell's own charge and discharge rates, depth of discharge and temperature \\
+reading & one capacity measurement of a test cell, with everything recorded up to it; health is estimated at every reading \\
+charge quantities & seven numbers that compare one full charge of a cell with its first full charge (Section~\ref{sec:charges}) \\
+full ageing test & a lab test that ages cells to the end of their record, with every capacity measurement labelled \\
+turns sharply & a kind whose cells, after some point, lose health several times faster than before (Section~\ref{sec:health}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 
 \begin{figure}[t]
 \centering
@@ -106,7 +143,7 @@ Figure~\ref{fig:setting} shows the two inputs on one kind, and Figure~\ref{fig:m
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig9_method.pdf}
-\caption{The method: the lab path (gold) gives the new kind its lab clock, adjusted to each test cell's usage; the test-cell path (blue) turns the cell's full charges into seven quantities at eight points of its life, read by a GRU; an MLP combines what the GRU reads with the two clocks into the cell's health, held by a running minimum so that it never rises. Dashed: training on the old kinds only.}
+\caption{The method: the lab path (gold) gives the new kind its lab clock and the usage-adjusted clock; the test-cell path (blue) turns the cell's full charges into seven quantities at eight points of its life, read by a GRU; an MLP combines what the GRU reads with the lab clock and the usage-adjusted clock into the cell's health, held by a running minimum so that it never rises. Dashed: training on the old kinds only.}
 \label{fig:method}
 \end{figure}
 
@@ -124,13 +161,14 @@ All cells were tested in laboratories, since no dataset of cars in service with 
 \end{figure}
 
 \subsection{Reference health}
+\label{sec:health}
 
 Health is a cell's measured capacity over its highest measured capacity. A measurement more than 5\% away from both its neighbours on the same side is removed, and a three-point running median is applied. Readings before a cell first reaches 98\% of its highest capacity are break-in, not wear, and are dropped. A kind's cells turn sharply when they reach 80\% within 2.5 times the throughput they needed to reach 95\%, or lose health at least twice as fast from 90\% to 80\% or from 80\% to 70\% as from 95\% to 90\%.
 
 \subsection{Lab clock}
 \label{sec:clock}
 
-The unit is a reading: a capacity measurement of a test cell, with the charge it has passed and the curves of its charges up to then. At each reading, the cell's health is estimated from everything recorded up to then. The lab cells' median charge throughput when they reach 95\% health (Figure~\ref{fig:setting}a) gives the new kind its own time scale, and dividing a test cell's throughput by it places the cell on that scale. A second clock adjusts the lab cells' throughput to each test cell's usage (charge and discharge rates, depth of discharge and temperature) with a ridge regression fitted on the lab cells.
+At each reading, the test cell's health is estimated from everything recorded up to then. The lab cells set the new kind's time scale: their median charge throughput when they first reach 95\% health (Figure~\ref{fig:setting}a). The lab clock $u$ of a test cell is its own throughput divided by this value. At $u = 1$, the cell has passed as much charge as the lab cells had when they reached 95\%; at $u = 2$, twice as much. We call it a clock because it measures how far along its life a cell is in units set by the lab test, instead of in cycles or days, which differ by orders of magnitude between kinds. Cells used harder than the lab cells age faster, so a second, usage-adjusted clock divides the cell's throughput instead by the throughput at which the lab cells would have reached 95\% under the cell's own usage (charge and discharge rates, depth of discharge and temperature), predicted by a ridge regression fitted on the lab cells.
 
 Figure~\ref{fig:clock} shows why such a clock is needed. On raw throughput, the kinds reach 95\% health anywhere from tens to about a thousand full equivalent cycles (Figure~\ref{fig:clock}a). On the lab clock, every kind is at 95\% at $u = 1$ by construction, and the kinds stay close to each other for a while after it before they spread out, most of all the kinds whose cells turn sharply (Figure~\ref{fig:clock}b). The lab clock thus removes most of the difference between kinds up to the lab cut, and the old kinds show how health unfolds after it.
 
@@ -157,9 +195,9 @@ Figure~\ref{fig:charges} shows the seven quantities on the test cell of Figure~\
 
 \subsection{Network and state-of-the-art estimator}
 
-A GRU with 16 units reads the seven charge quantities at the eight points. Its final state and the two clocks pass through an MLP with two hidden layers of 32 units, whose output is the cell's health. One network serves every kind, and its output is not allowed to rise over time.
+A GRU with 16 units reads the seven charge quantities at the eight points. Its final state, the lab clock and the usage-adjusted clock pass through an MLP with two hidden layers of 32 units, whose output is the cell's health. One network serves every kind, and its output is not allowed to rise over time.
 
-For comparison, the physics-informed estimator of Wang et al. [2] has been re-implemented from the authors' code, with the same networks, losses, learning-rate schedule and early stopping. Its inputs are statistics of each charge before a capacity measurement: its eight voltage features of the constant-current phase are computed from our stored charge curves, where charge is proportional to time, together with its constant-voltage charge, while its other current features need the raw current trace, which our format does not keep. It is trained the standard way, on a kind's own cells tested until drained: the cells are split into five groups, and each group is tested with the estimator trained on the other four.
+For comparison, the physics-informed estimator of Wang et al. [2] has been re-implemented from the authors' code, with the same networks, losses, learning-rate schedule and early stopping. Its inputs are statistics of each charge before a capacity measurement: its eight voltage features of the constant-current phase are computed from our stored charge curves, where charge is proportional to time, together with its constant-voltage charge, while its other current features need the raw current trace, which our format does not keep. It is trained the standard way, on the full ageing test of a kind's own cells: the cells are split into five groups, and each group is tested with the estimator trained on the other four.
 
 \subsection{Training and scoring}
 
@@ -169,13 +207,13 @@ The error is the mean absolute error (MAE) in health points over a test cell's l
 
 \section{Experimental results}
 
-\subsection{Comparison with the state of the art trained on fully drained cells}
+\subsection{Comparison with the state of the art trained on the full ageing test}
 
-The estimator of Wang et al. [2] has been trained the way it is normally trained, on cells of the same kind tested until drained, with every label. On the <<SOTA_N>> kinds with charge or discharge curves, it reaches an MAE of <<SOTA_MEAN>> points from 100\% to 70\% health. Our network, which uses lab cells of the kind only until 95\% health, reaches <<OURS_SOTA_MEAN>> on the same kinds and is more accurate on <<SOTA_BETTER>> of them (Table~\ref{tab:main}, Figures~\ref{fig:bykind} and \ref{fig:scatter}a). On the kinds whose cells turn sharply, it is more accurate on average, <<KS_O>> against <<KS_S>> points, while on the other kinds it is slightly less accurate, <<OS_O>> against <<OS_S>>. Its error shows no clear trend with the length of the kind's lab test (Figure~\ref{fig:scatter}b). Table~\ref{tab:perkind} in Appendix~\ref{app:errors} lists every kind.
+The estimator of Wang et al. [2] has been trained the way it is normally trained, on the full ageing test of other cells of the same kind, with every label. On the <<SOTA_N>> kinds with charge or discharge curves, it reaches an MAE of <<SOTA_MEAN>> points from 100\% to 70\% health. Our network, which uses lab cells of the kind only until 95\% health, reaches <<OURS_SOTA_MEAN>> on the same kinds and is more accurate on <<SOTA_BETTER>> of them (Table~\ref{tab:main}, Figures~\ref{fig:bykind} and \ref{fig:scatter}a). On the kinds whose cells turn sharply, it is more accurate on average, <<KS_O>> against <<KS_S>> points, while on the other kinds it is slightly less accurate, <<OS_O>> against <<OS_S>>. Its error shows no clear trend with the length of the kind's lab test (Figure~\ref{fig:scatter}b). Table~\ref{tab:perkind} in Appendix~\ref{app:errors} lists every kind.
 
 \begin{table}[t]
 \centering
-\caption{MAE (health points), mean over held-out kinds. Wang et al. [2]: trained on the kind's other cells tested until drained, with all their labels; this work: trained on older kinds, with lab cells of the kind tested only until 95\% health, mean over $k$ = 1, 2, 4 and 8 lab cells. Lower is better.}
+\caption{MAE (health points), mean over held-out kinds. Wang et al. [2]: trained on the full ageing test of the kind's other cells, with all their labels; this work: trained on older kinds, with lab cells of the kind tested only until 95\% health, mean over $k$ = 1, 2, 4 and 8 lab cells. Lower is better.}
 \label{tab:main}
 \footnotesize
 \begin{tabular}{lrcccc}
@@ -193,7 +231,7 @@ Other kinds & <<OS_N>> & <<OS_S>> & <<OS_O>> & <<OS85_S>> & <<OS85_O>> \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig5_error_by_kind.pdf}
-\caption{MAE per held-out kind: (a) from 100\% to 70\% health; (b) below 85\% health. Gold: Wang et al. [2] trained on the kind's cells tested until drained; blue: this work, with lab cells tested only until 95\%; blue labels ($\bullet$): kinds whose cells turn sharply.}
+\caption{MAE per held-out kind: (a) from 100\% to 70\% health; (b) below 85\% health. Gold: Wang et al. [2] trained on the full ageing test of the kind's other cells; blue: this work, with lab cells tested only until 95\%; blue labels ($\bullet$): kinds whose cells turn sharply.}
 \label{fig:bykind}
 \end{figure}
 
@@ -217,12 +255,12 @@ Over the <<CELL_N_O>> test cells of the <<SOTA_N>> kinds with charge data, the m
 
 \subsection{Number of lab cells}
 
-With only one lab cell, the MAE is <<K1_O>> points, and it falls to <<K2_O>>, <<K4_O>> and <<K8_O>> with two, four and eight lab cells (Figure~\ref{fig:labcells}), against <<SOTA_MEAN>> for Wang et al. [2] trained on the drained cells. As such, more lab cells add little, since the network's accuracy comes from each test cell's own charges.
+With only one lab cell, the MAE is <<K1_O>> points, and it falls to <<K2_O>>, <<K4_O>> and <<K8_O>> with two, four and eight lab cells (Figure~\ref{fig:labcells}), against <<SOTA_MEAN>> for Wang et al. [2] trained on the full ageing test. As such, more lab cells add little, since the network's accuracy comes from each test cell's own charges.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.6\linewidth]{figures/fig7_lab_cells.pdf}
-\caption{MAE from 100\% to 70\% health against the number of lab cells, mean over the <<SOTA_N>> kinds with charge data (blue); dashed: Wang et al. [2] trained on the kind's cells tested until drained (gold).}
+\caption{MAE from 100\% to 70\% health against the number of lab cells, mean over the <<SOTA_N>> kinds with charge data (blue); dashed: Wang et al. [2] trained on the full ageing test of the kind's other cells (gold).}
 \label{fig:labcells}
 \end{figure}
 
@@ -250,7 +288,7 @@ The lab cells reach 95\% health in a median of <<LABDAYS>> days, from <<LABMIN>>
 
 \subsection{Cells that turn sharply}
 
-Up to 95\% health, the cells of a kind look alike; afterwards they spread out, and on <<NKNEE>> kinds many of them turn sharply (Figure~\ref{fig:traj}). A lab test that stops at 95\% never sees the turn. Nevertheless, below 85\% health the network's MAE on these kinds is <<KS85_O>> points, against <<KS85_S>> for Wang et al. [2] trained on cells tested until drained (Figure~\ref{fig:health}), on kinds whose turn it has never seen. Figure~\ref{fig:example} shows three of these test cells with the network's estimate. Results show that each cell's own charges thus carry the estimate through a turn that the lab test does not cover.
+Up to 95\% health, the cells of a kind look alike; afterwards they spread out, and on <<NKNEE>> kinds many of them turn sharply (Figure~\ref{fig:traj}). A lab test that stops at 95\% never sees the turn. Nevertheless, below 85\% health the network's MAE on these kinds is <<KS85_O>> points, against <<KS85_S>> for Wang et al. [2] trained on the full ageing test (Figure~\ref{fig:health}), on kinds whose turn it has never seen. Figure~\ref{fig:example} shows three of these test cells with the network's estimate. Results show that each cell's own charges thus carry the estimate through a turn that the lab test does not cover.
 
 \begin{figure}[t]
 \centering
@@ -262,7 +300,7 @@ Up to 95\% health, the cells of a kind look alike; afterwards they spread out, a
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig6_error_by_health.pdf}
-\caption{MAE per health band: (a) kinds whose cells turn sharply; (b) other kinds. Gold: Wang et al. [2] trained on the kind's cells tested until drained; blue: this work; numbers: MAE in health points.}
+\caption{MAE per health band: (a) kinds whose cells turn sharply; (b) other kinds. Gold: Wang et al. [2] trained on the full ageing test of the kind's other cells; blue: this work; numbers: MAE in health points.}
 \label{fig:health}
 \end{figure}
 
@@ -277,7 +315,7 @@ Up to 95\% health, the cells of a kind look alike; afterwards they spread out, a
 
 \subsection{Answer to the research question}
 
-A lab test that stops when a few cells of a new kind reach 95\% health, a median of <<LABDAYS>> days, has been enough to estimate the health of the kind's other cells from 100\% to 70\% with an MAE of <<OURS_SOTA_MEAN>> points, on kinds the network had never seen, as accurately as the best-known recent estimator trained on the same kind's cells tested until drained (<<SOTA_MEAN>>). The lab test gives the new kind its time scale, each cell's own charges show where it is on that scale, and the older kinds show how health unfolds in between.
+A lab test that stops when a few cells of a new kind reach 95\% health, a median of <<LABDAYS>> days, has been enough to estimate the health of the kind's other cells from 100\% to 70\% with an MAE of <<OURS_SOTA_MEAN>> points, on kinds the network had never seen, as accurately as the best-known recent estimator trained on the full ageing test of the same kind's cells (<<SOTA_MEAN>>). The lab test gives the new kind its time scale, each cell's own charges show where it is on that scale, and the older kinds show how health unfolds in between.
 
 \subsection{Implications for practice}
 
