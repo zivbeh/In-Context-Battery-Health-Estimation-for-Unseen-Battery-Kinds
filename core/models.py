@@ -496,5 +496,19 @@ def fit_ensemble(train: pd.DataFrame, cfg: dict):
     return lambda f: np.mean([m(f) for m in members], 0)
 
 
-FITTERS = {"guard": fit_guard, "sequence": fit_sequence, "stretch": fit_stretch, "knots": fit_knots, "band": fit_calibrated_band, "accel": fit_accel, "ensemble": fit_ensemble, "clock": fit_clock, "scaled_clock": fit_scaled_clock, "mlp": fit_mlp, "kernel_clock": fit_kernel_clock,
+def fit_column(train: pd.DataFrame, cfg: dict):
+    """A training-free estimate read straight from one column (cfg["column"]) plus cfg["offset"], e.g. the window
+    charge relative to the first charge. Readings without that column get the lookup curve over the old kinds."""
+    fallback = fit_scaled_clock(train, {"across": "median"})
+    col, offset = cfg["column"], cfg.get("offset", 0.0)
+
+    def predict(f: pd.DataFrame) -> np.ndarray:
+        v = f[col].to_numpy(float) + offset
+        return np.where(np.isfinite(v), np.clip(v, 0.3, 1.1), fallback(f))
+
+    return predict
+
+
+
+FITTERS = {"guard": fit_guard, "sequence": fit_sequence, "stretch": fit_stretch, "knots": fit_knots, "band": fit_calibrated_band, "accel": fit_accel, "ensemble": fit_ensemble, "clock": fit_clock, "scaled_clock": fit_scaled_clock, "mlp": fit_mlp, "column": fit_column, "kernel_clock": fit_kernel_clock,
            "predict_100": lambda train, cfg: (lambda f: np.ones(len(f)))}

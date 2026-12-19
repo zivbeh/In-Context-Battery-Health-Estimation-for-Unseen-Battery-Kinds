@@ -137,7 +137,7 @@ def kind_data(moments: pd.DataFrame, name: str, curves: pd.DataFrame | None = No
     for u in USAGE:
         if u not in m:
             m[u] = np.nan
-    cuts = {0.95, 0.96, 0.97, 0.98, 0.99}
+    cuts = {0.90, 0.95, 0.96, 0.97, 0.98, 0.99}
     return Kind(name=name, group=m.group.iloc[0], m=m,
                 cut_efc={c: first_below(m, c, "efc") for c in cuts},
                 cut_days={c: first_below(m, c, "days") for c in cuts},
@@ -300,6 +300,15 @@ def band_errors(f: pd.DataFrame, methods: list, cut: float) -> list[dict]:
             rows += [{"band": band, "method": method, "mae": cell_mae(b, method), "cells": b.cell.nunique()}
                      for method in methods]
     return rows
+
+
+def smoothed_min(estimate: np.ndarray, f: pd.DataFrame, window: int = 5) -> np.ndarray:
+    """A running median over the last `window` readings of each car, then a running minimum: a single low estimate
+    is not held for the rest of the car's life."""
+    keys = [f.cell.to_numpy(), f.k.to_numpy(), f.draw.to_numpy()]
+    s = pd.Series(np.clip(estimate, 0.3, 1.0))
+    med = s.groupby(keys, sort=False).transform(lambda x: x.rolling(window, min_periods=1).median())
+    return med.groupby(keys, sort=False).cummin().to_numpy()
 
 
 def running_min(estimate: np.ndarray, f: pd.DataFrame) -> np.ndarray:

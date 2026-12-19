@@ -10,10 +10,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# The 28 kinds scored in the paper, and the 29 kinds the network is trained on (the 28 and samsung_50e).
+# The 27 kinds scored in the paper, and the 28 kinds the network is trained on (the 27 and samsung_50e). BatteryLife's
+# "SDU" kind is left out: it is the same 86 Shandong cells as lishen_lr1865sz_sdu.
 SCORED="calce_cs2 calce_cx2 cmu hnei isu_ilcc kit lg_m50t_imperial lg_mj1_tum lishen_lr1865sz_sdu mich mich_exp na_ion
-nasa rwth_sanyo samsung_25r samsung_30q sdu snl_nca snl_nmc sony_vtc5a sony_vtc6_snu stanford_formation stanford_nca
-tongji1 tongji2 tongji3 ul_pur xjtu_all"
+nasa rwth_sanyo samsung_25r samsung_30q snl_nca snl_nmc sony_vtc5a sony_vtc6_snu stanford_formation stanford_nca
+tongji1 tongji2 tongji3 ul_pur"
 TRAINING="$SCORED samsung_50e"
 
 data() {
@@ -39,12 +40,17 @@ data() {
 evaluate() {
     python scripts/run.py --methods configs/methods.json --only $SCORED --train-kinds $TRAINING --out results
     python scripts/sota_pinn.py $SCORED --out results/sota_per_cell.csv
+    # Wang et al. given the same information: trained on the old kinds, zero-shot and fine-tuned on 4 lab cells
+    python scripts/sota_transfer.py --out results/sota_transfer.csv
+    # the same, also leaving out every kind of the held-out kind's laboratory (configs/labs.json)
+    python scripts/run.py --methods configs/ours_only.json --labs configs/labs.json --only $SCORED --train-kinds $TRAINING --out results/leave_lab_out
 }
 
 paper() {
+    python scripts/knees.py                      # paper/figures/knees.csv: the cells that turn sharply
     python scripts/paper_figures.py data         # paper/figures/kinds.csv, figures 1, 2, 4, 9-11
     python scripts/paper_figures.py results      # figures 5-7, 12-15
-    python scripts/example_band.py mich          # figure 8
+    python scripts/example_band.py mich          # figure 8 (from the estimates stored by run.py)
     python scripts/build_tex.py                  # paper/main.tex
 }
 

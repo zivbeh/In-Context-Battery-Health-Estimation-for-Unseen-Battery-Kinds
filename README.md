@@ -8,7 +8,7 @@ Authors: Ziv Behar, Junbo Fu, Jørgen Rokne Dahle, Kasper Andreas Haugaard
 
 # Abstract
 
-New battery kinds enter service before their ageing tests finish, and a full laboratory ageing test can take years. We ask how short the laboratory test of a new kind can be while still letting us estimate the state of health (SoH) of its cells in service, over their whole life. We test a few lab cells of the new kind only until they reach 95% health. Their charge throughput at that point sets a clock for the new kind, and each other cell's own charges show where it is on that clock. One network, trained only on older kinds, turns the two into the cell's health. On 28 commercial cell kinds from 23 published studies (1,321 cells), each held out of training in turn, it estimated the other cells' health from 100% down to 70% within 2.0 points on the 22 kinds with charge data, against 1.9 for the best-known recent estimator [2] trained the standard way, on the same kind's cells tested until drained. The lab test took a median of 14 days. On the 6 kinds whose cells turn sharply late in life, a test that stops at 95% never sees the turn, yet below 85% health the error was 2.4 points, against 3.2 for that estimator trained on the drained cells.
+New battery kinds enter service before their ageing tests finish, and a full laboratory ageing test can take years. We ask how short the laboratory test of a new kind can be while still letting us estimate the state of health (SoH) of its cells in service, over their whole life. We test a few lab cells of the new kind only until they reach 95% health. Each cell's charge throughput divided by the lab cells' throughput at 95% health, its relative throughput, gives the new kind its own time scale, the lab cells calibrate the cell's charge quantities to the kind's health, and each other cell's own charges show where it is on that scale. One network, trained only on other kinds, turns the two into the cell's health. On 26 cell kinds from 21 published studies (1,180 cells), each held out of training in turn, it estimated the other cells' health from 100% down to 70% with a mean absolute error of 1.76 points on the 20 kinds with charge data, as low as the 2.00 of our re-implementation of Wang et al. [2] trained on the full ageing test of the same kind, and less than a third of the 6.12 of that estimator when it is given the same lab cells. The lab cells reached 95% health in a median of 12 days. On the 379 test cells that turn sharply late in life, a turn a test stopping at 95% never sees, the error was 1.5 points, against 2.0 for that estimator. The XJTU release is not used: its first recorded charges are outliers, so its charge curves do not follow its health.
 
 <p align="center"><img src="paper/figures/fig1_setting.png" width="800"/></p>
 
@@ -46,7 +46,7 @@ downloaded to `data/raw/` and standardized by `scripts/data/preprocess.py`.
 
 | Source | Kinds | Script |
 |---|---|---|
-| BatteryLife (Tan et al. 2025): CALCE, HNEI, Iowa State ILCC, Michigan formation and expansion, RWTH, SDU, Sandia, Stanford formation, Tongji, UL–Purdue, sodium-ion; XJTU from Zenodo record 21149533 | calce_cs2, calce_cx2, hnei, isu_ilcc, mich, mich_exp, rwth_sanyo, sdu, snl_nca, snl_nmc, stanford_formation, tongji1–3, ul_pur, na_ion, xjtu_all | `scripts/data/extract_batterylife.py` |
+| BatteryLife (Tan et al. 2025): CALCE, HNEI, Iowa State ILCC, Michigan formation and expansion, RWTH, Sandia, Stanford formation, Tongji, UL–Purdue, sodium-ion | calce_cs2, calce_cx2, hnei, isu_ilcc, mich, mich_exp, rwth_sanyo, snl_nca, snl_nmc, stanford_formation, tongji1–3, ul_pur, na_ion | `scripts/data/extract_batterylife.py` (BatteryLife's SDU kind is not used: it is the same 86 cells as the Shandong release; nor is XJTU, whose first recorded charges are outliers) |
 | Stroebl et al. 2024, Samsung INR21700-50E (Figshare 10.6084/m9.figshare.25975315) | samsung_50e (training only) | `scripts/data/extract_stroebl.py` |
 | Wildfeuer et al. 2023, Sony VTC5A (mediaTUM 10.14459/2023MP1713382) | sony_vtc5a | `scripts/data/extract_wildfeuer.py` |
 | Kirkaldy et al. 2022, LG M50T (Zenodo 10.5281/zenodo.7235858) | lg_m50t_imperial | `scripts/data/extract_imperial_sigr.py` |
@@ -76,7 +76,8 @@ scripts/
   run.py              hold out each kind in turn -> results/by_draw.csv
   sota_pinn.py        Wang et al. [2] trained on each kind's own cells -> results/sota_per_cell.csv
   paper_figures.py    figures 1, 2, 4-7, 9-15 and paper/figures/kinds.csv (Berkeley blue and gold)
-  example_band.py     figure 8
+  example_band.py     figure 8 (from the stored estimates of run.py)
+  knees.py            the cells that turn sharply (two-segment fit): paper/figures/knees.csv
   build_tex.py        paper/main_template.tex + results -> paper/main.tex
 results/              the results used in the paper
 paper/                main.tex, main_template.tex, neurips_2025.sty, figures/

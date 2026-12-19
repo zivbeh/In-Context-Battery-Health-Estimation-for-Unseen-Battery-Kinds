@@ -109,10 +109,19 @@ def needed_columns(methods: dict, available: list) -> list | None:
                     walk(x)
     for cfg in methods.values():
         walk(cfg)
+    cols.update(c[:-2] for c in list(cols) if c.endswith("_d"))      # a derived input needs its source column
     return [c for c in available if c in cols]
 
 
-def init(cut: float, methods: dict | None = None) -> None:
+def with_derived(f: pd.DataFrame) -> pd.DataFrame:
+    """The lab-calibrated healths as offsets from 1 (h_win -> h_win_d), 0 when the lab cells give no calibration."""
+    for c in ["h_win", "h_mid", "h_vshift", "h_cc"]:
+        if c in f and c + "_d" not in f:
+            f[c + "_d"] = np.nan_to_num(f[c].to_numpy(float) - 1.0, nan=0.0).astype("float32")
+    return f
+
+
+def init(cut: float, methods: dict | None = None, labs: dict | None = None) -> None:
     torch.set_num_threads(int(__import__("os").environ.get("TORCH_THREADS", 1)))   # one worker: give it every core
     meta = build_episodes(cut)
     path = Path(meta["folder"]) / "train.parquet"
@@ -120,7 +129,8 @@ def init(cut: float, methods: dict | None = None) -> None:
     if methods is not None:
         import pyarrow.parquet as pq
         columns = needed_columns(methods, pq.ParquetFile(path).schema.names)
-    STATE.update(meta, cut=cut, train=pd.read_parquet(path, columns=columns))
+    STATE.update(meta, cut=cut, labs=labs, post_variants=bool(__import__("os").environ.get("POST_VARIANTS")),
+                 train=with_derived(pd.read_parquet(path, columns=columns)))
 
 
 def held_kind(job: tuple) -> list[dict]:
@@ -128,21 +138,29 @@ def held_kind(job: tuple) -> list[dict]:
     groups, cut = STATE["groups"], STATE["cut"]
     pool = train_kinds or STATE["useful"]
     old = [k for k in pool if groups[k] != groups[held]]       # never a kind of the held kind's cell model
+    labs = STATE.get("labs")
+    if labs:                                                    # leave one lab out: no kind of the held kind's lab
+        old = [k for k in old if labs.get(k, k) != labs.get(held, held)]
     train = STATE["train"][STATE["train"].kind.isin(old)].reset_index(drop=True)
     fitted = {name: FITTERS[cfg["fit"]](train, cfg) for name, cfg in methods.items()}
     rows = []
     test = pickle.loads((Path(STATE["folder"]) / f"test_{held}.pkl").read_bytes())
     for (k, d), f in test.items():
-        f = f.copy()
+        f = with_derived(f.copy())
         estimates = {method: predict(f) for method, predict in fitted.items()}   # lab rows included, for self-checks
         if "is_lab" in f:
             cars = (f.is_lab == 0).to_numpy()
             f = f[cars].reset_index(drop=True)
             estimates = {m: e[cars] for m, e in estimates.items()}
         for method, estimate in estimates.items():
-            f[method] = protocol.running_min(estimate, f)
+            f[method] = np.clip(estimate, 0.3, 1.0)       # no running minimum: it held low estimates and biased them low
+            if STATE.get("post_variants"):                 # the same estimates without, or with a smoothed, minimum
+                f[method + "_raw"] = np.clip(estimate, 0.3, 1.0)
+                f[method + "_smooth"] = protocol.smoothed_min(estimate, f)
         scored = f[f.health >= protocol.LOWEST_HEALTH]
-        rows += [dict(r, kind=held, k=k, draw=d) for r in protocol.band_errors(scored, list(methods), cut)]
+        scored_methods = list(methods) + ([m + v for m in methods for v in ("_raw", "_smooth")]
+                                          if STATE.get("post_variants") else [])
+        rows += [dict(r, kind=held, k=k, draw=d) for r in protocol.band_errors(scored, scored_methods, cut)]
         for lo, hi in [("sc_q10", "sc_q90"), ("sc_q25", "sc_q75"), ("band_10", "band_90"), ("band_25", "band_75")]:
             if lo in f and hi in f:
                 inside = ((scored.health >= scored[lo]) & (scored.health <= scored[hi])).groupby(
@@ -183,13 +201,15 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--only", nargs="*", help="hold out only these kinds (default: every useful kind)")
     parser.add_argument("--train-kinds", nargs="*", help="train only on these kinds (default: every useful kind)")
+    parser.add_argument("--labs", help="json kind -> lab: also leave out every kind of the held kind's lab")
     args = parser.parse_args()
     methods = json.loads(Path(args.methods).read_text())
     episodes = build_episodes(args.cut)
     held = args.only or episodes["useful"]
     print(f"{len(held)} held kinds: {' '.join(held)}", flush=True)
     rows = []
-    with ProcessPoolExecutor(args.workers, initializer=init, initargs=(args.cut, methods)) as pool:
+    labs = json.loads(Path(args.labs).read_text()) if args.labs else None
+    with ProcessPoolExecutor(args.workers, initializer=init, initargs=(args.cut, methods, labs)) as pool:
         for r in pool.map(held_kind, [(h, methods, args.train_kinds) for h in held]):
             rows += r
             print("  done", r[0]["kind"] if r else "(none)", flush=True)

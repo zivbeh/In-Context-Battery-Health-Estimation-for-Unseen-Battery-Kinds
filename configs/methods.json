@@ -5,6 +5,25 @@
   "inputs": [
    "u",
    "u_ctx_cv",
+   "has_curves",
+   "h_win_d",
+   "h_mid_d",
+   "h_vshift_d",
+   "h_cc_d"
+  ],
+  "fill_missing": true,
+  "ensemble": 3,
+  "batch": 4096,
+  "max_steps": 8000,
+  "eval_every": 100,
+  "patience": 10
+ },
+ "no_lab_calibration": {
+  "fit": "sequence",
+  "arch": "gru",
+  "inputs": [
+   "u",
+   "u_ctx_cv",
    "has_curves"
   ],
   "fill_missing": true,
@@ -13,5 +32,59 @@
   "max_steps": 8000,
   "eval_every": 100,
   "patience": 10
+ },
+ "charges_only": {
+  "fit": "sequence",
+  "arch": "gru",
+  "inputs": [
+   "has_curves"
+  ],
+  "fill_missing": true,
+  "ensemble": 3,
+  "batch": 4096,
+  "max_steps": 8000,
+  "eval_every": 100,
+  "patience": 10
+ },
+ "no_usage_clock": {
+  "fit": "sequence",
+  "arch": "gru",
+  "inputs": [
+   "u",
+   "has_curves"
+  ],
+  "fill_missing": true,
+  "ensemble": 3,
+  "batch": 4096,
+  "max_steps": 8000,
+  "eval_every": 100,
+  "patience": 10
+ },
+ "clock_only": {
+  "fit": "mlp",
+  "inputs": [
+   "u",
+   "u_ctx_cv"
+  ],
+  "ensemble": 3,
+  "batch": 4096,
+  "steps": 4000
+ },
+ "clock_lookup": {
+  "fit": "scaled_clock",
+  "across": "median"
+ },
+ "window_ratio": {
+  "fit": "column",
+  "column": "c_win"
+ },
+ "window_lab_fit": {
+  "fit": "column",
+  "column": "h_win"
+ },
+ "q32_ratio": {
+  "fit": "column",
+  "column": "c_q32",
+  "offset": 1.0
  }
 }

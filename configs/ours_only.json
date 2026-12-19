@@ -1,0 +1,21 @@
+{
+ "ours": {
+  "fit": "sequence",
+  "arch": "gru",
+  "inputs": [
+   "u",
+   "u_ctx_cv",
+   "has_curves",
+   "h_win_d",
+   "h_mid_d",
+   "h_vshift_d",
+   "h_cc_d"
+  ],
+  "fill_missing": true,
+  "ensemble": 3,
+  "batch": 4096,
+  "max_steps": 8000,
+  "eval_every": 100,
+  "patience": 10
+ }
+}

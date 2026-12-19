@@ -1,0 +1,131 @@
+{
+ "cut": 0.95,
+ "only": [
+  "calce_cs2",
+  "calce_cx2",
+  "cmu",
+  "hnei",
+  "isu_ilcc",
+  "kit",
+  "lg_m50t_imperial",
+  "lg_mj1_tum",
+  "lishen_lr1865sz_sdu",
+  "mich",
+  "mich_exp",
+  "na_ion",
+  "nasa",
+  "rwth_sanyo",
+  "samsung_25r",
+  "samsung_30q",
+  "snl_nca",
+  "snl_nmc",
+  "sony_vtc5a",
+  "sony_vtc6_snu",
+  "stanford_formation",
+  "stanford_nca",
+  "tongji1",
+  "tongji2",
+  "tongji3",
+  "ul_pur"
+ ],
+ "train_kinds": [
+  "calce_cs2",
+  "calce_cx2",
+  "cmu",
+  "hnei",
+  "isu_ilcc",
+  "kit",
+  "lg_m50t_imperial",
+  "lg_mj1_tum",
+  "lishen_lr1865sz_sdu",
+  "mich",
+  "mich_exp",
+  "na_ion",
+  "nasa",
+  "rwth_sanyo",
+  "samsung_25r",
+  "samsung_30q",
+  "snl_nca",
+  "snl_nmc",
+  "sony_vtc5a",
+  "sony_vtc6_snu",
+  "stanford_formation",
+  "stanford_nca",
+  "tongji1",
+  "tongji2",
+  "tongji3",
+  "ul_pur",
+  "samsung_50e"
+ ],
+ "methods": {
+  "ours": {
+   "fit": "sequence",
+   "arch": "gru",
+   "inputs": [
+    "u",
+    "u_ctx_cv",
+    "has_curves"
+   ],
+   "fill_missing": true,
+   "ensemble": 3,
+   "batch": 4096,
+   "max_steps": 8000,
+   "eval_every": 100,
+   "patience": 10
+  },
+  "charges_only": {
+   "fit": "sequence",
+   "arch": "gru",
+   "inputs": [
+    "has_curves"
+   ],
+   "fill_missing": true,
+   "ensemble": 3,
+   "batch": 4096,
+   "max_steps": 8000,
+   "eval_every": 100,
+   "patience": 10
+  },
+  "no_usage_clock": {
+   "fit": "sequence",
+   "arch": "gru",
+   "inputs": [
+    "u",
+    "has_curves"
+   ],
+   "fill_missing": true,
+   "ensemble": 3,
+   "batch": 4096,
+   "max_steps": 8000,
+   "eval_every": 100,
+   "patience": 10
+  },
+  "clock_only": {
+   "fit": "mlp",
+   "inputs": [
+    "u",
+    "u_ctx_cv"
+   ],
+   "ensemble": 3,
+   "batch": 4096,
+   "steps": 4000
+  },
+  "clock_lookup": {
+   "fit": "scaled_clock",
+   "across": "median"
+  },
+  "window_ratio": {
+   "fit": "column",
+   "column": "c_win"
+  },
+  "window_lab_fit": {
+   "fit": "column",
+   "column": "h_win"
+  },
+  "q32_ratio": {
+   "fit": "column",
+   "column": "c_q32",
+   "offset": 1.0
+  }
+ }
+}

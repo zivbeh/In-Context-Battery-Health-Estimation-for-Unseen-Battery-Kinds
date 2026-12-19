@@ -23,6 +23,8 @@
 \usepackage{textcomp}
 \usepackage[font={small,it}]{caption}   % captions in italics, "Figure N: (a) ...; (b) ..."
 \usepackage{float}
+\usepackage{placeins}
+\raggedbottom
 \captionsetup[table]{position=above, skip=4pt}
 
 \definecolor{berkeleyblue}{HTML}{002676}
@@ -53,45 +55,45 @@
 \begin{center}\small \url{https://github.com/zivbeh/In-Context-Battery-Health-Estimation-for-Unseen-Battery-Kinds}\end{center}
 
 \begin{abstract}
-New battery kinds enter service before their ageing tests finish, as a full laboratory ageing test can take years, so no estimator of their state of health (SoH) can be trained on them in time. We demonstrate, for the first time, the estimation of the SoH of every cell of a new lithium-ion battery kind over its whole life, from 100\% down to 70\%, with a laboratory test that stops as soon as a few cells of that kind reach 95\% health. Three advancements over the state of the art, in order of importance: (1) a dataset of 28 commercial cell kinds from 23 published studies (1,321 cells), brought to one format with the charge and discharge curves at every capacity measurement; (2) a lab clock, i.e., each cell's charge throughput divided by the throughput at which the lab cells reached 95\% health, which gives the new kind its own time scale; and (3) one network, trained only on older kinds, that reads each cell's own charges to estimate its health. With each kind held out of training in turn, the mean absolute error (MAE) is 2.0 health points on the 22 kinds with charge data, against 1.9 for the best-known recent estimator [2] trained on the full ageing test of the same kind, while our lab test takes a median of only 14 days. On the 6 kinds whose cells turn sharply late in life, a turn that a test stopping at 95\% never sees, the MAE below 85\% health is 2.4 points, against 3.2 for that estimator. As such, a short lab test can be enough to release a new battery kind with an SoH estimate for every one of its cells.
+New battery kinds enter service before their ageing tests finish, so no estimator of their state of health (SoH) can be trained on them in time. We demonstrate, for the first time, the estimation of the SoH of every cell of a new battery kind over its whole life, from 100\% down to 70\%, with a laboratory test that stops as soon as a few cells of that kind reach 95\% health, without adapting the network to the kind, on each of 26 kinds held out in turn. Three advancements over the state of the art, in order of importance: (1) a dataset of 26 cell kinds from 21 published studies (1,180 cells), brought to one format with the charge and discharge curves at every capacity measurement; (2) a short lab test that gives the new kind its own time scale, through the relative throughput, i.e., each cell's charge throughput divided by the throughput at which the lab cells reached 95\% health, and its own charge scale, through charge quantities calibrated to health on the lab cells; and (3) one network, trained only on other kinds, that reads each cell's own charges to estimate its health. The mean absolute error (MAE) is 1.76 health points on the 20 kinds with charge data, against 2.00 for our re-implementation of a recent physics-informed estimator [1] trained on the full ageing test of the same kind, while the lab cells reach 95\% health in a median of only 12 days across kinds, a seventh of the full ageing test, and one lab cell is enough (1.93 points). On the 379 test cells that turn sharply late in life, in whichever kind they occur, a turn that a lab test stopping at 95\% never sees, the MAE over their whole life, averaged over kinds, is 1.50 points, comparable to the 2.04 of that estimator. As such, a short lab test can be enough to release a new battery kind with an SoH estimate for every one of its cells.
 \end{abstract}
 
 \section{Background and state of the art}
 
-Lithium-ion batteries now carry much of road transport and a growing share of grid storage: electric car sales exceeded 20 million in 2025, one in four new cars sold worldwide [16]. Each battery loses capacity with use, and its SoH, the present capacity as a fraction of a reference capacity, sets the vehicle's real range and the safety margins of its battery management system (BMS). SoH also drives the decisions later in a battery's life, such as replacement planning, warranty claims, the value of a used vehicle and whether a pack is repurposed for stationary storage or recycled. Since August 2024, the EU Batteries Regulation has required the BMS of electric-vehicle, light-transport and stationary batteries to hold up-to-date data for determining SoH [17].
+Lithium-ion batteries now carry much of road transport and a growing share of grid storage: electric car sales exceeded 20 million in 2025, one in four new cars sold worldwide [2]. Each battery loses capacity with use, and its SoH, the present capacity as a fraction of a reference capacity, sets the vehicle's real range and the safety margins of its battery management system (BMS). SoH also drives the decisions later in a battery's life, such as replacement planning, warranty claims, the value of a used vehicle and whether a pack is repurposed for stationary storage or recycled. Since August 2024, the EU Batteries Regulation has required the BMS of electric-vehicle, light-transport and stationary batteries to hold up-to-date data for determining SoH [3].
 
-\textbf{Estimating health in service.} The reference measurement, a full discharge of the cell under a fixed protocol, takes hours and takes the system out of use. In service, on the other hand, a battery produces only current and voltage from partial, irregular use, and the same voltage response may come from a larger load, a different state of charge or an older cell [25]. Data-driven estimators therefore compare cells during a repeatable part of their operation: Lanubile et al. [1] estimate capacity from the energy delivered during charge and discharge, with less than 1.6\% absolute percentage error on the fifth of five LG M50T cells; Wang et al. [2] use features measured just before full charge, with 0.87\% mean absolute percentage error over 387 cells from four datasets; and Che et al. [4] reach 1.35 points from partial charging in a 236-cell cohort. However, all of them are trained on labelled ageing data of the kind they are tested on, and for a new cell design such data can take years to collect, as even accelerated lab ageing tests can take 1--3 years [20]. As such, new cell designs can enter service before enough labelled ageing data are available to fit an SoH estimator for them [11].
+\textbf{Estimating health in service.} The reference measurement, a full discharge of the cell under a fixed protocol, takes hours and takes the system out of use. In service, on the other hand, a battery produces only current and voltage, and the same voltage response may come from a larger load, a different state of charge or an older cell [4]. Data-driven estimators therefore compare cells during a repeatable part of their operation [5]: Lanubile et al. [6] estimate capacity from the energy delivered during charge and discharge, with less than 1.6\% absolute percentage error on the fifth of five LG M50T cells; Wang et al. [1] use features measured just before full charge, with 0.87\% mean absolute percentage error over 387 cells from four datasets; and Che et al. [7] reach an MAE of 1.35 points from partial charging in a 236-cell cohort. However, all of them are trained on labelled ageing data of the kind they are tested on, and such a test runs until the cells have lost a fifth or more of their capacity, which can take well over a year [8]. As such, new cell designs can enter service before enough labelled ageing data are available to fit an SoH estimator for them [9].
 
-\textbf{Transfer to a new cell kind.} Holding out a cell leaves open the possibility that the model has already seen its design and operating protocol. Feng et al. [10] update the model weights as unlabelled data arrive from a new battery kind, with an adapted MAE of 1.28--1.52 points on three target datasets and 7.95 on the fourth, and Sun et al. [11] fine-tune a time-series foundation model on cycling records from 143 batteries. Both, however, need the target kind's ageing data, labelled or not.
+\textbf{Transfer to a new cell kind.} Holding out a cell leaves open the possibility that the model has already seen its design and operating protocol. Ma et al. [10] transfer a network across 77 discharge protocols of one commercial cell from its 30 most recent cycles, while the cell design stays the same. Feng et al. [11] update the model weights as unlabelled data arrive from a new battery kind, with an adapted MAE of 1.28--1.52 points on three target datasets and 7.95 on the fourth; Lu et al. [12] adapt a swarm of networks to unlabelled partial charges of 65 cells from five manufacturers, with an error below 3 points on 89\% of the readings; and Sun et al. [9] fine-tune a time-series foundation model on cycling records from 143 batteries. All of them, however, need the target kind's ageing data, labelled or not, and adapt the network to each target kind, while a network that is applied unchanged to every new kind needs only that kind's time scale.
 
-\textbf{Shortening the lab test.} Lab ageing tests are slow because a cell must be cycled until it loses capacity. Severson et al. [23] predict the cycle life of 124 commercial LFP cells from their first 100 cycles with 9.1\% test error, and Attia et al. [24] use such early predictions to cut a search over fast-charging protocols from more than 500 days to 16. Both forecast how long the tested cells of one kind will last, not the present health of its other cells.
+\textbf{Shortening the lab test.} Lab ageing tests are slow because a cell must be cycled until it loses capacity. Severson et al. [13] predict the cycle life of 124 commercial LFP cells from their first 100 cycles with 9.1\% test error, and Attia et al. [8] use such early predictions to cut a search over fast-charging protocols from more than 500 days to 16. Both forecast how long the tested cells of one kind will last, not the present health of its other cells.
 
-\textbf{Cells that turn sharply.} Many cells lose capacity slowly for hundreds of cycles and then turn sharply, through lithium plating, loss of active material, electrolyte depletion and resistance growth that drives the cell into its voltage limits [30]. Fermín-Cueto et al. [31] identify the turn and predict it from a cell's own capacity history. Since cells of one kind turn at different times depending on how they are used, a lab test of a few cells that stops at 95\% cannot show when each cell will turn.
+\textbf{Cells that turn sharply.} Many cells lose capacity slowly for hundreds of cycles and then turn sharply, through lithium plating, loss of active material, electrolyte depletion and resistance growth that drives the cell into its voltage limits [14]. The turn, or knee, is found by fitting two straight lines to a cell's capacity history [15, 16]. Since cells of one kind turn at different times depending on how they are used, a lab test of a few cells that stops at 95\% cannot show when each cell will turn.
 
-Here, we ask \textbf{how short the laboratory test of a new battery kind can be while still letting us estimate the health of every one of its cells over its whole life} (Table~\ref{tab:prior}). A kind is one cell design and chemistry, such as the LG M50T 21700. The lab tests a few cells of the new kind, the lab cells, only until their health falls to 95\%. The other cells of that kind, the test cells, have no health labels and record only the charge they pass and the curves of their charges, as a BMS records them (Figures~\ref{fig:setting} and \ref{fig:method}). A network trained on the full lives of older kinds then combines how far each test cell has worn relative to the lab cells with how its charges have changed since it was new, including late in life, when many cells turn sharply and lose capacity several times faster than before [30]. Our contributions, in order of importance, are:
+Here, we ask \textbf{how short the laboratory test of a new battery kind can be while still letting us estimate the health of every one of its cells over its whole life} (Table~\ref{tab:prior}). A kind is one cell design and chemistry, such as the LG M50T 21700. The lab tests a few cells of the new kind, the lab cells, only until their health falls to 95\%. The other cells of that kind, the test cells, have no health labels and record only the charge they pass and the curves of their full charges, of the kind a BMS logs (Figures~\ref{fig:setting} and \ref{fig:method}). A network trained on the full lives of other kinds then combines how far each test cell has worn relative to the lab cells with how its charges have changed since it was new, including late in life, when many cells turn sharply and lose capacity several times faster than before [14]. Our contributions, in order of importance, are:
 
 \begin{enumerate}
-\item \textbf{A dataset of 28 commercial cell kinds} from 23 published studies (1,321 cells), brought to one format with the charge and discharge curves at every capacity measurement, on which each kind can be held out of training in turn.
-\item \textbf{A short lab test with a lab clock.} A lab test that stops when a few cells reach 95\% health, a median of 14 days, gives the new kind its own time scale: each cell's charge throughput divided by the throughput at which the lab cells reached 95\% health.
-\item \textbf{One network for every new kind.} Trained only on older kinds, it reads each cell's own charges and reaches an MAE of 2.0 health points on the 22 kinds with charge data, against 1.9 for Wang et al. [2] trained on the full ageing test of the same kind, and 2.4 against 3.2 below 85\% health on the 6 kinds whose cells turn sharply.
+\item \textbf{A dataset of 26 cell kinds} from 21 published studies (1,180 cells), brought to one format with the charge and discharge curves at every capacity measurement, on which each kind can be held out of training in turn.
+\item \textbf{A short lab test that scales the new kind.} A lab test that stops when its cells reach 95\% health, a median of 12 days across kinds, gives the new kind its own time scale, the relative throughput, i.e., each cell's charge throughput divided by the throughput at which the lab cells reached 95\% health, and its own charge scale, i.e., how fast its charge quantities fall with its health.
+\item \textbf{One network for every new kind.} Trained only on other kinds, it reads each cell's own charges and reaches an MAE of 1.76 health points on the 20 kinds with charge data, against 2.00 for Wang et al. [1] trained on the full ageing test of the same kind, and 1.50 against 2.04 on the test cells that turn sharply, the difference within the uncertainty.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Closest prior work. Unseen battery kind: the tested kind was not used for training; ageing required of same-kind cells: how long cells of the tested kind must be aged in a lab before the method can be used. Errors are as reported by each study and are not directly comparable, since datasets and error measures differ. *A forecast of cycle life, not of present health. \textsuperscript{\dag}Mean over four new kinds: 1.28 to 1.52 points on three, 7.95 on the fourth.}
+\caption{Closest prior work on SoH estimation. Unseen battery kind: the tested kind was not used for training; ageing required of same-kind cells: how long cells of the tested kind must be aged before the method can be used; knees: whether the tested cells include cells that turn sharply late in life (for [1] and [11], their XJTU and CALCE CS2 cells, which turn sharply in our analysis; n.r.: not reported). *Its transfer experiments fine-tune on labelled cells of the target kind. SoH errors are as reported by each study and are not directly comparable, since datasets and error measures differ. \textsuperscript{\dag}Mean over four new kinds: 1.28 to 1.52 points on three, 7.95 on the fourth. \textsuperscript{\ddag}Unlabelled data of the target cells as they age, to which the network is adapted. This work: mean over the 20 kinds with charge data and over $k$ = 1, 2, 4 and 8 lab cells.}
 \label{tab:prior}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccc>{\raggedright\arraybackslash}Xc}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccc>{\raggedright\arraybackslash}p{3.6cm}cc}
 \toprule
-\textbf{Study} & \begin{tabular}[t]{@{}c@{}}\textbf{Unseen}\\\textbf{battery}\\\textbf{kind}\end{tabular} & \textbf{Kinds} & \textbf{Cells} & \textbf{Ageing required of same-kind cells} & \textbf{Error} \\
+\textbf{Study} & \begin{tabular}[t]{@{}c@{}}\textbf{Unseen}\\\textbf{battery}\\\textbf{kind}\end{tabular} & \textbf{Kinds} & \textbf{Cells} & \textbf{Ageing required of same-kind cells} & \textbf{Knees} & \textbf{SoH error} \\
 \midrule
-Wang et al. [2] & \ding{55} & 4 & 387 & Full life & 0.87\% relative \\
-Che et al. [4] & \ding{55} & 2 & 236 & Full life & 1.35 points \\
-Lanubile et al. [1] & \ding{55} & 1 & 5 & Full life & \textless{} 1.60 points \\
-Feng et al. [10] & \ding{51} & 4 & -- & Full life (unlabelled) & 3.03 points\textsuperscript{\dag} \\
-Severson et al. [23] & \ding{55} & 1 & 124 & First 100 cycles & 9.1\% of cycle life* \\
-This work & \ding{51} & 28 & 1,321 & Until 95\% health (median 14 days) & 2.1 points \\
+Wang et al. [1] & \ding{55}\textsuperscript{*} & 5 & 387 & Full life & \ding{51} & 0.87\% MAPE \\
+Che et al. [7] & \ding{55} & 1 & 236 & Full life & n.r. & 1.35 points MAE \\
+Lanubile et al. [6] & \ding{55} & 1 & 5 & Full life & \ding{55} & \textless{} 1.6\% APE \\
+Feng et al. [11] & \ding{51} & 4 & -- & Full life (unlabelled)\textsuperscript{\ddag} & \ding{51} & 3.03 points MAE\textsuperscript{\dag} \\
+Lu et al. [12] & \ding{51} & 5 & 65 & Full life (unlabelled)\textsuperscript{\ddag} & n.r. & \textless{} 3 points on 89\% \\
+This work & \ding{51} & 26 & 1,180 & Until 95\% health (median 12 days) & \ding{51} & 1.76 points MAE \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -100,11 +102,222 @@ This work & \ding{51} & 28 & 1,321 & Until 95\% health (median 14 days) & 2.1 po
 
 \subsection{Overview}
 
-Figure~\ref{fig:setting} shows the two inputs on one kind, and Figure~\ref{fig:method} the method as a whole. The lab path (gold) turns a few lab cells of the new kind, tested only until 95\% health, into the new kind's lab clock (Section~\ref{sec:clock}). The test-cell path (blue) turns each test cell's own full charges into seven charge quantities at eight points of its life (Section~\ref{sec:charges}). A gated recurrent unit (GRU) [36] reads the charge quantities, and a multilayer perceptron (MLP) combines what it reads with the lab clock and the usage-adjusted clock into the cell's health. The network is trained only on old kinds, each of which plays the new kind in turn (dashed), and is then applied unchanged to the held-out kind.
+Figure~\ref{fig:setting} shows the two inputs on one kind, and Figure~\ref{fig:method} the method as a whole. The lab path (gold) uses a few lab cells of the new kind, tested only until 95\% health, to give the new kind its relative throughput (Section~\ref{sec:clock}) and to calibrate four charge quantities to its health (Section~\ref{sec:calib}). The test-cell path (blue) turns each test cell's own full charges into seven charge quantities at eight points of its life (Section~\ref{sec:charges}). A gated recurrent unit (GRU) [17] reads the charge quantities, and a multilayer perceptron (MLP) combines what it reads with the relative throughput, the usage-adjusted relative throughput and the lab-calibrated healths into the cell's health. The network is trained only on old kinds, each of which plays the new kind in turn, and is then applied unchanged to the held-out kind. Table~\ref{tab:terms} in Appendix~\ref{app:terms} defines the terms used in the paper.
 
-Table~\ref{tab:terms} defines the terms used in the rest of the paper.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_setting.pdf}
+\caption{The two inputs, shown on the Michigan pouch cells: (a) four lab cells (gold) are tested only until their health falls below 95\%, so the lab test sees only the grey band above 95\%, while every other cell (grey) is a test cell without labels; (b) one test cell's charge curves from the start of each recorded charge, from new (gold) to 70\% health (blue).}
+\label{fig:setting}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig9_method.pdf}
+\caption{The method. Lab path (gold): the new kind's lab cells, tested only until 95\% health, set its time scale, which turns the test cell's throughput $Q$ and usage $\mathbf{z}$ into the relative throughputs $u$ and $u'$ (Section~\ref{sec:clock}), and its charge scale, four lines that turn quantities $x$ of the test cell's latest full charge into lab-calibrated healths (Section~\ref{sec:calib}). Test-cell path (blue): the test cell's full charges become seven charge quantities at eight points of its life (Section~\ref{sec:charges}), read by a GRU. An MLP combines the GRU's state, the lab path's six numbers and a flag for kinds without charge curves into the cell's health; right: one Michigan test cell, the estimate (blue) against the measured health (black), which the method never sees. The network is trained on the old kinds only.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Datasets and splits}
+
+A total of 1,180 cells of 26 kinds from 21 published studies [18--38] have been brought to one format: every capacity measurement, the charge passed and the time elapsed up to it, and the charge and discharge curves recorded at it, resampled to 40 voltages spaced evenly from the cell's lower to its upper voltage limit. The kinds range from 6 to 181 cells; 20 of them have charge or discharge curves and 6 only capacity measurements (Figure~\ref{fig:dataset}a in Appendix~\ref{app:data}). Most are commercial NMC or NCA lithium-ion cells (Figure~\ref{fig:dataset}b), with research pouch cells from formation and expansion studies and one sodium-ion kind, and the full ageing test of a kind runs a median of 7 times as long as its lab test (Figure~\ref{fig:dataset}c). Of the 26 kinds, 11 come from studies outside the BatteryLife collection [18], and Table~\ref{tab:kinds} in Appendix~\ref{app:data} lists every kind and its source.
+
+All cells were tested in laboratories, since no dataset of cars in service with reference health measurements could be obtained. As such, unlabelled lab cells stand in for cars in service: their capacity tests are hidden from the method, which sees only their charge throughput and their charges. Each kind is held out in turn. From it, $k$ lab cells ($k \in \{1, 2, 4, 8\}$) are drawn five times and labelled until their health first falls below 95\%, while every other cell of the kind is a test cell; kinds with fewer than nine cells are scored for $k \le 4$ only, and their mean is taken over those $k$. All kinds of a different cell design are old kinds, labelled over their whole life, and are the only data used to train the network. Kinds that share a cell model are never old kinds for each other: the Sony VTC6 of two studies and the Panasonic NCR18650B of two studies are each held out together. The XJTU release [1] was left out of the dataset: its first recorded charges are outliers, so that its window charge does not follow its health (correlation 0.08 within a cell, against 0.98 to 0.99 for the other kinds), and its charge curves cannot serve as inputs.
+
+
+\subsection{Reference health and cells that turn sharply}
+\label{sec:health}
+
+Health is a cell's measured capacity over its highest measured capacity, cleaned of outliers and of break-in readings (Appendix~\ref{app:method}). It is the reference used to score the estimates; the method's inputs do not use it.
+
+A cell turns sharply when its health from 100\% to 70\% against throughput, fitted by least squares with two continuous straight segments [15, 16], the break tried at every reading with at least three readings on each side, falls at least twice as fast after the break as before, with the break above 72\% health. Of the 986 cells that reach 85\%, i.e., whose record runs far enough past the lab cut to show a turn, 423 turn sharply; 379 of them are test cells of kinds with charge data, scored by both methods. A kind turns sharply when at least half of its cells do; 7 kinds do so, while 14 kinds with charge data contain some cells that turn sharply.
+
+\subsection{Relative throughput}
+\label{sec:clock}
+
+At each reading, the test cell's health is estimated from everything recorded up to then. The lab cells set the new kind's time scale: their median charge throughput when they first fall below 95\% health, $\tilde{Q}_{95}$ (Figure~\ref{fig:setting}a). The relative throughput of a test cell with throughput $Q$ is
+\begin{equation}
+u = Q / \tilde{Q}_{95}.
+\end{equation}
+At $u = 1$, the cell has passed as much charge as the lab cells had when they reached 95\%; at $u = 2$, twice as much. It measures how far along its life a cell is in units set by the lab test, instead of in cycles or days, which differ by orders of magnitude between kinds. Cells used harder than the lab cells age faster, so a second, usage-adjusted relative throughput $u' = Q / \hat{Q}_{95}(\mathbf{z})$ divides the throughput instead by the throughput at which the lab cells would have reached 95\% under the cell's own usage so far, $\mathbf{z}$ = (log discharge rate, log charge rate, temperature, log depth of discharge), each averaged over the cell's record up to the reading. $\log \hat{Q}_{95}(\mathbf{z}) = \log \tilde{Q}_{95} + \boldsymbol{\beta}^{\top}\tilde{\mathbf{z}}$, where $\tilde{\mathbf{z}}$ is $\mathbf{z}$ standardised over the lab cells and $\boldsymbol{\beta}$ is a ridge regression fitted on the lab cells, with the penalty chosen by leaving one lab cell out; with fewer than four lab cells, $u' = u$. Figure~\ref{fig:clock} in Appendix~\ref{app:method} shows the kinds against throughput and against relative throughput.
+
+
+\subsection{Charge quantities}
+\label{sec:charges}
+
+Each of the cell's full charges is compared with its first full charges, i.e., its first full charge with those of the next four that agree with it within 2\%. Let $q(V)$ be the charge taken by voltage $V$, $q_0$ the same when new, $C_0$ the charge of a full charge when new, and $V_{20\%}$, $V_{50\%}$, $V_{80\%}$ the voltages at which the cell had taken 20\%, 50\% and 80\% of $C_0$ when new. The seven quantities are:
+\begin{enumerate}
+\item the window charge, $[q(V_{80\%}) - q(V_{20\%})]/0.6\,C_0$;
+\item the half-charge voltage, the rise of the voltage at which the cell reaches $C_0/2$, over the width of the voltage window;
+\item the constant-current share, the share of a charge taken before the top voltage, minus the same when new;
+\item the mid-window charge, taken between the 16th and the 32nd of 40 grid voltages $v_1, \dots, v_{40}$ across the window, over the same when new;
+\item[5--7.] the charge by $v_8$, $v_{20}$ and $v_{32}$, $[q(v_j) - q_0(v_j)]/C_0$ for $j$ = 8, 20 and 32.
+\end{enumerate}
+A charge counts as a full charge if it returns at least 90\% of the charge removed before it, and where a study released only discharge curves, the same quantities are taken from the discharge curve. At each reading with throughput $Q$, the quantities of the latest full charge by throughput $Q/8, 2Q/8, \dots, Q$ form an $8 \times 7$ input. Figure~\ref{fig:charges} in Appendix~\ref{app:method} shows the seven quantities on one test cell.
+
+
+\subsection{Lab-calibrated charges}
+\label{sec:calib}
+
+The relative throughput gives the new kind its time scale; the lab cells also give it its charge scale. The same loss of capacity moves a charge quantity by different amounts in different kinds: on some kinds, the window charge falls faster than the capacity, on others slower. For four of the quantities $x$, i.e., the window charge, the mid-window charge, the half-charge voltage and the constant-current share, a line through the as-new point,
+\begin{equation}
+h - 1 = b\,(x - x_{\mathrm{new}}),
+\end{equation}
+is fitted by least squares to the health $h$ of the lab cells against the quantity, over their full charges up to 95\% health, where $x_{\mathrm{new}}$ is the quantity's value when new (1 for the two charges, 0 for the other two). Applied to the test cell's latest full charge, each line gives a lab-calibrated health $1 + b\,(x - x_{\mathrm{new}})$, clipped to 30\% to 110\%. The network receives the four as offsets from 100\%, set to 0 where the lab cells have no charge curves or show no change in the quantity, and learns from the old kinds how far to trust them past 95\%.
+
+\subsection{Network and state-of-the-art estimator}
+
+A GRU with 16 units reads the $8 \times 7$ charge input. Its final state, the two relative throughputs $u$ and $u'$, the four lab-calibrated healths, each as its offset from 100\%, and a flag that is 0 for the kinds without charge curves (whose charge input is then 0) pass through an MLP with two hidden layers of 32 units and rectified linear units, whose output $\hat{h}_t$ is the cell's health at reading $t$. One network of 3,057 parameters, about 12,000 multiply--accumulate operations per estimate, serves every kind, small enough for a BMS. Three networks with different seeds are averaged, and the estimate is used as it is, with no smoothing over time.
+
+For comparison, the physics-informed estimator of Wang et al. [1] has been re-implemented from the authors' code (Appendix~\ref{app:method}). It is trained the standard way, on the full ageing test of a kind's own cells: the cells are split into five groups, and each group is tested with the estimator trained on the other four.
+
+\subsection{Training and scoring}
+
+For training, each old kind in turn plays the new kind: lab cells are drawn from it eight times for each $k$, with at most 1,000 labelled readings per draw. Batches of 4,096 readings hold an equal share of every old kind, and the network is trained with Adam (learning rate 10$^{-3}$, weight decay 10$^{-4}$) on a Huber loss with a threshold of $\delta$ = 2 health points. A fifth of the old kinds is held out for validation: its loss is checked every 100 updates, training stops after 10 checks without improvement, and the network from the best check is kept. The held-out kind is never used for training or for choosing a network (Table~\ref{tab:train} in Appendix~\ref{app:train}).
+
+The error is the mean absolute error (MAE) in health points over a test cell's labelled readings from 100\% down to 70\%. It is averaged within each cell, then over cells, then over the five draws of lab cells and over $k$, and each kind counts equally in the average over kinds: the question is how well a new kind is served, and since the kinds range from 6 to 181 cells, an average over cells would mostly measure the few largest kinds. The error below 85\% health, where cells turn sharply, is reported as well. Confidence intervals are bootstrapped over kinds.
+
+\section{Experimental results}
+
+\subsection{Accuracy against the full ageing test}
+\label{sec:sota}
+
+Estimators of the state of the art, such as that of Wang et al. [1], can be used on a new kind only once its full ageing test is done, since they are trained on labelled readings of the kind's own cells over their whole life. Their accuracy at that point is therefore the reference that a short lab test should reach, although the two settings differ: Wang et al. [1] is trained on the full ageing test of the kind's other cells, with every label, while our network is trained on other kinds and sees lab cells of the kind only until 95\% health. Trained on the full ageing test, the estimator of Wang et al. [1] reaches an MAE of 2.00 points from 100\% to 70\% health on the 20 kinds with charge or discharge curves. With the short lab test instead, our network reaches 1.76 on the same kinds, a paired difference of $-$0.23 points whose 95\% confidence interval, $-$0.8 to 0.4, includes zero, so that, at 95\% confidence, the network with the short lab test is at most 0.4 points less accurate than this estimator with the full ageing test, and it is more accurate on 12 of them (Table~\ref{tab:main}, Figure~\ref{fig:bykind}). Scored on the same 880 test cells, i.e., each kind averaged over the cells that both methods score in any draw of lab cells, the two reach 1.75 and 2.00 points, and below 85\% health, 2.55 and 3.04 (Table~\ref{tab:main}; per band in Figure~\ref{fig:health}b in Appendix~\ref{app:results}). On the 6 kinds with capacity measurements only, whose releases hold no full charge curves at their capacity measurements, where the network sees the relative throughputs alone, its MAE is 2.4 points. With a single lab cell, the MAE is 1.93 points (Appendix~\ref{app:results}). All other results are on the 20 kinds with charge data. Table~\ref{tab:perkind} in Appendix~\ref{app:errors} lists every kind.
 
 \begin{table}[t]
+\centering
+\caption{MAE (health points), mean over held-out kinds. Wang et al. [1]: trained on the full ageing test of the kind's other cells, with all their labels; this work: trained on other kinds, with lab cells of the kind tested only until 95\% health, mean over $k$ = 1, 2, 4 and 8 lab cells. Lower is better.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{llcc}
+\toprule
+\textbf{Test cells} & \textbf{Health} & \textbf{Wang et al. [1]} & \textbf{This work} \\
+\midrule
+All, 20 kinds & 100\% to 70\% & 2.00 & 1.76 \\
+All, 20 kinds & below 85\% & 3.04 & 2.55 \\
+Same 880 test cells & 100\% to 70\% & 2.00 & 1.75 \\
+Turn sharply, 379 test cells of 14 kinds & 100\% to 70\% & 2.04 & 1.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_error_by_kind.pdf}
+\caption{MAE per held-out kind, on the 20 kinds with charge data: (a) from 100\% to 70\% health; (b) below 85\% health. Gold, upper bar of each pair: Wang et al. [1] trained on the full ageing test of the kind's other cells; blue, lower bar: this work, with lab cells tested only until 95\%; red labels ($\bullet$): kinds whose cells turn sharply.}
+\label{fig:bykind}
+\end{figure}
+
+\subsection{Cells that turn sharply}
+
+Up to 95\% health, the cells of a kind look alike; afterwards they spread out, and many of them turn sharply (Figure~\ref{fig:traj}). A lab test that stops at 95\% never sees the turn. Nevertheless, on the 379 test cells that turn sharply, in whichever of 14 kinds they occur, the network's MAE averaged over those kinds is 1.50 points, against 2.04 for Wang et al. [1] trained on the full ageing test (Table~\ref{tab:main}; paired difference $-$0.54 points, 95\% confidence interval $-$1.1 to 0.07), and it is more accurate on 10 of the 14. Figure~\ref{fig:example} shows three of these test cells with the network's estimate. Results show that, on average over kinds, the estimate follows the cells through a turn that the lab test does not cover about as closely as the estimator trained on the full ageing test.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_trajectories.pdf}
+\caption{Every cell of six kinds against relative throughput, here with the median throughput at 95\% health over all cells of the kind: (a)--(c) kinds whose cells turn sharply (red); (d)--(f) other kinds (grey). The lab test sees only the grey band above the dashed line; dotted: $u = 1$.}
+\label{fig:traj}
+\end{figure}
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_example_cells.pdf}
+\caption{Three Michigan test cells that turn sharply, at the 20th, 50th and 80th percentiles of the kind's test cells ranked by their final relative throughput, estimated with four lab cells (not shown): measured health (black) and the network's estimate (blue); other cells of the kind in grey.}
+\label{fig:example}
+\end{figure}
+
+
+
+\subsection{Length of the lab test}
+
+The lab cells reach 95\% health in a median of 12 days across kinds, from 1 to 116 days depending on the kind, while the full ageing tests they replace ran a median of 86 days, and up to 653 (Figure~\ref{fig:labtime}). For a kind, the lab test is thus a median over kinds of 7 times shorter than its full ageing test, both as run in the source studies. On the 18 kinds whose cells reach 70\% health, it is a median of 6.6 times shorter than the time to 70\%, the end of the range scored here.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_lab_time.pdf}
+\caption{Days of testing per kind, median over cells on a log scale: the lab test until 95\% health (gold) against the full ageing test (pale blue); red labels ($\bullet$): kinds whose cells turn sharply.}
+\label{fig:labtime}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Answer to the research question}
+
+A lab test that stops when a few cells of a new kind reach 95\% health, a median of 12 days, has been enough to estimate the health of the kind's other cells from 100\% to 70\% with an MAE of 1.76 points on kinds the network had never seen, against 2.00 for a recent physics-informed estimator trained on the full ageing test of the same kind's cells. The lab test gives the new kind its time scale and its charge scale, each cell's own charges show where it is on those scales, and the older kinds show how health unfolds in between.
+
+\subsection{Implications for practice}
+
+A manufacturer could release a new kind after a short lab test instead of waiting for its full ageing. Since lab cells are cycled without pause, they reach a given throughput long before any cell in service. As such, we propose keeping one or two lab cells running after release, so that the lab stays ahead of the fleet: each time they pass 90\%, 85\% or 80\%, their labels extend what the lab has measured before the cells in service get there. The data needed in service, the charge throughput and the curve of each charge, come from the current and voltage that a battery management system already measures, provided that it stores the charges that start from the lower voltage limit, which could bring SoH estimates to new battery kinds in cars, stationary storage and many other possible applications from their release.
+
+\subsection{Limitations and future work}
+
+All cells were tested in laboratories, while cells in service charge partially, at varied rates and temperatures, and rest, so that calendar ageing adds to the wear that the throughput measures. Our charge quantities use windows within a full charge, so extending them to partial charges and testing on vehicles are the next steps. LFP cells keep a nearly flat charge voltage for most of a charge, which hides wear in the charge curve, and LFP kinds were not part of this study. The inputs, the network and the lab cut were developed on the same kinds that score them, with each kind held out in turn, so that kinds released after this work would test them afresh. Finally, the network estimates present health and does not forecast when a cell will turn.
+
+\section{Conclusion}
+
+We have demonstrated that a lab test that stops when a few cells of a new battery kind reach 95\% health, together with one network trained on other kinds and applied unchanged, estimates the health of the kind's other cells over their whole life, from 100\% to 70\%, with an error as low as that of an estimator trained on the full ageing test of the same kind. The relative throughput gives each new kind its time scale, the lab-calibrated charges its charge scale, and each cell's own charges carry the estimate, on average, through the late, fast part of its life. As such, a new battery kind can be released with an SoH estimate for its cells after a lab test a seventh as long as its full ageing test.
+
+\FloatBarrier
+\section*{Data and code availability}
+
+The code that downloads every public source dataset, brings it to one format and reproduces every number, table and figure of this paper is available at \url{https://github.com/zivbeh/In-Context-Battery-Health-Estimation-for-Unseen-Battery-Kinds}. Each source dataset keeps its original licence.
+
+\section*{References}
+
+\begin{references}
+\item[{[1]}] F. Wang, Z. Zhai, Z. Zhao, Y. Di, and X. Chen. Physics-informed neural network for lithium-ion battery degradation stable modeling and prognosis. \textit{Nature Communications}, 15:4332, 2024.
+\item[{[2]}] International Energy Agency. \href{https://www.iea.org/reports/global-ev-outlook-2026}{Global EV Outlook 2026}. IEA, Paris, 2026.
+\item[{[3]}] European Parliament and Council. \href{https://eur-lex.europa.eu/eli/reg/2023/1542/oj}{Regulation (EU) 2023/1542 concerning batteries and waste batteries}, Article 14 and Annex VII. \textit{Official Journal of the European Union}, 2023.
+\item[{[4]}] W. Waag, C. Fleischer, and D. U. Sauer. Critical review of the methods for monitoring of lithium-ion batteries in electric and hybrid vehicles. \textit{Journal of Power Sources}, 258:321--339, 2014.
+\item[{[5]}] D. Roman, S. Saxena, V. Robu, M. Pecht, and D. Flynn. Machine learning pipeline for battery state-of-health estimation. \textit{Nature Machine Intelligence}, 3:447--456, 2021.
+\item[{[6]}] A. Lanubile, P. Bosoni, G. Pozzato, A. Allam, M. Acquarone, and S. Onori. Domain knowledge-guided machine learning framework for state of health estimation in lithium-ion batteries. \textit{Communications Engineering}, 3:168, 2024.
+\item[{[7]}] Y. Che, V. N. Lam, J. Rhyu, J. Schaeffer, M. Kim, M. Z. Bazant, W. C. Chueh, and R. D. Braatz. Diagnostic-free onboard battery health assessment. arXiv:2503.07383, 2025.
+\item[{[8]}] P. M. Attia, A. Grover, N. Jin, K. A. Severson, T. M. Markov, Y.-H. Liao, M. H. Chen, B. Cheong, N. Perkins, Z. Yang, P. K. Herring, M. Aykol, S. J. Harris, R. D. Braatz, S. Ermon, and W. C. Chueh. Closed-loop optimization of fast-charging protocols for batteries with machine learning. \textit{Nature}, 578:397--402, 2020.
+\item[{[9]}] W. Sun et al. Fine-tuning enables state of health estimation for lithium-ion batteries via a time series foundation model. \textit{Energy}, 318:134177, 2025.
+\item[{[10]}] G. Ma, S. Xu, et al. Real-time personalized health status prediction of lithium-ion batteries using deep transfer learning. \textit{Energy \& Environmental Science}, 15:4083--4094, 2022.
+\item[{[11]}] Y. Feng, G. Hu, X. Li, and Z. Zhang. Adapting amidst degradation: cross domain Li-ion battery health estimation via physics-guided test-time training. arXiv:2402.00068, 2024.
+\item[{[12]}] J. Lu, R. Xiong, J. Tian, C. Wang, and F. Sun. Deep learning to estimate lithium-ion battery state of health without additional degradation experiments. \textit{Nature Communications}, 14:2760, 2023.
+\item[{[13]}] K. A. Severson, P. M. Attia, N. Jin, N. Perkins, B. Jiang, Z. Yang, M. H. Chen, M. Aykol, P. K. Herring, D. Fraggedakis, M. Z. Bazant, S. J. Harris, W. C. Chueh, and R. D. Braatz. Data-driven prediction of battery cycle life before capacity degradation. \textit{Nature Energy}, 4:383--391, 2019.
+\item[{[14]}] P. M. Attia et al. Review---``Knees'' in lithium-ion battery aging trajectories. \textit{Journal of The Electrochemical Society}, 169:060517, 2022.
+\item[{[15]}] P. Fermín-Cueto, E. McTurk, M. Allerhand, E. Medina-Lopez, M. F. Anjos, J. Sylvester, and G. dos Reis. Identification and machine learning prediction of knee-point and knee-onset in capacity degradation curves of lithium-ion cells. \textit{Energy and AI}, 1:100006, 2020.
+\item[{[16]}] D. W. Bacon and D. G. Watts. Estimating the transition between two intersecting straight lines. \textit{Biometrika}, 58(3):525--534, 1971.
+\item[{[17]}] K. Cho, B. van Merriënboer, C. Gulcehre, D. Bahdanau, F. Bougares, H. Schwenk, and Y. Bengio. Learning phrase representations using RNN encoder--decoder for statistical machine translation. \textit{EMNLP}, 2014.
+\item[{[18]}] R. Tan, W. Hong, J. Tang, X. Lu, R. Ma, X. Zheng, J. Li, J. Huang, and T.-Y. Zhang. BatteryLife: A comprehensive dataset and benchmark for battery life prediction. \textit{ACM SIGKDD Conference on Knowledge Discovery and Data Mining}, 2025.
+\item[{[19]}] W. He, N. Williard, M. Osterman, and M. Pecht. Prognostics of lithium-ion batteries based on Dempster--Shafer theory and the Bayesian Monte Carlo method. \textit{Journal of Power Sources}, 196(23):10314--10321, 2011.
+\item[{[20]}] A. Devie, G. Baure, and M. Dubarry. Intrinsic variability in the degradation of a batch of commercial 18650 lithium-ion cells. \textit{Energies}, 11(5):1031, 2018.
+\item[{[21]}] T. Li, Z. Zhou, A. Thelen, D. A. Howey, and C. Hu. Predicting battery lifetime under varying usage conditions from early aging data. \textit{Cell Reports Physical Science}, 5(4):101891, 2024.
+\item[{[22]}] A. Weng et al. Predicting the impact of formation protocols on battery lifetime immediately after manufacturing. \textit{Joule}, 5(11):2971--2992, 2021.
+\item[{[23]}] P. Mohtat, S. Lee, J. B. Siegel, and A. G. Stefanopoulou. Reversible and irreversible expansion of lithium-ion batteries under a wide range of stress factors. \textit{Journal of The Electrochemical Society}, 168(10):100520, 2021.
+\item[{[24]}] W. Li, N. Sengupta, P. Dechent, D. Howey, A. Annaswamy, and D. U. Sauer. One-shot battery degradation trajectory prediction with deep learning. \textit{Journal of Power Sources}, 506:230024, 2021.
+\item[{[25]}] Y. Preger, H. M. Barkholtz, A. Fresquez, D. L. Campbell, B. W. Juba, J. Román-Kustas, S. R. Ferreira, and B. Chalamala. Degradation of commercial lithium-ion cells as a function of chemistry and cycling conditions. \textit{Journal of The Electrochemical Society}, 167(12):120532, 2020.
+\item[{[26]}] X. Cui, S. D. Kang, S. Wang, J. A. Rose, H. Lian, A. Geslin, S. B. Torrisi, M. Z. Bazant, S. Sun, and W. C. Chueh. Data-driven analysis of battery formation reveals the role of electrode utilization in extending cycle life. \textit{Joule}, 8(11):3072--3087, 2024.
+\item[{[27]}] J. Zhu, Y. Wang, Y. Huang, R. B. Gopaluni, Y. Cao, M. Heere, M. J. Mühlbauer, L. Mereacre, H. Dai, X. Liu, A. Senyshyn, X. Wei, M. Knapp, and H. Ehrenberg. Data-driven capacity estimation of commercial lithium-ion batteries from voltage relaxation. \textit{Nature Communications}, 13:2261, 2022.
+\item[{[28]}] D. Juarez-Robles, J. A. Jeevarajan, and P. P. Mukherjee. Degradation-safety analytics in lithium-ion cells: Part I. Aging under charge/discharge cycling. \textit{Journal of The Electrochemical Society}, 167(16):160510, 2020.
+\item[{[29]}] B. Bole, C. Kulkarni, and M. Daigle. \href{https://catalog.data.gov/dataset/randomized-battery-usage-1-random-walk}{Randomized Battery Usage Data Set}. NASA Prognostics Data Repository, NASA Ames Research Center, 2014.
+\item[{[30]}] M. Luh and T. Blank. Comprehensive battery aging dataset: capacity and impedance fade measurements of a lithium-ion NMC/C-SiO cell. \textit{Scientific Data}, 11:1004, 2024.
+\item[{[31]}] A. Bills, S. Sripad, L. Fredericks, M. Guttenberg, D. Charles, E. Frank, and V. Viswanathan. A battery dataset for electric vertical takeoff and landing aircraft. \textit{Scientific Data}, 10:344, 2023.
+\item[{[32]}] A. Geslin et al. Dynamic cycling enhances battery lifetime. \textit{Nature Energy}, 10:172--180, 2025.
+\item[{[33]}] L. Wildfeuer, A. Karger, D. Aygül, N. Wassiliadis, A. Jossen, and M. Lienkamp. Experimental degradation study of a commercial lithium-ion battery. \textit{Journal of Power Sources}, 560:232498, 2023.
+\item[{[34]}] H. Kim, I. Kim, M. Kim, S. An, H. C. Ahn, D. Park, J. H. Lee, C. Y. Kang, and J. W. Choi. Detection of the knee point in lithium-ion battery degradation using a state-of-charge-dependent parameter. \textit{Proceedings of the National Academy of Sciences}, 122(23):e2424838122, 2025.
+\item[{[35]}] Y. J. Jeong, H. Kim, S. Jung, S. An, Y. Chae, G. Lee, I. Kim, J. H. Lee, C. Y. Kang, J. W. Choi, and T. Moon. Unified deep learning framework for interpretable remaining useful life prediction of lithium-ion batteries under stochastic group-behavioral usage scenarios. \textit{Advanced Science}, e78745, 2026.
+\item[{[36]}] N. Kirkaldy, M. A. Samieian, G. J. Offer, M. Marinescu, and Y. Patel. Lithium-ion battery degradation: measuring rapid loss of active silicon in silicon--graphite composite electrodes. \textit{ACS Applied Energy Materials}, 5(11):13367--13376, 2022.
+\item[{[37]}] T. Kröger, S. Maisel, G. Jank, K. Abo Gamra, T. Brehler, and M. Lienkamp. Comparing experimental designs for parameterizing semi-empirical and deep learning-based lithium-ion battery aging models. \textit{Journal of Energy Storage}, 106:114702, 2025.
+\item[{[38]}] S. Wang, F. Gao, and H. Tian. Deep sorting of reused batteries for enabling long-term consistency grouping with unknown prior conditions. \textit{Cell Reports Physical Science}, 6(7):102657, 2025.
+\end{references}
+
+\clearpage
+
+\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+
+\section{Terms}
+\label{app:terms}
+\setcounter{table}{0}
+
+\begin{table}[H]
 \centering
 \caption{Terms used in this paper.}
 \label{tab:terms}
@@ -113,284 +326,67 @@ Table~\ref{tab:terms} defines the terms used in the rest of the paper.
 \toprule
 \textbf{Term} & \textbf{Meaning} \\
 \midrule
-kind & one cell design and chemistry, e.g., the LG M50T 21700; the same design in two studies is one kind \\
+kind & one cell design and chemistry, e.g., the LG M50T 21700 \\
 new kind & the kind held out of training, whose cells are estimated \\
-old kinds & every other kind, labelled over its whole life: the only data the network is trained on \\
+old kinds & every kind of another design, labelled over its whole life: the only data the network is trained on \\
 lab cells & $k$ cells of the new kind ($k$ = 1, 2, 4 or 8) whose health is measured only until it first falls below 95\% \\
 test cells & every other cell of the new kind; their health is never shown to the method and is used only to score it \\
-draw & one random choice of the $k$ lab cells; five draws for each $k$ \\
-health (SoH) & a cell's measured capacity over its highest measured capacity, in \% \\
+draw & one random choice of the $k$ lab cells; five draws for each $k$ in scoring, eight per $k$ per old kind in training \\
+health (SoH) & a cell's measured capacity over its highest measured capacity, in \%; a scoring reference, relative to the cell's own peak rather than to its nominal capacity \\
 health points & a difference in health in percentage points; every MAE is in health points \\
 throughput & the charge a cell has passed in and out so far, in full equivalent cycles (charge over twice the nominal capacity) \\
-lab clock $u$ & a cell's throughput divided by the lab cells' median throughput when they reached 95\% health; at $u = 1$ the cell has passed as much charge as the lab cells had at 95\%, at $u = 2$ twice as much \\
-usage-adjusted clock & the same, with the lab cells' throughput at 95\% first adjusted to the cell's own charge and discharge rates, depth of discharge and temperature \\
+relative throughput $u$ & a cell's throughput divided by the lab cells' median throughput when they reached 95\% health; at $u = 1$ the cell has passed as much charge as the lab cells had at 95\%, at $u = 2$ twice as much \\
+usage-adjusted relative throughput & the same, with the lab cells' throughput at 95\% first adjusted to the cell's own charge and discharge rates, depth of discharge and temperature \\
+lab-calibrated health & the health that a charge quantity of the test cell's latest full charge gives, through a line fitted to the lab cells' health against the same quantity up to 95\% (Section~\ref{sec:calib}) \\
 reading & one capacity measurement of a test cell, with everything recorded up to it; health is estimated at every reading \\
-charge quantities & seven numbers that compare one full charge of a cell with its first full charge (Section~\ref{sec:charges}) \\
+charge quantities & seven numbers that compare one full charge of a cell with its first full charges (Section~\ref{sec:charges}) \\
 full ageing test & a lab test that ages cells to the end of their record, with every capacity measurement labelled \\
-turns sharply & a kind whose cells, after some point, lose health several times faster than before (Section~\ref{sec:health}) \\
+turns sharply & has a knee: a cell whose health, fitted with two straight segments, falls at least twice as fast after the break as before [15, 16]; a kind turns sharply when at least half of its cells do (Section~\ref{sec:health}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig1_setting.pdf}
-\caption{The two inputs, shown on the Michigan pouch cells: (a) four lab cells (gold) are tested only until their health falls below 95\% (grey band), while every other cell (grey) is a test cell without labels; (b) one test cell's charge curves, from new (gold) to 70\% health (blue).}
-\label{fig:setting}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig9_method.pdf}
-\caption{The method: the lab path (gold) gives the new kind its lab clock and the usage-adjusted clock; the test-cell path (blue) turns the cell's full charges into seven quantities at eight points of its life, read by a GRU; an MLP combines what the GRU reads with the lab clock and the usage-adjusted clock into the cell's health, held by a running minimum so that it never rises. Dashed: training on the old kinds only.}
-\label{fig:method}
-\end{figure}
-
-\subsection{Datasets and splits}
-
-A total of 1,321 cells of 28 commercial kinds from 23 published studies have been brought to one format: every capacity measurement, the charge passed and the time elapsed up to it, and the charge and discharge curves recorded at it, resampled to 40 voltages across the cell's window. The kinds range from 6 to 181 cells; 22 of them have charge or discharge curves and 6 only capacity measurements (Figure~\ref{fig:dataset}a). Most cells are NMC or NCA cells (Figure~\ref{fig:dataset}b), and for most kinds the full ageing test runs 10 to 100 times as long as the lab test (Figure~\ref{fig:dataset}c). Table~\ref{tab:kinds} in Appendix~\ref{app:data} lists every kind.
-
-All cells were tested in laboratories, since no dataset of cars in service with reference health measurements could be obtained. As such, unlabelled lab cells stand in for cars in service: their capacity tests are hidden from the method, which sees only their charge throughput and their charges. A kind is one cell design, and the same design in two studies forms one hold-out group. Each kind is held out in turn. From it, $k$ lab cells ($k \in \{1, 2, 4, 8\}$) are drawn five times and labelled until their health first falls below 95\%, while every other cell of the kind is a test cell. All other kinds of a different cell design are old kinds, labelled over their whole life, and are the only data used to train the network.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig12_dataset.pdf}
-\caption{The dataset: (a) cells per kind, by source, blue where the kind has charge or discharge curves and grey where it has capacity measurements only, $\bullet$: kinds whose cells turn sharply; (b) cells per cathode family; (c) each kind's full ageing test against its lab test to 95\% health (median days over cells), with lines at 1, 10 and 100 times; blue: kinds whose cells turn sharply.}
-\label{fig:dataset}
-\end{figure}
-
-\subsection{Reference health}
-\label{sec:health}
-
-Health is a cell's measured capacity over its highest measured capacity. A measurement more than 5\% away from both its neighbours on the same side is removed, and a three-point running median is applied. Readings before a cell first reaches 98\% of its highest capacity are break-in, not wear, and are dropped. A kind's cells turn sharply when they reach 80\% within 2.5 times the throughput they needed to reach 95\%, or lose health at least twice as fast from 90\% to 80\% or from 80\% to 70\% as from 95\% to 90\%.
-
-\subsection{Lab clock}
-\label{sec:clock}
-
-At each reading, the test cell's health is estimated from everything recorded up to then. The lab cells set the new kind's time scale: their median charge throughput when they first reach 95\% health (Figure~\ref{fig:setting}a). The lab clock $u$ of a test cell is its own throughput divided by this value. At $u = 1$, the cell has passed as much charge as the lab cells had when they reached 95\%; at $u = 2$, twice as much. We call it a clock because it measures how far along its life a cell is in units set by the lab test, instead of in cycles or days, which differ by orders of magnitude between kinds. Cells used harder than the lab cells age faster, so a second, usage-adjusted clock divides the cell's throughput instead by the throughput at which the lab cells would have reached 95\% under the cell's own usage (charge and discharge rates, depth of discharge and temperature), predicted by a ridge regression fitted on the lab cells.
-
-Figure~\ref{fig:clock} shows why such a clock is needed. On raw throughput, the kinds reach 95\% health anywhere from tens to about a thousand full equivalent cycles (Figure~\ref{fig:clock}a). On the lab clock, every kind is at 95\% at $u = 1$ by construction, and the kinds stay close to each other for a while after it before they spread out, most of all the kinds whose cells turn sharply (Figure~\ref{fig:clock}b). The lab clock thus removes most of the difference between kinds up to the lab cut, and the old kinds show how health unfolds after it.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig10_clock.pdf}
-\caption{Each kind's median health over its cells: (a) against raw throughput; (b) against its lab clock $u$, the throughput over the median throughput of its cells at 95\% health. Blue: kinds whose cells turn sharply; gold: other kinds; dashed: 95\% health; dotted: $u = 1$.}
-\label{fig:clock}
-\end{figure}
-
-\subsection{Charge quantities}
-\label{sec:charges}
-
-Each of the cell's full charges is compared with its first full charge through seven quantities: the charge taken between the voltages at which the cell was 20\% and 80\% charged when new (window charge), the rise of the voltage at which it reaches half its charge when new (half-charge voltage), the share of a charge taken before the top voltage (constant-current share), the charge taken across the middle of the window (mid-window charge), and the charge taken by three voltages across the window ($V_8$, $V_{20}$ and $V_{32}$ of 40). A charge counts only if it returns at least 90\% of the charge removed at the same measurement, and where a study released only discharge curves, the same quantities are taken from the discharge curve. At each reading, these seven quantities are taken at eight points of the cell's life so far.
-
-Figure~\ref{fig:charges} shows the seven quantities on the test cell of Figure~\ref{fig:setting}b. As the cell ages, its charge curve moves up in voltage and takes less charge (Figure~\ref{fig:charges}a), so the window charge, the mid-window charge and the charge by $V_{20}$ and $V_{32}$ fall while the half-charge voltage rises (Figure~\ref{fig:charges}b). At each reading, the network sees these seven quantities at eight points of the cell's life (Figure~\ref{fig:charges}c), so it reads how fast, and not only how far, the charges have changed.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig11_charges.pdf}
-\caption{The charge quantities on the test cell of Figure~\ref{fig:setting}b: (a) its first charge (gold) and one at about 80\% health (blue), with the window where it was 20\% to 80\% charged when new (grey) and three of the 40 grid voltages (dots); (b) the seven quantities over its life, as the change from its first charge; (c) the network's input at its last reading: the seven quantities (colored as in (b)) at eight points of its life, falling (gold) or rising (blue).}
-\label{fig:charges}
-\end{figure}
-
-\subsection{Network and state-of-the-art estimator}
-
-A GRU with 16 units reads the seven charge quantities at the eight points. Its final state, the lab clock and the usage-adjusted clock pass through an MLP with two hidden layers of 32 units, whose output is the cell's health. One network serves every kind, and its output is not allowed to rise over time.
-
-For comparison, the physics-informed estimator of Wang et al. [2] has been re-implemented from the authors' code, with the same networks, losses, learning-rate schedule and early stopping. Its inputs are statistics of each charge before a capacity measurement: its eight voltage features of the constant-current phase are computed from our stored charge curves, where charge is proportional to time, together with its constant-voltage charge, while its other current features need the raw current trace, which our format does not keep. It is trained the standard way, on the full ageing test of a kind's own cells: the cells are split into five groups, and each group is tested with the estimator trained on the other four.
-
-\subsection{Training and scoring}
-
-For training, each old kind in turn plays the new kind: lab cells are drawn from it eight times for each $k$, with at most 1,000 labelled readings per draw. Batches of 4,096 readings hold an equal share of every old kind, and the network is trained with Adam (learning rate 10$^{-3}$, weight decay 10$^{-4}$) on a Huber loss with a two-point threshold. A fifth of the old kinds is held out for validation: its loss is checked every 100 updates, training stops after 10 checks without improvement, and the network from the best check is kept. Three seeds are averaged (Table~\ref{tab:train} in Appendix~\ref{app:train}).
-
-The error is the mean absolute error (MAE) in health points over a test cell's labelled readings from 100\% down to 70\%. It is averaged within each cell, then over cells, then over the five draws of lab cells and over $k$, and each kind counts equally in the average over kinds. The error below 85\% health, where cells turn sharply, is reported as well.
-
-\section{Experimental results}
-
-\subsection{Comparison with the state of the art trained on the full ageing test}
-
-The estimator of Wang et al. [2] has been trained the way it is normally trained, on the full ageing test of other cells of the same kind, with every label. On the 22 kinds with charge or discharge curves, it reaches an MAE of 1.9 points from 100\% to 70\% health. Our network, which uses lab cells of the kind only until 95\% health, reaches 2.0 on the same kinds and is more accurate on 14 of them (Table~\ref{tab:main}, Figures~\ref{fig:bykind} and \ref{fig:scatter}a). On the kinds whose cells turn sharply, it is more accurate on average, 1.6 against 2.0 points, while on the other kinds it is slightly less accurate, 2.1 against 1.9. Its error shows no clear trend with the length of the kind's lab test (Figure~\ref{fig:scatter}b). Table~\ref{tab:perkind} in Appendix~\ref{app:errors} lists every kind.
-
-\begin{table}[t]
-\centering
-\caption{MAE (health points), mean over held-out kinds. Wang et al. [2]: trained on the full ageing test of the kind's other cells, with all their labels; this work: trained on older kinds, with lab cells of the kind tested only until 95\% health, mean over $k$ = 1, 2, 4 and 8 lab cells. Lower is better.}
-\label{tab:main}
-\footnotesize
-\begin{tabular}{lrcccc}
-\toprule
- & & \multicolumn{2}{c}{\textbf{100\% to 70\%}} & \multicolumn{2}{c}{\textbf{Below 85\%}} \\
-\textbf{Kinds} & \textbf{n} & \textbf{Wang et al. [2]} & \textbf{This work} & \textbf{Wang et al. [2]} & \textbf{This work} \\
-\midrule
-All & 22 & 1.9 & 2.0 & 2.9 & 2.8 \\
-Cells turn sharply & 6 & 2.0 & 1.6 & 3.2 & 2.4 \\
-Other kinds & 16 & 1.9 & 2.1 & 2.8 & 2.9 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig5_error_by_kind.pdf}
-\caption{MAE per held-out kind: (a) from 100\% to 70\% health; (b) below 85\% health. Gold: Wang et al. [2] trained on the full ageing test of the kind's other cells; blue: this work, with lab cells tested only until 95\%; blue labels ($\bullet$): kinds whose cells turn sharply.}
-\label{fig:bykind}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig15_kind_scatter.pdf}
-\caption{Per held-out kind, MAE from 100\% to 70\% health: (a) this work against Wang et al. [2] on the 22 kinds with charge data (below the dashed diagonal: this work lower); (b) this work against the length of the kind's lab test, on all 28 kinds. Blue: kinds whose cells turn sharply; gold: other kinds.}
-\label{fig:scatter}
-\end{figure}
-
-\subsection{Every test cell and every draw of lab cells}
-
-Over the 1,030 test cells of the 22 kinds with charge data, the median MAE per test cell is 1.4 points for this work, against 1.1 for Wang et al. [2] over the 989 cells it scores, i.e., those with at least five charges (Figure~\ref{fig:cells}a). From one draw of lab cells to another, the kind's MAE changes with a standard deviation of 0.32 points with one lab cell and 0.17 with eight (Figure~\ref{fig:cells}b). As such, the choice of lab cells matters little.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig13_cell_errors.pdf}
-\caption{(a) Distribution of the MAE per test cell from 100\% to 70\% health on the kinds with charge data: this work (blue, mean over $k$ and draws per cell) and Wang et al. [2] (gold, each cell scored from its own fold); dotted: medians. (b) Spread of a kind's MAE over the five draws of lab cells, mean over kinds: range (pale) and standard deviation (blue).}
-\label{fig:cells}
-\end{figure}
-
-\subsection{Number of lab cells}
-
-With only one lab cell, the MAE is 2.2 points, and it falls to 2.1, 2.0 and 2.0 with two, four and eight lab cells (Figure~\ref{fig:labcells}), against 1.9 for Wang et al. [2] trained on the full ageing test. As such, more lab cells add little, since the network's accuracy comes from each test cell's own charges.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.6\linewidth]{figures/fig7_lab_cells.pdf}
-\caption{MAE from 100\% to 70\% health against the number of lab cells, mean over the 22 kinds with charge data (blue); dashed: Wang et al. [2] trained on the full ageing test of the kind's other cells (gold).}
-\label{fig:labcells}
-\end{figure}
-
-\subsection{Error across the life of the cell}
-
-The MAE grows as the cells age, from 0.8 points between 100\% and 95\% health, where the lab cells are labelled, to 1.7 between 95\% and 90\% and 3.3 between 80\% and 70\% (Figure~\ref{fig:bands}a), with little change between one and eight lab cells. The spread over kinds grows with it (Figure~\ref{fig:bands}b).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig14_bands.pdf}
-\caption{MAE of this work per band of true health, on all 28 kinds: (a) mean over kinds for 1, 2, 4 and 8 lab cells (gold to blue), grey: the band the lab test covers; (b) spread over kinds, mean over $k$: box, middle half; whiskers, 10th to 90th percentile; gold line, median.}
-\label{fig:bands}
-\end{figure}
-
-\subsection{Length of the lab test}
-
-The lab cells reach 95\% health in a median of 14 days, from 1 to 116 days depending on the kind, while the ageing tests they replace ran for months to years (Figure~\ref{fig:labtime}).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig2_lab_time.pdf}
-\caption{Days of testing per kind, median over cells on a log scale: the lab test until 95\% health (gold) against the full ageing test (pale blue); blue labels ($\bullet$): kinds whose cells turn sharply.}
-\label{fig:labtime}
-\end{figure}
-
-\subsection{Cells that turn sharply}
-
-Up to 95\% health, the cells of a kind look alike; afterwards they spread out, and on 6 kinds many of them turn sharply (Figure~\ref{fig:traj}). A lab test that stops at 95\% never sees the turn. Nevertheless, below 85\% health the network's MAE on these kinds is 2.4 points, against 3.2 for Wang et al. [2] trained on the full ageing test (Figure~\ref{fig:health}), on kinds whose turn it has never seen. Figure~\ref{fig:example} shows three of these test cells with the network's estimate. Results show that each cell's own charges thus carry the estimate through a turn that the lab test does not cover.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4_trajectories.pdf}
-\caption{Every cell of six kinds on the lab clock, i.e., its throughput over the lab cells' throughput at 95\% health: (a)--(c) kinds whose cells turn sharply (blue); (d)--(f) other kinds (gold). The lab test sees only the grey band above the dashed line; dotted: the lab cells' throughput at 95\%.}
-\label{fig:traj}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig6_error_by_health.pdf}
-\caption{MAE per health band: (a) kinds whose cells turn sharply; (b) other kinds. Gold: Wang et al. [2] trained on the full ageing test of the kind's other cells; blue: this work; numbers: MAE in health points.}
-\label{fig:health}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig8_example_cells.pdf}
-\caption{Three Michigan test cells with four lab cells: measured health (black), the network's estimate (blue) and its 80\% range (gold), set from its errors on five other kinds not used in training; other cells in grey. The range is too narrow, as it holds 45\% of the readings below 85\% health.}
-\label{fig:example}
-\end{figure}
-
-\section{Discussion}
-
-\subsection{Answer to the research question}
-
-A lab test that stops when a few cells of a new kind reach 95\% health, a median of 14 days, has been enough to estimate the health of the kind's other cells from 100\% to 70\% with an MAE of 2.0 points, on kinds the network had never seen, as accurately as the best-known recent estimator trained on the full ageing test of the same kind's cells (1.9). The lab test gives the new kind its time scale, each cell's own charges show where it is on that scale, and the older kinds show how health unfolds in between.
-
-\subsection{Implications for practice}
-
-A manufacturer could release a new kind after a short lab test instead of waiting for its full ageing. Since lab cells are cycled without pause, they reach a given throughput long before any cell in service. As such, keeping one or two lab cells running after release would let the lab stay ahead of the fleet: each time they pass 90\%, 85\% or 80\%, their labels extend the lab clock before the cells in service get there. The data needed in service, the charge throughput and the curve of each charge, are already logged by battery management systems, which could bring SoH estimates to new battery kinds in cars, stationary storage and many other possible applications from their first day in service.
-
-\subsection{Limitations and future work}
-
-All cells were tested in laboratories, while cells in service charge partially, at varied rates and temperatures, and rest. Our charge quantities use windows within a full charge, so extending them to partial charges and testing on vehicles are the next steps. LFP cells keep a nearly flat charge voltage for most of a charge, which hides wear in the charge curve, and they were not used as kinds whose cells turn sharply. Finally, the network estimates present health and does not forecast when a cell will turn.
-
-\clearpage
-\section*{References}
-
-\begin{references}
-\item[{[1]}] A. Lanubile, P. Bosoni, G. Pozzato, A. Allam, M. Acquarone, and S. Onori. Domain knowledge-guided machine learning framework for state of health estimation in lithium-ion batteries. \textit{Communications Engineering}, 3:168, 2024.
-\item[{[2]}] F. Wang, Z. Zhai, Z. Zhao, Y. Di, and X. Chen. Physics-informed neural network for lithium-ion battery degradation stable modeling and prognosis. \textit{Nature Communications}, 15:4332, 2024.
-\item[{[4]}] Y. Che, V. N. Lam, J. Rhyu, J. Schaeffer, M. Kim, M. Z. Bazant, W. C. Chueh, and R. D. Braatz. Diagnostic-free onboard battery health assessment. arXiv:2503.07383, 2025.
-\item[{[6]}] A. Bills, S. Sripad, L. Fredericks, M. Guttenberg, D. Charles, E. Frank, and V. Viswanathan. A battery dataset for electric vertical takeoff and landing aircraft. \textit{Scientific Data}, 10:344, 2023.
-\item[{[7]}] R. Tan, W. Hong, J. Tang, X. Lu, R. Ma, X. Zheng, J. Li, J. Huang, and T.-Y. Zhang. BatteryLife: A comprehensive dataset and benchmark for battery life prediction. \textit{ACM SIGKDD Conference on Knowledge Discovery and Data Mining}, 2025.
-\item[{[9]}] A. Geslin et al. Dynamic cycling enhances battery lifetime. \textit{Nature Energy}, 10:172--180, 2025.
-\item[{[10]}] Y. Feng, G. Hu, X. Li, and Z. Zhang. Adapting amidst degradation: Cross domain Li-ion battery health estimation via physics-guided test-time training. arXiv:2402.00068, 2024.
-\item[{[11]}] W. Sun et al. Fine-tuning enables state of health estimation for lithium-ion batteries via a time series foundation model. \textit{Energy}, 318:134177, 2025.
-\item[{[16]}] International Energy Agency. \href{https://www.iea.org/reports/global-ev-outlook-2026}{Global EV Outlook 2026}. IEA, Paris, 2026.
-\item[{[17]}] European Parliament and Council. \href{https://eur-lex.europa.eu/eli/reg/2023/1542/oj}{Regulation (EU) 2023/1542 concerning batteries and waste batteries}, Article 14 and Annex VII. \textit{Official Journal of the European Union}, 2023.
-\item[{[18]}] B. Bole, C. Kulkarni, and M. Daigle. \href{https://catalog.data.gov/dataset/randomized-battery-usage-1-random-walk}{Randomized Battery Usage Data Set}. NASA Prognostics Data Repository, NASA Ames Research Center, 2014.
-\item[{[20]}] J. Stadler et al. \textit{Investigation and modeling of cyclic aging using a design of experiment with automotive grade lithium-ion cells}. Journal of Power Sources, 521:230952, 2022.
-\item[{[23]}] K. A. Severson, P. M. Attia, N. Jin, N. Perkins, B. Jiang, Z. Yang, M. H. Chen, M. Aykol, P. K. Herring, D. Fraggedakis, M. Z. Bazant, S. J. Harris, W. C. Chueh, and R. D. Braatz. \textit{Data-driven prediction of battery cycle life before capacity degradation.} Nature Energy, 4:383--391, 2019.
-\item[{[24]}] P. M. Attia, A. Grover, N. Jin, K. A. Severson, T. M. Markov, Y.-H. Liao, M. H. Chen, B. Cheong, N. Perkins, Z. Yang, P. K. Herring, M. Aykol, S. J. Harris, R. D. Braatz, S. Ermon, and W. C. Chueh. \textit{Closed-loop optimization of fast-charging protocols for batteries with machine learning}. Nature, 578:397--402, 2020.
-\item[{[25]}] W. Waag, C. Fleischer, and D. U. Sauer. \textit{Critical review of the methods for monitoring of lithium-ion batteries in electric and hybrid vehicles.} Journal of Power Sources, 258:321--339, 2014.
-\item[{[27]}] M. Luh and T. Blank. \textit{Comprehensive battery aging dataset: capacity and impedance fade measurements of a lithium-ion NMC/C-SiO cell.} Scientific Data, 11:1004, 2024.
-\item[{[30]}] P. M. Attia et al. \textit{Review---``Knees'' in lithium-ion battery aging trajectories.} Journal of The Electrochemical Society, 169:060517, 2022.
-\item[{[31]}] P. Fermín-Cueto et al. \textit{Identification and machine learning prediction of knee-point and knee-onset in capacity degradation curves of lithium-ion cells.} Energy and AI, 1:100006, 2020.
-\item[{[33]}] A. Weng et al. \textit{Predicting the impact of formation protocols on battery lifetime immediately after manufacturing.} Joule, 5(11):2971--2992, 2021.
-\item[{[34]}] T. Kröger, S. Maisel, G. Jank, K. Abo Gamra, T. Brehler, and M. Lienkamp. \textit{Comparing experimental designs for parameterizing semi-empirical and deep learning-based battery aging models.} Journal of Energy Storage, 2024.
-\item[{[35]}] N. Kirkaldy, M. A. Samieian, G. J. Offer, M. Marinescu, and Y. Patel. \textit{Lithium-ion battery degradation: measuring rapid loss of active silicon in silicon--graphite composite electrodes.} ACS Applied Energy Materials, 2022.
-\item[{[36]}] K. Cho, B. van Merriënboer, C. Gulcehre, D. Bahdanau, F. Bougares, H. Schwenk, and Y. Bengio. \textit{Learning phrase representations using RNN encoder--decoder for statistical machine translation.} EMNLP, 2014.
-\end{references}
-
-
-\clearpage
-\appendix
-\renewcommand{\thetable}{\Alph{section}\arabic{table}}
-\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
-
 \section{Datasets}
 \label{app:data}
 \setcounter{table}{0}
+\setcounter{figure}{0}
 
-BatteryLife [7]: CALCE, HNEI, Iowa State ILCC, Michigan formation [33] and expansion, RWTH, SDU, Sandia, Stanford formation, Tongji, UL--Purdue, XJTU and sodium-ion. NASA [18]. KIT [27]. CMU [6]. Stanford [9]. Wildfeuer et al. (Sony VTC5A). Kim et al. and Jeong et al., Seoul National University (Samsung 30Q, Samsung 25R, Sony VTC6). Kirkaldy et al. [35]. Kröger et al. [34]. Wang et al., Shandong University (Lishen LR1865SZ).
+Sources: BatteryLife [18] (CALCE [19], HNEI [20], Iowa State [21], Michigan formation [22] and expansion [23], RWTH [24], Sandia [25], Stanford formation [26], Tongji [27], UL--Purdue [28] and sodium-ion), NASA [29], KIT [30], CMU [31], Stanford [32], TU Munich [33, 37], Seoul National University [34, 35], Imperial College [36] and Shandong University [38].
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig12_dataset.pdf}
+\caption{The dataset: (a) cells per kind, red where the kind's cells turn sharply and grey where not, filled where the kind has charge or discharge curves and open where it has capacity measurements only; (b) cells per cathode family; (c) each kind's full ageing test against its lab test to 95\% health (median days over cells), with lines at 1, 10 and 100 times, colored as in (a).}
+\label{fig:dataset}
+\end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Every kind. Lab test: median days for a cell to reach 95\% health; full test: median days to the end of a cell's record; $\bullet$: kind whose cells turn sharply late in life.}
+\caption{Every kind. Lab test: median days for a cell to reach 95\% health; full test: median days to the end of a cell's record; $\bullet$: kind whose cells turn sharply.}
 \label{tab:kinds}
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xllrrr}
 \toprule
-\textbf{Cell kind} & \textbf{Chemistry} & \textbf{Source} & \textbf{Cells} & \textbf{Lab test (days)} & \textbf{Full test (days)} \\
+\textbf{Cell kind} & \textbf{Chemistry} & \textbf{Source} & \textbf{Cells} & \begin{tabular}[t]{@{}r@{}}\textbf{Lab test}\\\textbf{(days)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}\textbf{Full test}\\\textbf{(days)}\end{tabular} \\
 \midrule
+$\bullet$ CALCE CS2 prismatic & LCO & CALCE & 6 & 8 & 91 \\
 $\bullet$ Pouch, 0.25 Ah & NMC & Iowa State & 51 & 15 & 86 \\
-$\bullet$ LG M50T 21700 & NMC811/Si-Gr & Imperial & 17 & 53 & 313 \\
-$\bullet$ LG MJ1 18650 & NMC811/Si-Gr & TU Munich & 41 & 40 & 126 \\
+$\bullet$ Lishen LR1865SZ 18650 & NMC532 & Shandong & 86 & 36 & 86 \\
 $\bullet$ Pouch, 2.4 Ah & NMC111 & Michigan & 40 & 25 & 51 \\
-$\bullet$ 18650, 2.4 Ah & NMC & SDU & 86 & 20 & 71 \\
+$\bullet$ Sanyo UR18650E & NMC & RWTH & 48 & 4 & 58 \\
 $\bullet$ Pouch, 0.24 Ah & NMC532 & Stanford & 181 & 43 & 93 \\
-CALCE CS2 prismatic & LCO & CALCE & 6 & 8 & 91 \\
+$\bullet$ Panasonic NCR18650B & NCA & UL--Purdue & 10 & 26 & 53 \\
 CALCE CX2 prismatic & LCO & CALCE & 7 & 8 & 149 \\
 Sony VTC6 18650 & NCA/Si-Gr & CMU & 22 & 8 & 77 \\
 18650, 2.8 Ah & NMC/LCO & HNEI & 14 & 11 & 134 \\
 18650, 3.0 Ah & NMC/C-SiO & KIT & 36 & 23 & 549 \\
-Lishen LR1865SZ 18650 & NMC532 & Shandong & 86 & 36 & 86 \\
+LG M50T 21700 & NMC811/Si-Gr & Imperial & 17 & 53 & 313 \\
+LG MJ1 18650 & NMC811/Si-Gr & TU Munich & 41 & 40 & 126 \\
 Pouch, 5 Ah & NMC111 & Michigan & 13 & 6 & 37 \\
 18650 & Na-ion & BatteryLife/NA & 64 & 1 & 3 \\
 18650 & LCO & NASA & 28 & 14 & 146 \\
-Sanyo UR18650E & NMC & RWTH & 48 & 4 & 58 \\
 Samsung 25R 18650 & NMC/NCA & SNU & 28 & 13 & 94 \\
 Samsung 30Q 18650 & NCA/Si-Gr & SNU & 60 & 7 & 85 \\
 Panasonic NCR18650B & NCA & Sandia & 18 & 9 & 69 \\
@@ -399,58 +395,131 @@ Sony VTC5A 18650 & NMC & TU Munich & 65 & 28 & 133 \\
 Sony VTC6 18650 & NCA/Si-Gr & SNU & 102 & 3 & 71 \\
 18650 & NCA/SiOx & Stanford & 92 & 116 & 653 \\
 18650, 3.5 Ah & NCA & Tongji & 66 & 8 & 45 \\
-18650, 3.5 Ah & NCM & Tongji & 55 & 11 & 65 \\
-18650, 2.5 Ah & NCM+NCA & Tongji & 9 & 14 & 164 \\
-Panasonic NCR18650B & NCA & UL–Purdue & 10 & 26 & 53 \\
-Lishen 18650, 2.0 Ah & NCM523 & XJTU & 55 & 19 & 32 \\
+18650, 3.5 Ah & NMC & Tongji & 55 & 11 & 65 \\
+18650, 2.5 Ah & NMC+NCA & Tongji & 9 & 14 & 164 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\FloatBarrier
+\section{Method details}
+\label{app:method}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\subsection*{Reference health}
+
+Health is a cell's measured capacity over its highest measured capacity. A measurement that lies more than 5\% above both of its neighbours, or more than 5\% below both, is removed, and a three-point running median is applied. Readings before a cell first reaches 98\% of its highest capacity are break-in, not wear, and are dropped. These steps define the reference used to score the estimates; the method's inputs do not use them.
+
+\subsection*{Relative throughput across kinds}
+
+Figure~\ref{fig:clock} shows why such a scale is needed. On raw throughput, the kinds reach 95\% health anywhere from about 20 to about 400 full equivalent cycles (Figure~\ref{fig:clock}a). Against relative throughput, every kind is at 95\% at $u = 1$ by construction, and the kinds fan out from that one point, most of all the kinds whose cells turn sharply (Figure~\ref{fig:clock}b). The relative throughput thus removes the difference between kinds up to the lab cut, and the old kinds show how health unfolds after it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig10_clock.pdf}
+\caption{Each kind's median health over its cells, drawn while at least half of its cells are still recorded: (a) against raw throughput; (b) against its relative throughput $u$, the throughput over the median throughput of its cells at 95\% health. Red: kinds whose cells turn sharply; grey: other kinds; dashed: 95\% health; dotted: $u = 1$; (b) is cut at $u = 6$.}
+\label{fig:clock}
+\end{figure}
+
+\subsection*{Charge quantities on one cell}
+
+Figure~\ref{fig:charges} shows the seven quantities on the test cell of Figure~\ref{fig:setting}b. As the cell ages, its charge curve moves up in voltage and takes less charge (Figure~\ref{fig:charges}a), so the window charge, the mid-window charge and the charge by $v_{20}$ and $v_{32}$ fall while the half-charge voltage rises (Figure~\ref{fig:charges}b); the charge by $v_8$, a voltage most charges start above, stays near zero. At each reading, the network sees these quantities at eight points of the cell's life (Figure~\ref{fig:charges}c), so it reads how fast, and not only how far, the charges have changed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig11_charges.pdf}
+\caption{The charge quantities on the test cell of Figure~\ref{fig:setting}b: (a) its first charge (gold) and one at about 80\% health (blue), with the window where it was 20\% to 80\% charged when new (grey) and three of the 40 grid voltages (dots); (b) the seven quantities over its life, as the change from its first charges (the half-charge voltage as a fraction of the voltage window, the others as fractions of charge); (c) the network's input at its last reading, at 71\% health: the seven quantities at eight points of its life, falling (red) or rising (blue); the charge by $v_8$ is zero throughout on this cell, whose charges start above $v_8$.}
+\label{fig:charges}
+\end{figure}
+
+\subsection*{Re-implementation of Wang et al.}
+
+For comparison, the physics-informed estimator of Wang et al. [1] has been re-implemented from the authors' code, with the same networks, losses, learning-rate schedule and early stopping. Its inputs are statistics of each charge before a capacity measurement: its eight voltage features of the constant-current phase are computed from our stored charge curves, where charge is proportional to time, and its eight current features of the constant-voltage phase, which need the current trace that the public releases do not all keep, are replaced by the constant-voltage charge. Where a study released only discharge curves, the same features are taken from the discharge curve. On XJTU, its own dataset, the re-implementation reaches an MAE of 0.52 points.
+
+\FloatBarrier
+\section{Further results}
+\label{app:results}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\subsection*{Error by band of health}
+
+Figure~\ref{fig:health} splits the error of both methods by whether the test cells turn sharply and by band of health below 85\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_error_by_health.pdf}
+\caption{(a) MAE from 100\% to 70\% health on the test cells that turn sharply and on the other test cells, of the 880 test cells that both methods score, mean within each kind, then over the kinds that have such cells (14 kinds for the cells that turn sharply); (b) MAE per health band below 85\%, on the 20 kinds with charge data. Gold: Wang et al. [1] trained on the full ageing test of the kind's other cells; blue: this work; numbers: MAE in health points.}
+\label{fig:health}
+\end{figure}
+
+\subsection*{Number of lab cells}
+
+On the 20 kinds with charge data, with only one lab cell, the MAE is 1.93 points, and it stays close to that, at 1.72, 1.67 and 1.69, with two, four and eight lab cells (Figure~\ref{fig:inputs}), against 2.00 for Wang et al. [1] trained on the full ageing test. From one draw of lab cells to another, the kind's MAE changes with a standard deviation of 0.38 points with one lab cell, and of only 0.20 with eight. As such, the choice of lab cells matters little.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig7_lab_cells.pdf}
+\caption{MAE from 100\% to 70\% health against the number of lab cells, mean over the 20 kinds with charge data, with 95\% confidence intervals over kinds (blue); dashed: Wang et al. [1] trained on the full ageing test of the kind's other cells (gold).}
+\label{fig:inputs}
+\end{figure}
+
+\subsection*{Error across the life of the cell}
+
+On the 20 kinds with charge data, the MAE grows as the cells age, from 0.7 points between 100\% and 95\% health, where the lab cells are labelled, to 1.5 between 95\% and 90\% and 2.9 between 80\% and 70\% (Figure~\ref{fig:bands}a), with little change between one and eight lab cells. The spread over kinds grows with it (Figure~\ref{fig:bands}b).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig14_bands.pdf}
+\caption{MAE of this work per band of true health, on the 20 kinds with charge data: (a) mean over kinds for 1, 2, 4 and 8 lab cells (gold to blue), grey: the band of health the lab cells are labelled in, here scored on the test cells; (b) spread over kinds, mean over $k$: box, middle half; whiskers, 10th to 90th percentile; gold line, median.}
+\label{fig:bands}
+\end{figure}
+
+\FloatBarrier
 \section{Errors per kind}
 \label{app:errors}
 \setcounter{table}{0}
 
 \begin{table}[H]
 \centering
-\caption{MAE (health points) per held-out kind, mean over $k$ = 1, 2, 4 and 8 lab cells and five draws; --: no readings below 85\%, or no charge curves for Wang et al.'s estimator.}
+\caption{MAE (health points) per held-out kind, mean over $k$ = 1, 2, 4 and 8 lab cells and five draws; test cells: number of test cells with $k$ = 4 lab cells, per draw; --: no readings below 85\%, or no charge curves for Wang et al.'s estimator.}
 \label{tab:perkind}
 \footnotesize
-\begin{tabular}{lccccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xcccccc}
 \toprule
- & & \multicolumn{2}{c}{\textbf{100\% to 70\%}} & \multicolumn{2}{c}{\textbf{Below 85\%}} \\
-\textbf{Kind} & \textbf{Turns sharply} & \textbf{Wang et al. [2]} & \textbf{This work} & \textbf{Wang et al. [2]} & \textbf{This work} \\
+ & & & \multicolumn{2}{c}{\textbf{100\% to 70\%}} & \multicolumn{2}{c}{\textbf{Below 85\%}} \\
+\textbf{Kind} & \textbf{Test cells} & \textbf{Sharp} & \textbf{Wang [1]} & \textbf{This work} & \textbf{Wang [1]} & \textbf{This work} \\
 \midrule
-18650, 2.4 Ah (SDU) & yes & 1.31 & 1.55 & 1.84 & 2.27 \\
-LG M50T 21700 (Imperial) & yes & 3.08 & 2.30 & 2.82 & 2.04 \\
-LG MJ1 18650 (TU Munich) & yes & 3.79 & 1.85 & 9.51 & 4.40 \\
-Pouch, 0.24 Ah (Stanford) & yes & 1.02 & 0.97 & 1.97 & 1.19 \\
-Pouch, 0.25 Ah (Iowa State) & yes & 1.69 & 2.00 & 1.84 & 2.57 \\
-Pouch, 2.4 Ah (Michigan) & yes & 0.96 & 1.06 & 1.41 & 1.98 \\
-18650 (BatteryLife/NA) & no & 1.59 & 1.44 & 7.49 & 1.28 \\
-18650 (NASA) & no & -- & 4.63 & -- & 7.78 \\
-18650 (Stanford) & no & -- & 1.47 & -- & 2.66 \\
-18650, 2.5 Ah (Tongji) & no & 0.53 & 2.28 & 0.58 & 2.68 \\
-18650, 2.8 Ah (HNEI) & no & 1.37 & 0.82 & 1.50 & 0.77 \\
-18650, 3.0 Ah (KIT) & no & -- & 3.35 & -- & 4.48 \\
-18650, 3.5 Ah (Tongji) & no & 1.74 & 1.11 & 2.04 & 1.32 \\
-18650, 3.5 Ah (Tongji) & no & 1.83 & 1.28 & 2.74 & 2.04 \\
-CALCE CS2 prismatic (CALCE) & no & 2.89 & 2.29 & 3.18 & 1.29 \\
-CALCE CX2 prismatic (CALCE) & no & 2.80 & 2.53 & 3.38 & 3.45 \\
-LG HG2 18650 (Sandia) & no & 2.11 & 1.57 & 2.91 & 2.04 \\
-Lishen 18650, 2.0 Ah (XJTU) & no & 0.52 & 2.18 & 1.33 & 8.24 \\
-Lishen LR1865SZ 18650 (Shandong) & no & 0.79 & 2.38 & 0.76 & 3.99 \\
-Panasonic NCR18650B (Sandia) & no & 2.27 & 1.91 & 2.45 & 2.75 \\
-Panasonic NCR18650B (UL–Purdue) & no & 3.03 & 2.28 & 6.50 & 2.70 \\
-Pouch, 5 Ah (Michigan) & no & 4.73 & 2.13 & 5.68 & 2.94 \\
-Samsung 25R 18650 (SNU) & no & 0.85 & 4.58 & 1.04 & 5.97 \\
-Samsung 30Q 18650 (SNU) & no & 1.92 & 1.51 & 2.18 & 1.74 \\
-Sanyo UR18650E (RWTH) & no & -- & 1.86 & -- & 3.12 \\
-Sony VTC5A 18650 (TU Munich) & no & -- & 3.03 & -- & 4.39 \\
-Sony VTC6 18650 (CMU) & no & -- & 1.04 & -- & 1.44 \\
-Sony VTC6 18650 (SNU) & no & 0.95 & 3.07 & 0.89 & 3.44 \\
+CALCE CS2 prismatic (CALCE) & 2 & yes & 2.89 & 1.26 & 3.18 & 1.80 \\
+Lishen LR1865SZ 18650 (Shandong) & 82 & yes & 0.79 & 2.42 & 0.76 & 4.36 \\
+Panasonic NCR18650B (UL--Purdue) & 6 & yes & 3.03 & 1.27 & 6.50 & 1.76 \\
+Pouch, 0.24 Ah (Stanford) & 177 & yes & 1.02 & 1.24 & 1.97 & 1.18 \\
+Pouch, 0.25 Ah (Iowa State) & 47 & yes & 1.69 & 2.99 & 1.84 & 4.63 \\
+Pouch, 2.4 Ah (Michigan) & 36 & yes & 0.96 & 0.90 & 1.41 & 2.41 \\
+Sanyo UR18650E (RWTH) & 44 & yes & -- & 1.90 & -- & 3.18 \\
+18650 (BatteryLife/NA) & 60 & no & 1.59 & 0.67 & 7.49 & 1.39 \\
+18650 (NASA) & 24 & no & -- & 4.46 & -- & 7.40 \\
+18650, NCA/SiOx (Stanford) & 88 & no & -- & 1.44 & -- & 2.49 \\
+18650, 2.5 Ah (Tongji) & 5 & no & 0.53 & 1.80 & 0.58 & 2.16 \\
+18650, 2.8 Ah (HNEI) & 10 & no & 1.37 & 0.85 & 1.50 & 0.96 \\
+18650, 3.0 Ah (KIT) & 32 & no & -- & 2.83 & -- & 3.79 \\
+18650, 3.5 Ah, NCA (Tongji) & 62 & no & 1.74 & 1.11 & 2.04 & 1.39 \\
+18650, 3.5 Ah, NMC (Tongji) & 51 & no & 1.83 & 0.80 & 2.74 & 0.83 \\
+CALCE CX2 prismatic (CALCE) & 3 & no & 2.80 & 2.96 & 3.38 & 3.92 \\
+LG HG2 18650 (Sandia) & 17 & no & 2.11 & 1.33 & 2.91 & 2.28 \\
+LG M50T 21700 (Imperial) & 13 & no & 3.08 & 1.21 & 2.82 & 1.61 \\
+LG MJ1 18650 (TU Munich) & 37 & no & 3.79 & 1.69 & 9.51 & 4.07 \\
+Panasonic NCR18650B, NCA (Sandia) & 14 & no & 2.27 & 1.83 & 2.45 & 2.71 \\
+Pouch, 5 Ah (Michigan) & 9 & no & 4.73 & 2.21 & 5.68 & 2.79 \\
+Samsung 25R 18650 (SNU) & 24 & no & 0.85 & 3.20 & 1.04 & 4.02 \\
+Samsung 30Q 18650 (SNU) & 56 & no & 1.92 & 2.92 & 2.18 & 3.87 \\
+Sony VTC5A 18650 (TU Munich) & 61 & no & -- & 2.99 & -- & 4.27 \\
+Sony VTC6 18650 (CMU) & 18 & no & -- & 0.90 & -- & 1.17 \\
+Sony VTC6 18650, NCA/Si-Gr (SNU) & 98 & no & 0.95 & 2.63 & 0.89 & 2.94 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \section{Training and hyperparameters}
@@ -462,20 +531,22 @@ Sony VTC6 18650 (SNU) & no & 0.95 & 3.07 & 0.89 & 3.44 \\
 \caption{Training settings.}
 \label{tab:train}
 \footnotesize
-\begin{tabular}{ll}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Setting} & \textbf{Value} \\
 \midrule
 Charge quantities & 7, at 8 points of the cell's life (1/8 to 8/8 of its throughput) \\
 Network & GRU, 16 units; MLP, two hidden layers of 32 units \\
-Other inputs & lab clock, usage-adjusted clock, has-charge-curves flag \\
+Other inputs & relative throughput, usage-adjusted relative throughput, four lab-calibrated healths (window charge, mid-window charge, half-charge voltage, constant-current share), has-charge-curves flag \\
+Lab calibration & least-squares line through the as-new point, over the lab cells' full charges to 95\% health; estimate clipped to 30\% to 110\% \\
 Loss, optimiser & Huber (two-point threshold), Adam, learning rate 10$^{-3}$, weight decay 10$^{-4}$ \\
 Batches & 4,096 readings, equal share per old kind \\
 Early stopping & a fifth of the old kinds; every 100 updates; patience 10; best check kept \\
-Seeds & 3, averaged \\
+Seeds & 3, estimates averaged \\
 Training draws & 8 per $k$ per old kind, at most 1,000 readings each \\
+Usage-adjusted relative throughput & ridge penalty $\lambda k$, $\lambda \in \{0.3, 1, 3, 10\}$, or no usage term, by leaving one lab cell out; used for $k \ge 4$ lab cells, $k$ the number of lab cells \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \end{document}
